@@ -13,7 +13,7 @@
   <a class="brand" href="../../" title="Hali — todas as disciplinas">Hali</a>
   <a class="back" href="../">Sistemas de Controle I</a>
   <nav id="nav" aria-label="Paradas da trilha">
-    <a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#prova">Prova 2</a><a href="#cola">Resumo</a>
+    <a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#p7">7</a><a href="#p8">8</a><a href="#p9">9</a><a href="#prova1">Prova 1</a><a href="#prova">Prova 2</a><a href="#cai">O que cai</a><a href="#reforco">Reforço</a><a href="#cola">Resumo</a>
   </nav>
 </header>
 
@@ -21,8 +21,8 @@
 
 <section class="hero">
   <p class="tag">Prova final · Sistemas de Controle I</p>
-  <h1>Controle do zero, seguindo a Prova 2</h1>
-  <p class="lead">Seis paradas curtas. Cada parada ensina só o que uma ou mais questões da Prova 2 pedem. No fim, as 10 questões resolvidas passo a passo.</p>
+  <h1>Controle do zero, seguindo as Provas 1 e 2</h1>
+  <p class="lead">Nove paradas curtas. Cada parada ensina só o que algumas questões das provas pedem. Depois: as duas provas resolvidas passo a passo, o que mais deve cair na final e questões de reforço.</p>
   <div class="legend">
     <span><i class="dot red"></i> polo (raiz de baixo), desenhado como ✕</span>
     <span><i class="dot blue"></i> zero (raiz de cima), desenhado como ○</span>
@@ -33,19 +33,27 @@
     <li>Tente a questão da prova ligada a ela, no papel.</li>
     <li>Só depois abra a resolução e compare.</li>
   </ol>
+  <p class="small">Com pouco tempo? Vá direto para <a href="#cai">O que mais deve cair</a>.</p>
+  <h3 class="blockt">1º bimestre</h3>
   <div class="trail">
-    <a href="#p1"><b>1</b> O mapa<small>FT, malha fechada, polos e zeros</small></a>
-    <a href="#p2"><b>2</b> Estável ou não?<small>Q1</small></a>
-    <a href="#p3"><b>3</b> Routh-Hurwitz<small>Q2 · Q9</small></a>
-    <a href="#p4"><b>4</b> Erro que sobra<small>Q3 · Q4 · Q10</small></a>
-    <a href="#p5"><b>5</b> Controladores P, I, D<small>Q5 · Q6 · Q7</small></a>
-    <a href="#p6"><b>6</b> Ziegler-Nichols<small>Q8</small></a>
+    <a href="#p1"><b>1</b> O mapa<small>blocos, malha aberta e fechada · P1·Q2, Q5</small></a>
+    <a href="#p2"><b>2</b> Polos, zeros e a resposta<small>natural × forçada · P1·Q4, Q6, Q9</small></a>
+    <a href="#p3"><b>3</b> 2ª ordem: ζ e ω<sub>n</sub><small>4 tipos de resposta · P1·Q1, Q3, Q7</small></a>
+    <a href="#p4"><b>4</b> T<sub>p</sub>, %UP, T<sub>s</sub>, T<sub>r</sub><small>P1·Q8, Q10</small></a>
+  </div>
+  <h3 class="blockt">2º bimestre</h3>
+  <div class="trail">
+    <a href="#p5"><b>5</b> Estável ou não?<small>P2·Q1</small></a>
+    <a href="#p6"><b>6</b> Routh-Hurwitz<small>P2·Q2, Q9</small></a>
+    <a href="#p7"><b>7</b> Erro que sobra<small>P2·Q3, Q4, Q10</small></a>
+    <a href="#p8"><b>8</b> Controladores P, I, D<small>P2·Q5, Q6, Q7</small></a>
+    <a href="#p9"><b>9</b> Ziegler-Nichols<small>P2·Q8</small></a>
   </div>
 </section>
 
 <!-- ============ PARADA 1 ============ -->
 <section id="p1" class="stop">
-  <p class="kicker">Parada 1</p>
+  <p class="kicker">Parada 1 · cai em P1·Q2 e P1·Q5</p>
   <h2>O mapa: o que é um sistema de controle</h2>
 
   <div class="card analogy">
@@ -89,11 +97,187 @@
     <p>Ou seja: <b>denominador da malha fechada = D + N</b>. Igualar a zero dá a <b>equação característica</b>.</p>
     <p class="ex">Ex.: $G = \dfrac{10}{s(s+2)}$ → $D + N = s^2 + 2s + 10$ → $T = \dfrac{10}{s^2+2s+10}$.</p>
   </div>
+  <div class="card step"><span class="n">5</span>
+    <h3>Cada bloco tem um nome (cai muito)</h3>
+    <div class="loop">
+      <span class="blk in">referência</span><span class="arr">→</span>
+      <span class="blk sum">somador<br><b>erro</b></span><span class="arr">→</span>
+      <span class="blk">controlador</span><span class="arr">→</span>
+      <span class="blk">atuador</span><span class="arr">→</span>
+      <span class="blk">processo</span><span class="arr">→</span>
+      <span class="blk out">saída</span>
+    </div>
+    <ul class="clean">
+      <li><b>Sensor</b>: fica no caminho de volta, mede a saída.</li>
+      <li><b>Distúrbio</b>: entra "de cima", na planta (alguém abre a porta da geladeira).</li>
+      <li><b>Ruído</b>: entra no sensor (leitura tremida).</li>
+      <li><b>Planta</b> = atuador + processo.</li>
+    </ul>
+    <p class="why"><b>Ordem para decorar:</b> "Referência, Controlador, Atuador, Processo, Sensor". Primeiro decide (controlador), depois faz força (atuador), depois acontece (processo).</p>
+  </div>
+
+  <div class="card step"><span class="n">6</span>
+    <h3>Aberta × fechada: o que é verdade e o que é pegadinha</h3>
+    <ul class="clean">
+      <li class="g">✔ Aberta: <b>não mede</b> a saída. Simples e barata, mas não corrige distúrbio.</li>
+      <li class="g">✔ Fechada: <b>mede e compara</b> (realimentação) → reduz o erro e rejeita distúrbio.</li>
+      <li class="r">✘ "Aberta é sempre instável" ou "fechada é sempre estável". Falso: depende dos polos.</li>
+      <li class="r">✘ "Aberta é analógica, fechada é digital". Falso: não tem nada a ver.</li>
+    </ul>
+  </div>
 </section>
 
 <!-- ============ PARADA 2 ============ -->
 <section id="p2" class="stop">
-  <p class="kicker">Parada 2 · prepara a Q1</p>
+  <p class="kicker">Parada 2 · cai em P1·Q4, Q6 e Q9</p>
+  <h2>Polos, zeros e as duas partes da resposta</h2>
+
+  <div class="card analogy">
+    <h3>Analogia: bater num sino</h3>
+    <p>O som tem duas partes. O <b>"dim" do martelo</b>, que depende de como você bateu (a entrada). E o <b>ressoar próprio do sino</b>, que depende só do sino e vai sumindo.</p>
+    <div class="three">
+      <div><b class="y">Forçada</b><br>Vem da <b>entrada</b>. É o que fica no final: o regime permanente.</div>
+      <div><b class="y">Natural</b><br>Vem dos <span class="red">polos do sistema</span>. É o começo, o transitório, que some se o sistema for estável.</div>
+    </div>
+  </div>
+
+  <div class="card step"><span class="n">1</span>
+    <h3>Resposta = natural + forçada</h3>
+    $$c(t) = \underbrace{c_{nat}(t)}_{\text{polos do sistema}} + \underbrace{c_{for}(t)}_{\text{polos da entrada}}$$
+    <p class="why"><b>Exemplo:</b> degrau ($\frac1s$) num sistema com polo em −5. O polo da entrada (0) dá uma constante (forçada). O polo −5 dá $e^{-5t}$ (natural), que morre.</p>
+  </div>
+
+  <div class="card step"><span class="n">2</span>
+    <h3>Do desenho para a FT (caminho que cai na prova)</h3>
+    <ol class="clean">
+      <li>Cada <span class="red">✕ em p</span> vira um fator $(s - p)$ <b>embaixo</b>.</li>
+      <li>Cada <span class="blue">○ em z</span> vira um fator $(s - z)$ <b>em cima</b>.</li>
+      <li>Um par $\pr{-a \pm bj}$ junta num fator só: $(s+a)^2 + b^2$.</li>
+    </ol>
+    <div class="plano" data-p="0,0;-2,2;-2,-2" data-z="-1,0" data-cap="✕ em 0 e em −2±2j · ○ em −1"></div>
+    $$\pr{-2\pm2j} \Rightarrow (s+2)^2 + 2^2 = s^2+4s+8 \qquad G = \frac{\zb{(s+1)}}{\pr{s\,(s^2+4s+8)}}$$
+    <p class="why"><b>Por quê o sinal troca:</b> o polo é onde o fator zera. $(s+1)$ zera em $s=-1$.</p>
+  </div>
+
+  <div class="card step"><span class="n">3</span>
+    <h3>Fechar a malha move os polos</h3>
+    <p>$G = \dfrac{1}{s - 0{,}5}$ tem polo em $\pr{+0{,}5}$ (instável sozinha). Com realimentação unitária, $T = \frac{N}{D+N}$:</p>
+    $$T = \frac{1}{(s - 0{,}5) + 1} = \frac{1}{s + 0{,}5}$$
+    <div class="plano" data-p="-0.5,0" data-z="" data-cap="Malha fechada: o polo foi para −0,5 (lado bom)"></div>
+    <p class="why">A realimentação <b>estabilizou</b> o sistema. É por isso que "aberta" e "fechada" podem ter estabilidades diferentes.</p>
+  </div>
+  <p class="goto">Agora tente a <a href="#a4">P1·Q4</a>, a <a href="#a6">P1·Q6</a> e a <a href="#a9">P1·Q9</a>.</p>
+</section>
+
+<!-- ============ PARADA 3 ============ -->
+<section id="p3" class="stop">
+  <p class="kicker">Parada 3 · cai em P1·Q1, Q3 e Q7</p>
+  <h2>2ª ordem: ζ e ω<sub>n</sub> e os 4 tipos de resposta</h2>
+
+  <div class="card analogy">
+    <h3>Analogia: a mola que fecha a porta</h3>
+    <div class="three">
+      <div><b class="y">Sem amortecedor</b><br>A porta bate e volta para sempre. <b>Não amortecida</b>.</div>
+      <div><b class="y">Amortecedor fraco</b><br>Passa um pouco do batente e balança. <b>Subamortecida</b>.</div>
+      <div><b class="y">No ponto certo</b><br>Fecha o mais rápido possível sem passar. <b>Criticamente amortecida</b>.</div>
+      <div><b class="y">Amortecedor duro</b><br>Fecha devagar, sem passar. <b>Superamortecida</b>.</div>
+    </div>
+  </div>
+
+  <div class="card step"><span class="n">1</span>
+    <h3>A forma padrão e a receita</h3>
+    $$G(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n\, s + \omega_n^2}$$
+    <ol class="clean">
+      <li>$\omega_n = \sqrt{\text{termo independente}}$</li>
+      <li>$\zeta = \dfrac{\text{número que multiplica } s}{2\,\omega_n}$</li>
+    </ol>
+    <p class="ex">Ex.: $\dfrac{400}{s^2+12s+400}$ → $\omega_n = \sqrt{400} = 20$ → $\zeta = \dfrac{12}{2\cdot 20} = 0{,}3$.</p>
+    <p class="why">ζ (zeta) é "quanto amortecedor". ω<sub>n</sub> é "quão rápida é a mola".</p>
+  </div>
+
+  <div class="card step"><span class="n">2</span>
+    <h3>O valor de ζ diz o tipo</h3>
+    <div class="curva" data-z="0,0.3,1,2" data-wn="5" data-t="4" data-l="ζ=0,ζ=0,3,ζ=1,ζ=2"></div>
+    <table class="t">
+      <tr><th>ζ</th><th>Nome</th><th>Polos</th><th>Cara do gráfico</th></tr>
+      <tr><td>0</td><td>não amortecida</td><td>$\pm j\omega_n$</td><td>oscila para sempre</td></tr>
+      <tr><td>entre 0 e 1</td><td>subamortecida</td><td>complexos</td><td>passa do final e balança</td></tr>
+      <tr><td>1</td><td>criticamente</td><td>reais iguais</td><td>mais rápida sem passar</td></tr>
+      <tr><td>maior que 1</td><td>superamortecida</td><td>reais diferentes</td><td>lenta, sem passar</td></tr>
+    </table>
+  </div>
+
+  <div class="card step"><span class="n">3</span>
+    <h3>Atalho sem calcular ζ: o Δ de Bhaskara</h3>
+    <p>No denominador $as^2 + bs + c$, faça $\Delta = b^2 - 4ac$:</p>
+    <ul class="clean">
+      <li>$b = 0$ → não amortecida</li>
+      <li>$\Delta &lt; 0$ → sub · $\Delta = 0$ → crítico · $\Delta &gt; 0$ → super</li>
+    </ul>
+    <p class="why"><b>Por quê:</b> Δ negativo = raízes complexas (oscila). Δ zero = raízes iguais.</p>
+  </div>
+
+  <div class="card step"><span class="n">4</span>
+    <h3>Massa-mola-amortecedor</h3>
+    $$G = \frac{1}{Ms^2 + Bs + k}$$
+    <p>Crítico é $\Delta = 0$: $B^2 - 4Mk = 0$, então</p>
+    $$\boxed{B_{crit} = 2\sqrt{M\,k}} \qquad \zeta = \frac{B}{2\sqrt{Mk}}$$
+    <p class="why">M = massa (inércia), B = amortecedor (atrito), k = mola.</p>
+  </div>
+  <p class="goto">Agora tente a <a href="#a1">P1·Q1</a>, a <a href="#a3">P1·Q3</a> e a <a href="#a7">P1·Q7</a>.</p>
+</section>
+
+<!-- ============ PARADA 4 ============ -->
+<section id="p4" class="stop">
+  <p class="kicker">Parada 4 · cai em P1·Q8 e P1·Q10 (discursiva)</p>
+  <h2>As medidas da resposta subamortecida</h2>
+
+  <div class="card analogy">
+    <h3>Analogia: estacionar o carro numa vaga</h3>
+    <ul class="clean">
+      <li><b>T<sub>r</sub> (subida):</b> quanto tempo para ir de 10% a 90% do caminho.</li>
+      <li><b>T<sub>p</sub> (pico):</b> o instante em que você passou mais da vaga.</li>
+      <li><b>%UP (sobressinal):</b> quanto você passou da vaga, em %.</li>
+      <li><b>T<sub>s</sub> (acomodação):</b> quando você para de ir e voltar e fica dentro de ±2%.</li>
+    </ul>
+  </div>
+
+  <div class="card step"><span class="n">1</span>
+    <h3>Onde cada uma fica no gráfico</h3>
+    <div class="curva" data-z="0.421" data-wn="19" data-t="0.7" data-marks="1"></div>
+  </div>
+
+  <div class="card step"><span class="n">2</span>
+    <h3>As fórmulas (na ordem de fazer)</h3>
+    $$\omega_d = \omega_n\sqrt{1-\zeta^2} \qquad T_p = \frac{\pi}{\omega_d}$$
+    $$\%UP = 100\, e^{-\zeta\pi/\sqrt{1-\zeta^2}} \qquad T_s = \frac{4}{\zeta\,\omega_n}$$
+    <p class="why"><b>Por quê nessa ordem:</b> $\sqrt{1-\zeta^2}$ aparece em quase tudo. Calcule uma vez e reaproveite.</p>
+  </div>
+
+  <div class="card step"><span class="n">3</span>
+    <h3>T<sub>r</sub>: pela tabela (o professor dá na prova)</h3>
+    <table class="t">
+      <tr><th>ζ</th><td>0,1</td><td>0,2</td><td>0,3</td><td>0,4</td><td>0,5</td><td>0,6</td><td>0,7</td><td>0,8</td><td>0,9</td></tr>
+      <tr><th>$\omega_n T_r$</th><td>1,104</td><td>1,203</td><td>1,321</td><td>1,463</td><td>1,638</td><td>1,854</td><td>2,126</td><td>2,467</td><td>2,883</td></tr>
+    </table>
+    <p>Ache o número da tabela e divida por ω<sub>n</sub>: $T_r = \dfrac{\text{tabela}}{\omega_n}$. Se o ζ cair no meio, faça uma regra de três entre as duas colunas.</p>
+    <p class="why">Sem tabela: $\omega_n T_r \approx 1{,}768\zeta^3 - 0{,}417\zeta^2 + 1{,}039\zeta + 1$.</p>
+  </div>
+
+  <div class="card step warn"><span class="n">!</span>
+    <h3>Os 3 erros que mais tiram ponto</h3>
+    <ol class="clean">
+      <li>ζ é o termo do s dividido por <b>2ω<sub>n</sub></b>. Não é dividido por ω<sub>n</sub>, nem por $\sqrt{\ }$ do termo do s.</li>
+      <li>ζ de subamortecido fica <b>entre 0 e 1</b>. Se deu 4,5, a conta está errada (e $\sqrt{1-\zeta^2}$ nem existe).</li>
+      <li>T<sub>s</sub> e T<sub>r</sub> usam <b>ω<sub>n</sub></b> (ex.: 19), não o termo independente (361).</li>
+    </ol>
+  </div>
+  <p class="goto">Agora tente a <a href="#a8">P1·Q8</a> e a <a href="#a10">P1·Q10</a>.</p>
+</section>
+
+<!-- ============ PARADA 2 ============ -->
+<section id="p5" class="stop">
+  <p class="kicker">Parada 5 · cai em P2·Q1 e P1·Q9</p>
   <h2>Estável, instável ou marginal?</h2>
 
   <div class="card analogy">
@@ -131,7 +315,7 @@
     <ol class="clean">
       <li><b>Tem sinal trocado</b> (um coeficiente negativo) → <b class="r">instável</b>. Certeza.</li>
       <li><b>Falta alguma potência de s</b> → <b>não é estável</b> (instável ou, no máximo, marginal).</li>
-      <li><b>Todos presentes e positivos</b> → não dá para saber. Vai para o Routh (parada 3).</li>
+      <li><b>Todos presentes e positivos</b> → não dá para saber. Vai para o Routh (parada 6).</li>
     </ol>
     <p class="why"><b>Exceção boa:</b> em 2ª ordem ($as^2+bs+c$), todos presentes e positivos <b>garante</b> estável.</p>
   </div>
@@ -140,12 +324,12 @@
     <h3>Cuidado: zero não decide nada</h3>
     <p>O numerador ($\zb{s+10}$, $\zb{s+1}$...) pode ser ignorado para estabilidade. Olhe <b>só o denominador</b>.</p>
   </div>
-  <p class="goto">Agora tente a <a href="#q1">Q1</a>.</p>
+  <p class="goto">Agora tente a <a href="#b1">P2·Q1</a> e a <a href="#a9">P1·Q9</a>.</p>
 </section>
 
 <!-- ============ PARADA 3 ============ -->
-<section id="p3" class="stop">
-  <p class="kicker">Parada 3 · prepara a Q2 e a Q9</p>
+<section id="p6" class="stop">
+  <p class="kicker">Parada 6 · cai em P2·Q2 e P2·Q9</p>
   <h2>Critério de Routh-Hurwitz</h2>
 
   <div class="card analogy">
@@ -209,12 +393,12 @@
     <p><b>Zero só no 1º elemento de uma linha:</b> troque o 0 por $\varepsilon$ (um número positivo pequenininho) e continue.</p>
     <p><b>Linha inteira de zeros:</b> pegue a linha de cima, monte o polinômio auxiliar, derive e use os coeficientes da derivada no lugar. Indica raízes simétricas (por exemplo $\pm j\omega$).</p>
   </details>
-  <p class="goto">Agora tente a <a href="#q2">Q2</a> e a <a href="#q9">Q9</a>.</p>
+  <p class="goto">Agora tente a <a href="#b2">Q2</a> e a <a href="#b9">Q9</a>.</p>
 </section>
 
 <!-- ============ PARADA 4 ============ -->
-<section id="p4" class="stop">
-  <p class="kicker">Parada 4 · prepara a Q3, a Q4 e a Q10</p>
+<section id="p7" class="stop">
+  <p class="kicker">Parada 7 · cai em P2·Q3, Q4 e Q10</p>
   <h2>Erro de regime permanente</h2>
 
   <div class="card analogy">
@@ -273,12 +457,12 @@
       <li><b>Voltando para G:</b> $G = \dfrac{T}{1 - T}$, ou seja, $G = \dfrac{N}{D - N}$. Depois tabela de ouro.</li>
     </ol>
   </div>
-  <p class="goto">Agora tente a <a href="#q3">Q3</a>, a <a href="#q4">Q4</a> e a <a href="#q10">Q10</a>.</p>
+  <p class="goto">Agora tente a <a href="#b3">Q3</a>, a <a href="#b4">Q4</a> e a <a href="#b10">Q10</a>.</p>
 </section>
 
 <!-- ============ PARADA 5 ============ -->
-<section id="p5" class="stop">
-  <p class="kicker">Parada 5 · prepara a Q5, a Q6 e a Q7</p>
+<section id="p8" class="stop">
+  <p class="kicker">Parada 8 · cai em P2·Q5, Q6 e Q7</p>
   <h2>Controladores P, I, D, PD e PID</h2>
 
   <div class="card analogy">
@@ -343,12 +527,12 @@
       <tr><td>D</td><td><span class="blue">zero</span></td><td>não muda</td><td class="g">diminui</td><td>estabiliza antes</td></tr>
     </table>
   </div>
-  <p class="goto">Agora tente a <a href="#q5">Q5</a>, a <a href="#q6">Q6</a> e a <a href="#q7">Q7</a>.</p>
+  <p class="goto">Agora tente a <a href="#b5">Q5</a>, a <a href="#b6">Q6</a> e a <a href="#b7">Q7</a>.</p>
 </section>
 
 <!-- ============ PARADA 6 ============ -->
-<section id="p6" class="stop">
-  <p class="kicker">Parada 6 · prepara a Q8</p>
+<section id="p9" class="stop">
+  <p class="kicker">Parada 9 · cai em P2·Q8</p>
   <h2>Ziegler-Nichols: sintonia por receita</h2>
 
   <div class="card analogy">
@@ -384,24 +568,182 @@
       <tr><td>PI</td><td>$0{,}45\,K_u$</td><td>$P_u/1{,}2$</td><td>0</td></tr>
       <tr><td>PID</td><td>$0{,}6\,K_u$</td><td>$P_u/2$</td><td>$P_u/8$</td></tr>
     </table>
-    <p class="why"><b>Ligação com o Routh:</b> o $K_u$ é exatamente o K do limite de estabilidade (o K que zera uma linha). Veja o bônus da <a href="#q9">Q9</a>.</p>
+    <p class="why"><b>Ligação com o Routh:</b> o $K_u$ é exatamente o K do limite de estabilidade (o K que zera uma linha). Veja o bônus da <a href="#b9">Q9</a>.</p>
   </div>
 
   <div class="card mnemo">
     <p><b>Frase para não trocar:</b> "<b>Curva</b> = <b>aberta</b> + degrau → L e T. <b>Oscilação</b> = <b>fechada</b> + ganho crítico → $K_u$ e $P_u$."</p>
   </div>
-  <p class="goto">Agora tente a <a href="#q8">Q8</a>.</p>
+  <p class="goto">Agora tente a <a href="#b8">Q8</a>.</p>
+</section>
+
+<!-- ============ PROVA 1 ============ -->
+<section id="prova1" class="stop">
+  <p class="kicker">Prova 1 (1º bimestre)</p>
+  <h2>Prova 1: as 10 questões resolvidas</h2>
+  <p class="lead">Tente cada uma antes de abrir. Clique em "Ver resolução".</p>
+
+  <article id="a1" class="q">
+    <header><b>P1 · Q1</b> Qual curva é qual tipo? <a href="#p3">parada 3</a></header>
+    <div class="curva" data-z="0,0.3,1,2" data-wn="4.3" data-t="4" data-l="A,B,C,D"></div>
+    <p class="opts">a) não amort., sub, crítico, super · b) sub, amort., super, não amort. · c) não amort., super, crítico, sub · d) instável, não amort., super, sub · e) não amort., sub, super, crítico</p>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">A</span><p>Sobe e desce <b>sem parar</b>, sempre com a mesma altura → <b>não amortecida</b> (ζ = 0).</p></div>
+      <div class="card step"><span class="n">B</span><p><b>Passa</b> do valor final e depois acomoda → <b>subamortecida</b>.</p></div>
+      <div class="card step"><span class="n">C</span><p>Não passa, e é a <b>mais rápida</b> das que não passam → <b>criticamente amortecida</b>.</p></div>
+      <div class="card step"><span class="n">D</span><p>Não passa e é a <b>mais lenta</b> → <b>superamortecida</b>.</p></div>
+      <div class="card answer"><p><b>Resposta: a</b>.</p><p class="small">Pegadinha da e: troca crítico e super. Lembre: crítico é o "ponto certo", chega antes.</p></div>
+    </details>
+  </article>
+
+  <article id="a2" class="q">
+    <header><b>P1 · Q2</b> Nome dos blocos A a F <a href="#p1">parada 1</a></header>
+    <p>A entra no somador; B depois do somador; C e D dentro da "planta" (D recebe o distúrbio F de cima); E no caminho de volta, recebendo o ruído.</p>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span><p><b>A</b> entra no somador antes de tudo → <b>referência</b> (o que você quer).</p></div>
+      <div class="card step"><span class="n">2</span><p><b>B</b> recebe o erro e gera o "sinal de controle" → <b>controlador</b>.</p></div>
+      <div class="card step"><span class="n">3</span><p>Dentro da planta, primeiro quem faz força: <b>C = atuador</b>. Depois onde acontece: <b>D = processo</b>.</p></div>
+      <div class="card step"><span class="n">4</span><p><b>E</b> está no caminho de volta e recebe ruído → <b>sensores</b>. <b>F</b> entra na planta de fora → <b>distúrbio</b>.</p></div>
+      <div class="card answer"><p><b>Resposta: d</b> · referência, controlador, atuador, processo, sensores e distúrbio.</p><p class="small">Pegadinha da b: troca atuador e processo, e chama o F de "erro".</p></div>
+    </details>
+  </article>
+
+  <article id="a3" class="q">
+    <header><b>P1 · Q3</b> Natureza da resposta <a href="#p3">parada 3</a></header>
+    $$G(s) = \frac{400}{s^2 + 12s + 400}$$
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span><p>$\omega_n = \sqrt{400} = 20$ rad/s.</p></div>
+      <div class="card step"><span class="n">2</span><p>$\zeta = \dfrac{12}{2\cdot20} = 0{,}3$.</p></div>
+      <div class="card step"><span class="n">3</span><p>$0 &lt; 0{,}3 &lt; 1$ → <b>subamortecida</b>. (Conferindo pelo Δ: $144 - 1600 &lt; 0$.)</p></div>
+      <div class="card answer"><p><b>Resposta: d</b> · subamortecida.</p></div>
+    </details>
+  </article>
+
+  <article id="a4" class="q">
+    <header><b>P1 · Q4</b> Do diagrama de polos e zeros para a FT <a href="#p2">parada 2</a></header>
+    <div class="plano" data-p="0,0;-2,2;-2,-2" data-z="-1,0" data-cap="O desenho da prova: ✕ em 0 e em −2±2j, ○ em −1"></div>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span><p><span class="blue">Zero em −1</span> → $(s+1)$ em cima.</p></div>
+      <div class="card step"><span class="n">2</span><p><span class="red">Polo em 0</span> → $s$ embaixo.</p></div>
+      <div class="card step"><span class="n">3</span><p><span class="red">Par em −2 ± 2j</span> → $(s+2)^2 + 4 = s^2 + 4s + 8$ embaixo.</p></div>
+      <div class="card answer"><p><b>Resposta: D</b> · $\dfrac{s+1}{s\,(s^2+4s+8)}$.</p><p class="small">Pegadinha da B: $s(s+2)(s-2)$ põe polos em ±2 no eixo real, não no par complexo.</p></div>
+    </details>
+  </article>
+
+  <article id="a5" class="q">
+    <header><b>P1 · Q5</b> Malha aberta × fechada <a href="#p1">parada 1</a></header>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span><p>Diferença real: aberta <b>não mede</b> a saída, fechada <b>realimenta</b> e reduz o erro.</p></div>
+      <div class="card step"><span class="n">2</span><p>a e d: estabilidade não depende de ser aberta ou fechada, depende dos polos. b: nada a ver com analógico/digital. e: o comportamento muda, sim.</p></div>
+      <div class="card answer"><p><b>Resposta: c</b>.</p></div>
+    </details>
+  </article>
+
+  <article id="a6" class="q">
+    <header><b>P1 · Q6</b> As duas partes da resposta <a href="#p2">parada 2</a></header>
+    <p>"...componentes que correspondem às características do sistema, independente da entrada, e à contribuição da entrada..."</p>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span><p>"Características do sistema, independente da entrada" = <b>resposta natural</b>.</p></div>
+      <div class="card step"><span class="n">2</span><p>"Contribuição da entrada" = <b>resposta forçada</b>.</p></div>
+      <div class="card step"><span class="n">3</span><p>A b é a única que fala de natural e forçada: a natural aparece no começo (transitório) e a forçada é o que sobra no regime permanente.</p></div>
+      <div class="card answer"><p><b>Resposta: b</b>.</p><p class="small">A e é uma frase verdadeira, mas não responde o tema do enunciado (dividir a resposta em partes).</p></div>
+    </details>
+  </article>
+
+  <article id="a7" class="q">
+    <header><b>P1 · Q7</b> B para ser criticamente amortecido <a href="#p3">parada 3</a></header>
+    $$G = \frac{1}{Ms^2 + Bs + k}, \quad M = 15\ \text{kg}, \quad k = 220\ \text{N/m}$$
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span><p>Crítico = raízes iguais = $\Delta = 0$: $B^2 - 4Mk = 0$.</p></div>
+      <div class="card step"><span class="n">2</span>$$B = 2\sqrt{M k} = 2\sqrt{15\cdot 220} = 2\sqrt{3300} = 2\cdot 57{,}45$$</div>
+      <div class="card answer"><p><b>Resposta: b</b> · $B \approx 114{,}89$ N·s/m.</p><p class="small">A d (80,42) é a pegadinha de quem erra a conta do Δ.</p></div>
+    </details>
+  </article>
+
+  <article id="a8" class="q">
+    <header><b>P1 · Q8</b> W, X, Y e Z no gráfico <a href="#p4">parada 4</a></header>
+    <p>W vai de 0,1 a 0,9 do valor final; X vai até o pico; Y vai até entrar na faixa de ±2%; Z é a altura acima do valor final.</p>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">W</span><p>De 10% a 90% → <b>tempo de subida</b>.</p></div>
+      <div class="card step"><span class="n">X</span><p>Até o ponto mais alto → <b>instante de pico</b>.</p></div>
+      <div class="card step"><span class="n">Y</span><p>Até ficar dentro de 0,98 a 1,02 → <b>tempo de estabelecimento</b> (acomodação).</p></div>
+      <div class="card step"><span class="n">Z</span><p>Quanto passou do final → <b>sobressinal</b>.</p></div>
+      <div class="card answer"><p><b>Resposta: c</b>.</p></div>
+    </details>
+  </article>
+
+  <article id="a9" class="q">
+    <header><b>P1 · Q9</b> FTMF, diagrama e estabilidade (1,5 ponto) <a href="#p2">parada 2</a></header>
+    $$G(s) = \frac{1}{s - 0{,}5}, \quad H = 1$$
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">a</span>
+        <h3>FTMF</h3>
+        $$T = \frac{G}{1+G} = \frac{\frac{1}{s-0{,}5}}{1 + \frac{1}{s-0{,}5}} = \frac{1}{s - 0{,}5 + 1} = \frac{1}{s + 0{,}5}$$
+        <p class="why">Atalho $\frac{N}{D+N}$: N = 1, D = s − 0,5 → D + N = s + 0,5.</p>
+      </div>
+      <div class="card step"><span class="n">b</span>
+        <h3>Diagrama de polos e zeros</h3>
+        <p><span class="red">Polo:</span> $s + 0{,}5 = 0 \Rightarrow s = -0{,}5$. <span class="blue">Zeros:</span> nenhum (o numerador é 1).</p>
+        <div class="plano" data-p="-0.5,0" data-z="" data-cap="Um ✕ em −0,5, nenhum ○"></div>
+      </div>
+      <div class="card step"><span class="n">c</span>
+        <h3>Estabilidade</h3>
+        <p>O único polo está à esquerda → <b class="g">estável</b> em malha fechada.</p>
+        <p class="why">Repare: a malha aberta tinha polo em +0,5 (instável). A realimentação estabilizou.</p>
+      </div>
+      <div class="card answer"><p><b>Respostas:</b> a) $\dfrac{1}{s+0{,}5}$ · b) polo em −0,5, sem zeros · c) estável.</p></div>
+    </details>
+  </article>
+
+  <article id="a10" class="q">
+    <header><b>P1 · Q10</b> ζ, ω<sub>n</sub>, T<sub>p</sub>, %UP, T<sub>s</sub>, T<sub>r</sub> e o esboço (1,5 ponto) <a href="#p4">parada 4</a></header>
+    $$G(s) = \frac{361}{s^2 + 16s + 361}$$
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span>
+        <h3>ω<sub>n</sub> e ζ</h3>
+        $$\omega_n = \sqrt{361} = 19\ \text{rad/s} \qquad \zeta = \frac{16}{2\cdot 19} = \frac{16}{38} \approx 0{,}421$$
+      </div>
+      <div class="card step"><span class="n">2</span>
+        <h3>A peça que se repete</h3>
+        $$\sqrt{1-\zeta^2} = \sqrt{1 - 0{,}177} \approx 0{,}907 \qquad \omega_d = 19\cdot 0{,}907 \approx 17{,}23\ \text{rad/s}$$
+      </div>
+      <div class="card step"><span class="n">3</span>
+        <h3>T<sub>p</sub></h3>
+        $$T_p = \frac{\pi}{17{,}23} \approx 0{,}182\ \text{s}$$
+      </div>
+      <div class="card step"><span class="n">4</span>
+        <h3>%UP</h3>
+        $$\%UP = 100\, e^{-0{,}421\cdot\pi/0{,}907} = 100\,e^{-1{,}458} \approx 23{,}3\%$$
+      </div>
+      <div class="card step"><span class="n">5</span>
+        <h3>T<sub>s</sub></h3>
+        $$T_s = \frac{4}{\zeta\omega_n} = \frac{4}{0{,}421\cdot 19} = \frac{4}{8} = 0{,}5\ \text{s}$$
+        <p class="why">Truque: $\zeta\omega_n$ é sempre a metade do termo do s (16/2 = 8).</p>
+      </div>
+      <div class="card step"><span class="n">6</span>
+        <h3>T<sub>r</sub> pela tabela</h3>
+        <p>ζ = 0,421 fica entre 0,4 (1,463) e 0,5 (1,638). Regra de três: $1{,}463 + 0{,}21\cdot 0{,}175 \approx 1{,}50$.</p>
+        $$T_r = \frac{1{,}50}{19} \approx 0{,}079\ \text{s}$$
+      </div>
+      <div class="card step"><span class="n">b</span>
+        <h3>O esboço</h3>
+        <p>Começa em 0, sobe e cruza o 1, chega no pico de <b>1,233</b> em <b>0,182 s</b>, balança e entra na faixa de ±2% em <b>0,5 s</b>.</p>
+        <div class="curva" data-z="0.421" data-wn="19" data-t="0.7" data-marks="1"></div>
+      </div>
+      <div class="card answer"><p><b>Respostas:</b> ζ ≈ 0,421 · ω<sub>n</sub> = 19 rad/s · T<sub>p</sub> ≈ 0,182 s · %UP ≈ 23,3% · T<sub>s</sub> = 0,5 s · T<sub>r</sub> ≈ 0,079 s.</p></div>
+    </details>
+  </article>
 </section>
 
 <!-- ============ PROVA ============ -->
 <section id="prova" class="stop">
-  <p class="kicker">Prova 2 · 26/11/2026</p>
-  <h2>As 10 questões resolvidas passo a passo</h2>
+  <p class="kicker">Prova 2 (2º bimestre) · 26/11/2026</p>
+  <h2>Prova 2: as 10 questões resolvidas</h2>
   <p class="lead">Tente cada uma antes de abrir. Clique em "Ver resolução".</p>
 
   <!-- Q1 -->
-  <article id="q1" class="q">
-    <header><b>Q1</b> Estável, instável ou marginal? <a href="#p2">parada 2</a></header>
+  <article id="b1" class="q">
+    <header><b>P2 · Q1</b> Estável, instável ou marginal? <a href="#p5">parada 5</a></header>
     $$\text{I: } \frac{2}{s^3+s+1} \qquad \text{II: } \frac{s+1}{s^3-s^2+s+2} \qquad \text{III: } \frac{s+10}{s^3+s^2+s}$$
     <p class="opts">A) todos estáveis · B) I e II estáveis, III instável · C) I estável, II marg., III instáveis · D) I marginal, II e III instáveis · E) I, II e III instáveis</p>
     <details><summary>Ver resolução</summary>
@@ -441,8 +783,8 @@
   </article>
 
   <!-- Q2 -->
-  <article id="q2" class="q">
-    <header><b>Q2</b> Routh com duas trocas de sinal <a href="#p3">parada 3</a></header>
+  <article id="b2" class="q">
+    <header><b>P2 · Q2</b> Routh com duas trocas de sinal <a href="#p6">parada 6</a></header>
     <p>Ao aplicar Routh-Hurwitz, observou-se <b>duas trocas de sinal</b> na primeira coluna. O que se pode afirmar?</p>
     <details><summary>Ver resolução</summary>
       <div class="card step"><span class="n">1</span><p>Regra: <b>nº de trocas = nº de polos no semiplano direito</b>.</p></div>
@@ -453,8 +795,8 @@
   </article>
 
   <!-- Q3 -->
-  <article id="q3" class="q">
-    <header><b>Q3</b> Erro para rampa dada a FTMF <a href="#p4">parada 4</a></header>
+  <article id="b3" class="q">
+    <header><b>P2 · Q3</b> Erro para rampa dada a FTMF <a href="#p7">parada 7</a></header>
     $$T(s) = G_{MF}(s) = \frac{5(s+3)}{s^2 + 9s + 15} \qquad R(s) = \frac{1}{s^2}$$
     <p class="opts">A) 0 · B) 0,27 · C) 1 · D) 3,75 · E) infinito</p>
     <details><summary>Ver resolução</summary>
@@ -480,8 +822,8 @@
   </article>
 
   <!-- Q4 -->
-  <article id="q4" class="q">
-    <header><b>Q4</b> Função erro E(s) para degrau <a href="#p4">parada 4</a></header>
+  <article id="b4" class="q">
+    <header><b>P2 · Q4</b> Função erro E(s) para degrau <a href="#p7">parada 7</a></header>
     $$G(s) = \frac{10}{s(s+2)}, \quad H = 1, \quad R(s) = \frac{1}{s}$$
     <details><summary>Ver resolução</summary>
       <div class="card step"><span class="n">1</span>
@@ -503,8 +845,8 @@
   </article>
 
   <!-- Q5 -->
-  <article id="q5" class="q">
-    <header><b>Q5</b> Efeitos do PD: $C(s) = K_p + K_d s$ <a href="#p5">parada 5</a></header>
+  <article id="b5" class="q">
+    <header><b>P2 · Q5</b> Efeitos do PD: $C(s) = K_p + K_d s$ <a href="#p8">parada 8</a></header>
     <details><summary>Ver resolução</summary>
       <div class="card step"><span class="n">1</span><p>$K_p + K_d s = K_d(s + K_p/K_d)$ → adiciona um <span class="blue">zero</span>, não um polo.</p></div>
       <div class="card step"><span class="n">2</span><p>O D antecipa → mais amortecimento → <b>menos overshoot</b> e <b>resposta mais rápida</b>.</p></div>
@@ -514,8 +856,8 @@
   </article>
 
   <!-- Q6 -->
-  <article id="q6" class="q">
-    <header><b>Q6</b> Efeito principal do P <a href="#p5">parada 5</a></header>
+  <article id="b6" class="q">
+    <header><b>P2 · Q6</b> Efeito principal do P <a href="#p8">parada 8</a></header>
     <details><summary>Ver resolução</summary>
       <div class="card step"><span class="n">1</span><p>P só multiplica o erro por $K_p$. Não cria polo na origem → o tipo não muda → <b>não zera</b> o erro (A errada).</p></div>
       <div class="card step"><span class="n">2</span><p>Mas $K_p$ maior deixa a resposta mais rápida e o erro menor (ex.: tipo 0 ao degrau, $\frac{1}{1+K_p K}$ diminui).</p></div>
@@ -525,8 +867,8 @@
   </article>
 
   <!-- Q7 -->
-  <article id="q7" class="q">
-    <header><b>Q7</b> Para que serve o controlador I <a href="#p5">parada 5</a></header>
+  <article id="b7" class="q">
+    <header><b>P2 · Q7</b> Para que serve o controlador I <a href="#p8">parada 8</a></header>
     <details><summary>Ver resolução</summary>
       <div class="card step"><span class="n">1</span><p>$K_i/s$ adiciona <span class="red">polo na origem</span> → sobe o tipo → erro ao degrau vira 0.</p></div>
       <div class="card step"><span class="n">2</span><p>Ele não deixa mais rápido (C), nem reduz overshoot (E, na verdade costuma aumentar).</p></div>
@@ -535,8 +877,8 @@
   </article>
 
   <!-- Q8 -->
-  <article id="q8" class="q">
-    <header><b>Q8</b> Os dois métodos de Ziegler-Nichols <a href="#p6">parada 6</a></header>
+  <article id="b8" class="q">
+    <header><b>P2 · Q8</b> Os dois métodos de Ziegler-Nichols <a href="#p9">parada 9</a></header>
     <details><summary>Ver resolução</summary>
       <div class="card step"><span class="n">1</span><p><b>Curva de reação:</b> malha aberta + degrau → ganho, constante de tempo e atraso.</p></div>
       <div class="card step"><span class="n">2</span><p><b>Oscilação:</b> malha fechada + sobe ganho → $K_u$ (crítico) e $P_u$ (período).</p></div>
@@ -546,8 +888,8 @@
   </article>
 
   <!-- Q9 -->
-  <article id="q9" class="q">
-    <header><b>Q9</b> Intervalo de K por Routh (1,5 ponto) <a href="#p3">parada 3</a></header>
+  <article id="b9" class="q">
+    <header><b>P2 · Q9</b> Intervalo de K por Routh (1,5 ponto) <a href="#p6">parada 6</a></header>
     $$G(s) = \frac{K\,\zb{(s+20)}}{\pr{s(s+2)(s+3)}}, \quad H = 1$$
     <p class="small">O enunciado escreve "$G_{MF}$", mas pede "malha aberta com realimentação unitária". Então é a G da malha aberta e temos que fechar a malha.</p>
     <details><summary>Ver resolução</summary>
@@ -594,8 +936,8 @@
   </article>
 
   <!-- Q10 -->
-  <article id="q10" class="q">
-    <header><b>Q10</b> Erro, FTMF com P e novo erro (1,5 ponto) <a href="#p4">parada 4</a></header>
+  <article id="b10" class="q">
+    <header><b>P2 · Q10</b> Erro, FTMF com P e novo erro (1,5 ponto) <a href="#p7">parada 7</a></header>
     $$G(s) = \frac{10}{\pr{s}(s+5)}$$
     <details><summary>Ver resolução</summary>
       <div class="card step"><span class="n">A</span>
@@ -624,11 +966,150 @@
   </article>
 </section>
 
+<!-- ============ O QUE MAIS CAI ============ -->
+<section id="cai" class="stop">
+  <p class="kicker">Juntando as duas provas</p>
+  <h2>O que mais deve cair na final</h2>
+  <p class="lead">As duas provas têm o mesmo formato: 8 objetivas de 0,5 e 2 discursivas de 1,5. As discursivas são sempre <b>conta</b>. A lista abaixo está na ordem do que eu acho mais provável, com a evidência de cada um.</p>
+
+  <div class="rank">
+    <div class="card hot"><span class="n">1</span>
+      <h3>Especificações de 2ª ordem (ζ, ω<sub>n</sub>, T<sub>p</sub>, %UP, T<sub>s</sub>, T<sub>r</sub>)</h3>
+      <p class="chips"><span>P1·Q10 discursiva</span><span>P1·Q1</span><span>P1·Q3</span><span>P1·Q7</span><span>P1·Q8</span></p>
+      <p>5 das 10 questões da P1. Quase certo que volta como discursiva. Revise a <a href="#p3">parada 3</a> e a <a href="#p4">parada 4</a>.</p>
+    </div>
+    <div class="card hot"><span class="n">2</span>
+      <h3>Routh-Hurwitz com K (intervalo de estabilidade)</h3>
+      <p class="chips"><span>P2·Q9 discursiva</span><span>P2·Q1</span><span>P2·Q2</span></p>
+      <p>A discursiva mais "certa" do 2º bimestre. Também pode virar a pergunta do K<sub>u</sub> do Ziegler-Nichols. <a href="#p6">Parada 6</a>.</p>
+    </div>
+    <div class="card hot"><span class="n">3</span>
+      <h3>Erro de regime (E(s), K<sub>p</sub>, K<sub>v</sub>, com controlador P)</h3>
+      <p class="chips"><span>P2·Q10 discursiva</span><span>P2·Q3</span><span>P2·Q4</span></p>
+      <p>Três questões na P2. <a href="#p7">Parada 7</a>.</p>
+    </div>
+    <div class="card"><span class="n">4</span>
+      <h3>FTMF + polos + estabilidade</h3>
+      <p class="chips"><span>P1·Q9 discursiva</span><span>P2·Q1</span></p>
+      <p>Aparece nas duas provas e é o primeiro passo das outras contas. <a href="#p2">Parada 2</a> e <a href="#p5">parada 5</a>.</p>
+    </div>
+    <div class="card"><span class="n">5</span>
+      <h3>Teoria: P, I, PD, PID e Ziegler-Nichols</h3>
+      <p class="chips"><span>P2·Q5</span><span>P2·Q6</span><span>P2·Q7</span><span>P2·Q8</span></p>
+      <p>Objetivas rápidas: decore a tabela da <a href="#p8">parada 8</a> e a frase da <a href="#p9">parada 9</a>.</p>
+    </div>
+    <div class="card"><span class="n">6</span>
+      <h3>Vocabulário: blocos, aberta × fechada, natural × forçada, polos → FT</h3>
+      <p class="chips"><span>P1·Q2</span><span>P1·Q4</span><span>P1·Q5</span><span>P1·Q6</span></p>
+      <p>Pontos fáceis. <a href="#p1">Parada 1</a> e <a href="#p2">parada 2</a>.</p>
+    </div>
+  </div>
+
+  <div class="card mnemo">
+    <h3>A aposta para a discursiva: questão misturada</h3>
+    <p>Na P2·Q10 o professor fechou a malha com P e deu $T = \frac{100}{s^2+5s+100}$, que é um 2ª ordem. É muito fácil ele pedir, na mesma questão, <b>FTMF + ζ e %UP + erro</b>, ou <b>Routh + K<sub>u</sub> + Ziegler-Nichols</b>. O reforço R2 e o R3 abaixo treinam exatamente isso.</p>
+  </div>
+
+  <div class="card warn">
+    <h3>Pegadinhas que ele já usou (não caia de novo)</h3>
+    <ul class="clean">
+      <li>Dar o <b>K<sub>v</sub></b> como alternativa do erro (P2·Q3: 3,75 é K<sub>v</sub>, o erro é 1/3,75).</li>
+      <li>Dar a <b>FTMF</b> ou a <b>G</b> como alternativa do E(s) (P2·Q4).</li>
+      <li><b>Trocar</b> os métodos de Ziegler-Nichols (P2·Q8) ou crítico com super (P1·Q1).</li>
+      <li>Frases absolutas: "sempre estável", "sempre instável", "elimina completamente" (P1·Q5, P2·Q6).</li>
+      <li>FT com polos reais quando o desenho mostra par complexo (P1·Q4).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ REFORÇO ============ -->
+<section id="reforco" class="stop">
+  <p class="kicker">Reforço · questões novas no estilo do professor</p>
+  <h2>Treino dos temas que mais caem</h2>
+  <p class="lead">Faça no papel, com calculadora. Depois abra a resposta.</p>
+
+  <article id="r1" class="q">
+    <header><b>R1</b> 2ª ordem completa <a href="#p4">parada 4</a></header>
+    $$G(s) = \frac{225}{s^2 + 18s + 225}$$
+    <p>Ache ζ, ω<sub>n</sub>, T<sub>p</sub>, %UP, T<sub>s</sub> e T<sub>r</sub>. Diga o tipo de resposta.</p>
+    <details><summary>Ver resposta</summary>
+      <div class="card step"><span class="n">1</span><p>$\omega_n = 15$ · $\zeta = 18/30 = 0{,}6$ → subamortecida.</p></div>
+      <div class="card step"><span class="n">2</span><p>$\sqrt{1-0{,}36} = 0{,}8$ · $\omega_d = 12$ · $T_p = \pi/12 \approx 0{,}262$ s.</p></div>
+      <div class="card step"><span class="n">3</span><p>$\%UP = 100\,e^{-0{,}6\pi/0{,}8} = 100\,e^{-2{,}356} \approx 9{,}5\%$.</p></div>
+      <div class="card step"><span class="n">4</span><p>$T_s = 4/9 \approx 0{,}444$ s · $T_r = 1{,}854/15 \approx 0{,}124$ s (tabela em ζ = 0,6).</p></div>
+    </details>
+  </article>
+
+  <article id="r2" class="q">
+    <header><b>R2</b> Misturada: P + 2ª ordem + erro <a href="#p7">parada 7</a></header>
+    $$G(s) = \frac{K}{s(s+4)}, \quad H = 1$$
+    <p>a) FTMF em função de K. b) K para ζ = 0,5. c) %UP e T<sub>s</sub> com esse K. d) Erro para degrau e para rampa.</p>
+    <details><summary>Ver resposta</summary>
+      <div class="card step"><span class="n">a</span><p>$T = \dfrac{K}{s^2 + 4s + K}$.</p></div>
+      <div class="card step"><span class="n">b</span><p>$2\zeta\omega_n = 4 \Rightarrow \omega_n = 4$ (com ζ = 0,5) → $K = \omega_n^2 = 16$.</p></div>
+      <div class="card step"><span class="n">c</span><p>$\%UP = 100\,e^{-0{,}5\pi/0{,}866} \approx 16{,}3\%$ · $T_s = 4/(0{,}5\cdot4) = 2$ s.</p></div>
+      <div class="card step"><span class="n">d</span><p>Tipo 1 → degrau: <b>0</b>. Rampa: $K_v = 16/4 = 4$ → $e = 1/4 = 0{,}25$.</p></div>
+    </details>
+  </article>
+
+  <article id="r3" class="q">
+    <header><b>R3</b> Routh + K<sub>u</sub> + Ziegler-Nichols <a href="#p6">parada 6</a></header>
+    $$G(s) = \frac{K}{s(s+1)(s+4)}, \quad H = 1$$
+    <p>a) Intervalo de K para estabilidade. b) K<sub>u</sub> e P<sub>u</sub>. c) Ganhos de um PID pelo método da oscilação.</p>
+    <details><summary>Ver resposta</summary>
+      <div class="card step"><span class="n">a</span>
+        <p>Equação: $s^3 + 5s^2 + 4s + K = 0$.</p>
+        <table class="t routh">
+          <tr><th>$s^3$</th><td>1</td><td>4</td></tr>
+          <tr><th>$s^2$</th><td>5</td><td>K</td></tr>
+          <tr><th>$s^1$</th><td>$\frac{20-K}{5}$</td><td>0</td></tr>
+          <tr><th>$s^0$</th><td>K</td><td></td></tr>
+        </table>
+        <p>$20 - K > 0$ e $K > 0$ → $\boxed{0 &lt; K &lt; 20}$.</p>
+      </div>
+      <div class="card step"><span class="n">b</span><p>$K_u = 20$. Auxiliar: $5s^2 + 20 = 0 \Rightarrow \omega = 2$ rad/s → $P_u = 2\pi/2 \approx 3{,}14$ s.</p></div>
+      <div class="card step"><span class="n">c</span><p>$K_p = 0{,}6\cdot20 = 12$ · $T_i = P_u/2 \approx 1{,}57$ s · $T_d = P_u/8 \approx 0{,}39$ s.</p></div>
+    </details>
+  </article>
+
+  <article id="r4" class="q">
+    <header><b>R4</b> Erro em sistema tipo 0 <a href="#p7">parada 7</a></header>
+    $$G(s) = \frac{20}{(s+2)(s+5)}, \quad H = 1$$
+    <p>a) Erro ao degrau. b) Erro à rampa. c) Que controlador zera o erro ao degrau?</p>
+    <details><summary>Ver resposta</summary>
+      <div class="card step"><span class="n">a</span><p>Tipo 0 (nenhum polo na origem). $K_p = 20/10 = 2$ → $e = 1/(1+2) \approx 0{,}333$.</p></div>
+      <div class="card step"><span class="n">b</span><p>Tipo 0 com rampa → <b>∞</b>.</p></div>
+      <div class="card step"><span class="n">c</span><p>Um com ação <b>integral</b> (I, PI ou PID): coloca polo na origem e vira tipo 1.</p></div>
+    </details>
+  </article>
+
+  <article id="r5" class="q">
+    <header><b>R5</b> FTMF e estabilidade (estilo P1·Q9) <a href="#p2">parada 2</a></header>
+    <p>Para cada G, com H = 1, ache a FTMF, o polo e diga se é estável: a) $G = \dfrac{2}{s-1}$ · b) $G = \dfrac{1}{s-3}$.</p>
+    <details><summary>Ver resposta</summary>
+      <div class="card step"><span class="n">a</span><p>$T = \dfrac{2}{s - 1 + 2} = \dfrac{2}{s+1}$ → polo $\pr{-1}$ → <b class="g">estável</b>.</p></div>
+      <div class="card step"><span class="n">b</span><p>$T = \dfrac{1}{s - 3 + 1} = \dfrac{1}{s-2}$ → polo $\pr{+2}$ → <b class="r">instável</b>. Realimentar não basta se o ganho for pequeno.</p></div>
+    </details>
+  </article>
+
+  <article id="r6" class="q">
+    <header><b>R6</b> Massa-mola-amortecedor <a href="#p3">parada 3</a></header>
+    <p>$M = 2$ kg, $k = 50$ N/m. a) B para ser crítico. b) Com B = 8 N·s/m, qual o tipo de resposta?</p>
+    <details><summary>Ver resposta</summary>
+      <div class="card step"><span class="n">a</span><p>$B = 2\sqrt{2\cdot50} = 2\cdot10 = 20$ N·s/m.</p></div>
+      <div class="card step"><span class="n">b</span><p>$\zeta = 8/20 = 0{,}4$ → <b>subamortecida</b>.</p></div>
+    </details>
+  </article>
+</section>
+
 <!-- ============ RESUMO ============ -->
 <section id="cola" class="stop">
   <p class="kicker">Para revisar na véspera</p>
   <h2>Resumo em uma tela</h2>
   <div class="grid">
+    <div class="card mini"><h3>2ª ordem</h3>$$\omega_n = \sqrt{c} \quad \zeta = \frac{b}{2\omega_n}$$<p>ζ=0 não amort. · 0&lt;ζ&lt;1 sub · ζ=1 crítico · ζ&gt;1 super.</p></div>
+    <div class="card mini"><h3>Medidas</h3>$$T_p = \frac{\pi}{\omega_n\sqrt{1-\zeta^2}} \quad T_s = \frac{4}{\zeta\omega_n}$$$$\%UP = 100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}}$$</div>
+    <div class="card mini"><h3>Massa-mola</h3>$$B_{crit} = 2\sqrt{Mk}$$<p>Polos → FT: ✕ em p vira $(s-p)$; par $-a\pm bj$ vira $(s+a)^2+b^2$.</p></div>
     <div class="card mini"><h3>Malha fechada</h3>$$T = \frac{G}{1+G} = \frac{N}{D+N}$$</div>
     <div class="card mini"><h3>Estabilidade</h3><p>Todos os <span class="red">polos</span> à esquerda. Sinal trocado → instável. Falta potência → não é estável.</p></div>
     <div class="card mini"><h3>Routh</h3><p>Trocas de sinal na 1ª coluna = polos à direita. Com K: tudo &gt; 0.</p>$$b_1 = \frac{a_2a_1 - a_3a_0}{a_2}$$</div>
@@ -640,7 +1121,7 @@
 </section>
 
 </main>
-<footer class="foot">Material de estudo pessoal · Sistemas de Controle I · Prova 2 (Avaliação Pontual 2º bimestre 2026/2), Prof. Matheus B. Luchini.</footer>
+<footer class="foot">Material de estudo pessoal · Sistemas de Controle I · Provas 1 e 2 (Avaliações Pontuais 2026/2), Prof. Matheus B. Luchini.</footer>
 
 <script src="../assets/vendor/katex/katex.min.js"></script>
 <script src="../assets/vendor/katex/auto-render.min.js"></script>
