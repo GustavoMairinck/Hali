@@ -17,7 +17,7 @@ O progresso (tópicos concluídos, histórico de questões, onde parou) fica sal
 | `audios/` | 18 episódios MP3 (voz sintética pt-BR) |
 | `roteiros/` | roteiro escrito de cada áudio |
 | `exercicios/` | banco de questões e simulado (gabarito separado) |
-| `final/` | trilha "do zero para a final": 6 paradas + Prova 2 (Q1–Q10) resolvida |
+| `final/` | trilha "do zero para a final": 9 paradas, Provas 1 e 2 resolvidas, o que mais deve cair e reforço |
 | `folha-a4/` | folha de consulta em PDF e HTML + justificativa |
 | `referencias/` | bibliografia |
 | `relatorio.md` | relatório de conclusão e sequência de estudos |
