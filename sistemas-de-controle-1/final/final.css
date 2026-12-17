@@ -84,3 +84,10 @@ table.t.routh{width:auto;min-width:260px}
 .curva{margin:10px auto;max-width:520px}
 .curva svg{width:100%;height:auto;display:block}
 .cleg{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:14px;font-weight:700}
+.recipe{background:#121212;border:1px solid var(--y);border-radius:var(--r);padding:14px 16px;margin:0 0 22px;scroll-margin-top:60px}
+.recipe>header{font-size:19px;font-weight:700;margin-bottom:10px}
+.recipe>header b{background:var(--y);color:#000;border-radius:6px;padding:1px 10px;margin-right:8px}
+.exq{background:var(--panel2);border-left:4px solid var(--blue);border-radius:8px;padding:10px 12px}
+.card.tip{border-left:4px solid var(--green)}
+.t.map td{text-align:left}
+.t tr.hlrow td,.t tr.hlrow th{background:rgba(245,197,24,.12)}
