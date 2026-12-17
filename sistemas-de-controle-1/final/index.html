@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hali · Controle do zero para a final</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="final.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="../../" title="Hali — todas as disciplinas">Hali</a>
+  <a class="back" href="../">Sistemas de Controle I</a>
+  <nav id="nav" aria-label="Paradas da trilha">
+    <a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#prova">Prova 2</a><a href="#cola">Resumo</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero">
+  <p class="tag">Prova final · Sistemas de Controle I</p>
+  <h1>Controle do zero, seguindo a Prova 2</h1>
+  <p class="lead">Seis paradas curtas. Cada parada ensina só o que uma ou mais questões da Prova 2 pedem. No fim, as 10 questões resolvidas passo a passo.</p>
+  <div class="legend">
+    <span><i class="dot red"></i> polo (raiz de baixo), desenhado como ✕</span>
+    <span><i class="dot blue"></i> zero (raiz de cima), desenhado como ○</span>
+    <span><i class="dot yel"></i> o que cai na prova</span>
+  </div>
+  <ol class="howto">
+    <li>Leia a parada (5 a 10 minutos cada).</li>
+    <li>Tente a questão da prova ligada a ela, no papel.</li>
+    <li>Só depois abra a resolução e compare.</li>
+  </ol>
+  <div class="trail">
+    <a href="#p1"><b>1</b> O mapa<small>FT, malha fechada, polos e zeros</small></a>
+    <a href="#p2"><b>2</b> Estável ou não?<small>Q1</small></a>
+    <a href="#p3"><b>3</b> Routh-Hurwitz<small>Q2 · Q9</small></a>
+    <a href="#p4"><b>4</b> Erro que sobra<small>Q3 · Q4 · Q10</small></a>
+    <a href="#p5"><b>5</b> Controladores P, I, D<small>Q5 · Q6 · Q7</small></a>
+    <a href="#p6"><b>6</b> Ziegler-Nichols<small>Q8</small></a>
+  </div>
+</section>
+
+<!-- ============ PARADA 1 ============ -->
+<section id="p1" class="stop">
+  <p class="kicker">Parada 1</p>
+  <h2>O mapa: o que é um sistema de controle</h2>
+
+  <div class="card analogy">
+    <h3>Analogia: o piloto automático do carro</h3>
+    <p>Você escolhe <b>100 km/h</b>. O velocímetro <b>mede</b> a velocidade de verdade. O computador <b>compara</b> as duas e pisa mais ou menos no acelerador. O carro é a "planta".</p>
+    <div class="loop">
+      <span class="blk in">Você pede<br><b>R</b></span><span class="arr">→</span>
+      <span class="blk sum">compara<br><b>E = R − C</b></span><span class="arr">→</span>
+      <span class="blk">controlador + carro<br><b>G</b></span><span class="arr">→</span>
+      <span class="blk out">velocidade real<br><b>C</b></span>
+    </div>
+    <p class="small">A saída C volta para o comparador pelo velocímetro (H). Isso é a <b>realimentação</b>. Quando H = 1, chama de <b>realimentação unitária</b>.</p>
+  </div>
+
+  <div class="card step"><span class="n">1</span>
+    <h3>Função de transferência (FT) é a "receita"</h3>
+    <p>Diz como a entrada vira saída:</p>
+    $$G(s) = \frac{C(s)}{R(s)}$$
+    <p class="why"><b>Por quê "s"?</b> Com Laplace, derivada vira multiplicação por s. Uma equação difícil vira uma fração simples.</p>
+  </div>
+
+  <div class="card step"><span class="n">2</span>
+    <h3>Malha aberta × malha fechada</h3>
+    <p><b>Aberta (FTMA):</b> só G, ninguém olha a saída. <b>Fechada (FTMF):</b> mede e corrige.</p>
+    $$\boxed{T(s) = \frac{G(s)}{1 + G(s)H(s)}} \qquad \text{com } H=1:\; T(s) = \frac{G}{1+G}$$
+    <p class="why"><b>De onde vem (2 linhas):</b> $C = G\,E$ e $E = R - C$. Então $C = G(R - C)$, logo $C(1+G) = G\,R$.</p>
+  </div>
+
+  <div class="card step"><span class="n">3</span>
+    <h3>Polos e zeros</h3>
+    <p><span class="red">Polos</span> = valores de s que <b>zeram o denominador</b>. <span class="blue">Zeros</span> = valores que <b>zeram o numerador</b>.</p>
+    $$\frac{\zb{(s+10)}}{\pr{s\,(s^2+s+1)}} \;\Rightarrow\; \zb{\text{zero: } -10}, \quad \pr{\text{polos: } 0,\; -0{,}5 \pm 0{,}87j}$$
+    <div class="plano" data-p="0,0;-0.5,0.866;-0.5,-0.866" data-z="-10,0" data-cap="Plano s: esquerda é o lado bom, direita o lado ruim"></div>
+    <p class="why"><b>Por quê importa?</b> Os <span class="red">polos</span> decidem se o sistema é estável. Os <span class="blue">zeros</span> só mudam o formato da resposta.</p>
+  </div>
+
+  <div class="card step"><span class="n">4</span>
+    <h3>Atalho que você vai usar sempre</h3>
+    <p>Se $G = \dfrac{N}{D}$ (numerador N, denominador D), com H = 1:</p>
+    $$T = \frac{N}{D + N}$$
+    <p>Ou seja: <b>denominador da malha fechada = D + N</b>. Igualar a zero dá a <b>equação característica</b>.</p>
+    <p class="ex">Ex.: $G = \dfrac{10}{s(s+2)}$ → $D + N = s^2 + 2s + 10$ → $T = \dfrac{10}{s^2+2s+10}$.</p>
+  </div>
+</section>
+
+<!-- ============ PARADA 2 ============ -->
+<section id="p2" class="stop">
+  <p class="kicker">Parada 2 · prepara a Q1</p>
+  <h2>Estável, instável ou marginal?</h2>
+
+  <div class="card analogy">
+    <h3>Analogia: uma bolinha</h3>
+    <div class="three">
+      <div><b class="g">Estável</b><br>Dentro de uma tigela. Empurrou, ela volta para o fundo.</div>
+      <div><b class="r">Instável</b><br>Em cima da tigela virada. Empurrou, ela rola e some.</div>
+      <div><b class="y">Marginal</b><br>Numa mesa reta. Empurrou, ela fica onde parou ou balança sem parar.</div>
+    </div>
+  </div>
+
+  <div class="card step"><span class="n">1</span>
+    <h3>Cada polo vira um pedaço da resposta</h3>
+    <table class="t">
+      <tr><th>Polo em</th><th>Vira</th><th>Com o tempo</th></tr>
+      <tr><td>$\pr{-a}$ (esquerda)</td><td>$e^{-at}$</td><td class="g">morre</td></tr>
+      <tr><td>$\pr{+a}$ (direita)</td><td>$e^{+at}$</td><td class="r">explode</td></tr>
+      <tr><td>$\pr{0}$ ou $\pr{\pm j\omega}$ (no eixo)</td><td>constante ou $\cos\omega t$</td><td class="y">fica para sempre</td></tr>
+    </table>
+    <p class="why"><b>Por quê:</b> a transformada de $e^{-at}$ é $\frac{1}{s+a}$. O polo é exatamente o "−a" do expoente.</p>
+  </div>
+
+  <div class="card step"><span class="n">2</span>
+    <h3>A regra do mapa</h3>
+    <div class="plano zones" data-p="-2,1;-2,-1;1.5,0;0,1.5;0,-1.5" data-z="" data-cap="Verde: estável · Vermelho: instável · Eixo amarelo: marginal"></div>
+    <ul class="clean">
+      <li><b class="g">Estável:</b> <b>todos</b> os polos à esquerda.</li>
+      <li><b class="r">Instável:</b> <b>algum</b> polo à direita (ou repetido em cima do eixo).</li>
+      <li><b class="y">Marginal:</b> polo(s) <b>simples</b> em cima do eixo, o resto à esquerda.</li>
+    </ul>
+  </div>
+
+  <div class="card step"><span class="n">3</span>
+    <h3>Atalhos sem calcular raiz (olhe só o denominador)</h3>
+    <ol class="clean">
+      <li><b>Tem sinal trocado</b> (um coeficiente negativo) → <b class="r">instável</b>. Certeza.</li>
+      <li><b>Falta alguma potência de s</b> → <b>não é estável</b> (instável ou, no máximo, marginal).</li>
+      <li><b>Todos presentes e positivos</b> → não dá para saber. Vai para o Routh (parada 3).</li>
+    </ol>
+    <p class="why"><b>Exceção boa:</b> em 2ª ordem ($as^2+bs+c$), todos presentes e positivos <b>garante</b> estável.</p>
+  </div>
+
+  <div class="card step"><span class="n">4</span>
+    <h3>Cuidado: zero não decide nada</h3>
+    <p>O numerador ($\zb{s+10}$, $\zb{s+1}$...) pode ser ignorado para estabilidade. Olhe <b>só o denominador</b>.</p>
+  </div>
+  <p class="goto">Agora tente a <a href="#q1">Q1</a>.</p>
+</section>
+
+<!-- ============ PARADA 3 ============ -->
+<section id="p3" class="stop">
+  <p class="kicker">Parada 3 · prepara a Q2 e a Q9</p>
+  <h2>Critério de Routh-Hurwitz</h2>
+
+  <div class="card analogy">
+    <h3>Analogia: contar viradas de placar</h3>
+    <p>Você monta uma tabelinha e olha só a <b>primeira coluna</b>. Cada vez que o sinal <b>vira</b> (de + para − ou de − para +), conta 1. <b>Cada virada = um polo do lado ruim (direita).</b> Zero viradas = estável.</p>
+    <p class="small">É um jeito de saber onde estão os polos sem precisar achar as raízes.</p>
+  </div>
+
+  <div class="card step"><span class="n">1</span>
+    <h3>Escreva o polinômio em ordem (com os buracos)</h3>
+    $$a_3 s^3 + a_2 s^2 + a_1 s + a_0$$
+    <p class="why">Se faltar uma potência, escreva <b>0</b> no lugar. Ex.: $s^3 + s + 1 = s^3 + 0s^2 + s + 1$.</p>
+  </div>
+
+  <div class="card step"><span class="n">2</span>
+    <h3>As duas primeiras linhas: zigue-zague</h3>
+    <table class="t routh">
+      <tr><th>$s^3$</th><td>$a_3$</td><td>$a_1$</td></tr>
+      <tr><th>$s^2$</th><td>$a_2$</td><td>$a_0$</td></tr>
+    </table>
+    <p class="why">Pegue os coeficientes alternando: 1º em cima, 2º embaixo, 3º em cima, 4º embaixo.</p>
+  </div>
+
+  <div class="card step"><span class="n">3</span>
+    <h3>A linha de baixo: a "cruz"</h3>
+    $$b_1 = \frac{a_2\cdot a_1 - a_3\cdot a_0}{a_2}$$
+    <p>Em palavras: <b>(de baixo × diagonal) − (de cima × diagonal)</b>, dividido pelo primeiro da linha de cima dele.</p>
+    <table class="t routh">
+      <tr><th>$s^3$</th><td>$a_3$</td><td>$a_1$</td></tr>
+      <tr><th>$s^2$</th><td class="hl">$a_2$</td><td>$a_0$</td></tr>
+      <tr><th>$s^1$</th><td>$b_1$</td><td>0</td></tr>
+      <tr><th>$s^0$</th><td>$a_0$</td><td></td></tr>
+    </table>
+    <p class="why">A última linha ($s^0$) sempre repete o termo independente $a_0$.</p>
+  </div>
+
+  <div class="card step"><span class="n">4</span>
+    <h3>Leia a primeira coluna</h3>
+    <p>Sinais $+,+,+,+$ → 0 trocas → <b class="g">estável</b>.<br>Sinais $+,-,+,+$ → 2 trocas → <b class="r">2 polos no semiplano direito</b>.</p>
+  </div>
+
+  <div class="card step"><span class="n">5</span>
+    <h3>Quando tem K: intervalo de estabilidade</h3>
+    <ol class="clean">
+      <li>Monte $D + N = 0$ (parada 1, passo 4), deixando K como letra.</li>
+      <li>Monte a tabela normalmente, com K dentro.</li>
+      <li>Exija que <b>cada</b> elemento da 1ª coluna seja <b>&gt; 0</b>.</li>
+      <li>Junte as condições (intersecção). Isso é o intervalo de K.</li>
+    </ol>
+    <p class="why"><b>Por quê:</b> estável = zero trocas = todos do mesmo sinal (positivos).</p>
+  </div>
+
+  <div class="card step"><span class="n">6</span>
+    <h3>Atalho de conferência para 3ª ordem</h3>
+    <p>$s^3 + a_2 s^2 + a_1 s + a_0$ é estável se <b>todos &gt; 0</b> e</p>
+    $$a_2 \cdot a_1 > a_0$$
+    <p class="why">É o próprio $b_1 > 0$ escrito sem a fração. Ótimo para conferir na prova.</p>
+  </div>
+
+  <details class="card extra"><summary>Casos especiais (se aparecerem)</summary>
+    <p><b>Zero só no 1º elemento de uma linha:</b> troque o 0 por $\varepsilon$ (um número positivo pequenininho) e continue.</p>
+    <p><b>Linha inteira de zeros:</b> pegue a linha de cima, monte o polinômio auxiliar, derive e use os coeficientes da derivada no lugar. Indica raízes simétricas (por exemplo $\pm j\omega$).</p>
+  </details>
+  <p class="goto">Agora tente a <a href="#q2">Q2</a> e a <a href="#q9">Q9</a>.</p>
+</section>
+
+<!-- ============ PARADA 4 ============ -->
+<section id="p4" class="stop">
+  <p class="kicker">Parada 4 · prepara a Q3, a Q4 e a Q10</p>
+  <h2>Erro de regime permanente</h2>
+
+  <div class="card analogy">
+    <h3>Analogia: o piloto automático na subida</h3>
+    <p>Você pede 100 km/h. Depois de tudo acalmar, o carro fica em 98. Esses <b>2 km/h que sobram para sempre</b> são o erro de regime permanente.</p>
+    <p class="small">"Regime permanente" = depois de muito tempo, quando a resposta parou de mudar.</p>
+  </div>
+
+  <div class="card step"><span class="n">1</span>
+    <h3>A função erro E(s)</h3>
+    <p>Com realimentação unitária:</p>
+    $$\boxed{E(s) = \frac{R(s)}{1 + G(s)}}$$
+    <p class="why"><b>De onde vem:</b> $E = R - C$ e $C = G\,E$. Então $E = R - G\,E$, logo $E(1+G) = R$.</p>
+  </div>
+
+  <div class="card step"><span class="n">2</span>
+    <h3>As entradas de teste</h3>
+    <table class="t">
+      <tr><th>Entrada</th><th>No tempo</th><th>R(s)</th></tr>
+      <tr><td>Degrau unitário</td><td>liga e fica em 1</td><td>$\frac{1}{s}$</td></tr>
+      <tr><td>Rampa unitária</td><td>sobe reto, $t$</td><td>$\frac{1}{s^2}$</td></tr>
+      <tr><td>Parábola</td><td>$\frac{t^2}{2}$</td><td>$\frac{1}{s^3}$</td></tr>
+    </table>
+  </div>
+
+  <div class="card step"><span class="n">3</span>
+    <h3>Teorema do valor final</h3>
+    $$e(\infty) = \lim_{s\to 0} s\,E(s)$$
+    <p class="why"><b>Antes de usar:</b> confirme que a malha fechada é <b>estável</b>. Se for instável, não existe "valor final".</p>
+  </div>
+
+  <div class="card step"><span class="n">4</span>
+    <h3>Atalho: o "tipo" do sistema</h3>
+    <p><b>Tipo</b> = quantos <span class="red">polos na origem</span> a G tem (quantos "s" sozinhos multiplicando o denominador).</p>
+    $$\frac{10}{\pr{s}(s+2)} \Rightarrow \text{tipo 1} \qquad \frac{10}{s+2} \Rightarrow \text{tipo 0}$$
+    <p>As constantes:</p>
+    $$K_p = \lim_{s\to0} G \qquad K_v = \lim_{s\to0} s\,G \qquad K_a = \lim_{s\to0} s^2 G$$
+  </div>
+
+  <div class="card step"><span class="n">5</span>
+    <h3>A tabela de ouro</h3>
+    <table class="t">
+      <tr><th></th><th>Degrau</th><th>Rampa</th><th>Parábola</th></tr>
+      <tr><th>Tipo 0</th><td>$\frac{1}{1+K_p}$</td><td>$\infty$</td><td>$\infty$</td></tr>
+      <tr><th>Tipo 1</th><td class="g">0</td><td>$\frac{1}{K_v}$</td><td>$\infty$</td></tr>
+      <tr><th>Tipo 2</th><td class="g">0</td><td class="g">0</td><td>$\frac{1}{K_a}$</td></tr>
+    </table>
+    <p class="why"><b>Por quê:</b> cada polo na origem é um "integrador", que vai somando o erro até ele sumir. Quanto mais integradores, mais tipos de entrada ele persegue sem erro.</p>
+  </div>
+
+  <div class="card step"><span class="n">6</span>
+    <h3>E se a questão já der a malha fechada T(s)?</h3>
+    <p>Dois caminhos (os dois dão o mesmo):</p>
+    <ol class="clean">
+      <li><b>Direto:</b> $E = R\,(1 - T)$, depois valor final. Para degrau: $e = 1 - T(0)$.</li>
+      <li><b>Voltando para G:</b> $G = \dfrac{T}{1 - T}$, ou seja, $G = \dfrac{N}{D - N}$. Depois tabela de ouro.</li>
+    </ol>
+  </div>
+  <p class="goto">Agora tente a <a href="#q3">Q3</a>, a <a href="#q4">Q4</a> e a <a href="#q10">Q10</a>.</p>
+</section>
+
+<!-- ============ PARADA 5 ============ -->
+<section id="p5" class="stop">
+  <p class="kicker">Parada 5 · prepara a Q5, a Q6 e a Q7</p>
+  <h2>Controladores P, I, D, PD e PID</h2>
+
+  <div class="card analogy">
+    <h3>Analogia: três jeitos de dirigir</h3>
+    <div class="three">
+      <div><b class="y">P · presente</b><br>"Estou 10 abaixo, piso proporcional a 10." Rápido, mas sempre sobra um pouquinho de erro.</div>
+      <div><b class="y">I · passado</b><br>"Faz tempo que estou abaixo, vou pisando mais e mais." Insiste até o erro <b>zerar</b>.</div>
+      <div><b class="y">D · futuro</b><br>"Estou chegando rápido demais, vou aliviar antes." Freia o exagero (overshoot).</div>
+    </div>
+  </div>
+
+  <div class="card step"><span class="n">P</span>
+    <h3>Proporcional: $C(s) = K_p$</h3>
+    <ul class="clean">
+      <li>Aumentar $K_p$ → resposta <b>mais rápida</b> e erro <b>menor</b>.</li>
+      <li>Mas <b>não zera</b> o erro (não adiciona polo na origem, então o tipo não muda).</li>
+      <li>$K_p$ grande demais → overshoot e até instabilidade.</li>
+    </ul>
+  </div>
+
+  <div class="card step"><span class="n">I</span>
+    <h3>Integral: $C(s) = \dfrac{K_i}{s}$</h3>
+    <ul class="clean">
+      <li>Adiciona um <span class="red">polo na origem</span> → sobe o tipo em 1.</li>
+      <li>Por isso <b>elimina o erro de regime</b> ao degrau.</li>
+      <li>Efeito colateral: resposta pode ficar mais lenta e oscilar mais.</li>
+    </ul>
+  </div>
+
+  <div class="card step"><span class="n">D</span>
+    <h3>Derivativo: $C(s) = K_d\,s$</h3>
+    <ul class="clean">
+      <li>Reage à <b>velocidade</b> do erro. Antecipa.</li>
+      <li>Aumenta o amortecimento → <b>menos overshoot</b>.</li>
+      <li>Nunca vem sozinho: com erro parado ele vale zero, e amplifica ruído.</li>
+    </ul>
+  </div>
+
+  <div class="card step"><span class="n">PD</span>
+    <h3>$C(s) = K_p + K_d s = K_d\left(s + \frac{K_p}{K_d}\right)$</h3>
+    <p>Adiciona um <span class="blue">zero</span> em $\zb{-K_p/K_d}$. O zero "puxa" o lugar das raízes para a <b>esquerda</b> → mais amortecido, <b>mais rápido</b>, <b>menos overshoot</b>.</p>
+    <div class="plano" data-p="0,0;-2,0" data-z="-4,0" data-cap="PD: o zero azul puxa a resposta para a esquerda (lado bom)"></div>
+    <p class="why">Não mexe no erro de regime (não tem polo na origem).</p>
+  </div>
+
+  <div class="card step"><span class="n">PI</span>
+    <h3>$C(s) = K_p + \dfrac{K_i}{s} = \dfrac{K_p\left(s + \frac{K_i}{K_p}\right)}{\pr{s}}$</h3>
+    <p><span class="red">Polo na origem</span> (zera o erro) + um <span class="blue">zero</span> (para não piorar tanto o transitório).</p>
+  </div>
+
+  <div class="card step"><span class="n">PID</span>
+    <h3>$C(s) = K_p + \dfrac{K_i}{s} + K_d s = \dfrac{K_d s^2 + K_p s + K_i}{\pr{s}}$</h3>
+    <p>Junta tudo: <span class="red">1 polo na origem</span> (I: zera erro) + <span class="blue">2 zeros</span> (D: melhora o transitório).</p>
+  </div>
+
+  <div class="card">
+    <h3>Tabela para decorar</h3>
+    <table class="t">
+      <tr><th>Ação</th><th>Adiciona</th><th>Erro de regime</th><th>Overshoot</th><th>Velocidade</th></tr>
+      <tr><td>P ↑</td><td>só ganho</td><td>diminui, não zera</td><td>aumenta</td><td>mais rápido</td></tr>
+      <tr><td>I</td><td><span class="red">polo em 0</span></td><td class="g">zera</td><td>aumenta</td><td>mais lento</td></tr>
+      <tr><td>D</td><td><span class="blue">zero</span></td><td>não muda</td><td class="g">diminui</td><td>estabiliza antes</td></tr>
+    </table>
+  </div>
+  <p class="goto">Agora tente a <a href="#q5">Q5</a>, a <a href="#q6">Q6</a> e a <a href="#q7">Q7</a>.</p>
+</section>
+
+<!-- ============ PARADA 6 ============ -->
+<section id="p6" class="stop">
+  <p class="kicker">Parada 6 · prepara a Q8</p>
+  <h2>Ziegler-Nichols: sintonia por receita</h2>
+
+  <div class="card analogy">
+    <h3>Analogia: receita de bolo</h3>
+    <p>Em vez de calcular a planta inteira, você faz <b>um teste</b>, mede <b>dois números</b> e coloca numa <b>tabela pronta</b>. Sai o $K_p$, o $T_i$ e o $T_d$.</p>
+  </div>
+
+  <div class="card step"><span class="n">1</span>
+    <h3>Método 1: curva de reação</h3>
+    <ul class="clean">
+      <li><b>Malha ABERTA</b> (sem controlador).</li>
+      <li>Aplica um <b>degrau</b> e grava a curva (tem formato de "S").</li>
+      <li>Traça a tangente no ponto mais inclinado e lê: <b>L</b> (atraso) e <b>T</b> (constante de tempo).</li>
+    </ul>
+    <table class="t">
+      <tr><th></th><th>$K_p$</th><th>$T_i$</th><th>$T_d$</th></tr>
+      <tr><td>P</td><td>$T/L$</td><td>∞</td><td>0</td></tr>
+      <tr><td>PI</td><td>$0{,}9\,T/L$</td><td>$L/0{,}3$</td><td>0</td></tr>
+      <tr><td>PID</td><td>$1{,}2\,T/L$</td><td>$2L$</td><td>$0{,}5L$</td></tr>
+    </table>
+  </div>
+
+  <div class="card step"><span class="n">2</span>
+    <h3>Método 2: oscilação (ou sensibilidade)</h3>
+    <ul class="clean">
+      <li><b>Malha FECHADA</b>, só com P.</li>
+      <li>Sobe $K_p$ até a saída <b>oscilar sem parar</b> (nem cresce, nem morre).</li>
+      <li>Lê: <b>$K_u$</b> (ganho crítico) e <b>$P_u$</b> (período da oscilação).</li>
+    </ul>
+    <table class="t">
+      <tr><th></th><th>$K_p$</th><th>$T_i$</th><th>$T_d$</th></tr>
+      <tr><td>P</td><td>$0{,}5\,K_u$</td><td>∞</td><td>0</td></tr>
+      <tr><td>PI</td><td>$0{,}45\,K_u$</td><td>$P_u/1{,}2$</td><td>0</td></tr>
+      <tr><td>PID</td><td>$0{,}6\,K_u$</td><td>$P_u/2$</td><td>$P_u/8$</td></tr>
+    </table>
+    <p class="why"><b>Ligação com o Routh:</b> o $K_u$ é exatamente o K do limite de estabilidade (o K que zera uma linha). Veja o bônus da <a href="#q9">Q9</a>.</p>
+  </div>
+
+  <div class="card mnemo">
+    <p><b>Frase para não trocar:</b> "<b>Curva</b> = <b>aberta</b> + degrau → L e T. <b>Oscilação</b> = <b>fechada</b> + ganho crítico → $K_u$ e $P_u$."</p>
+  </div>
+  <p class="goto">Agora tente a <a href="#q8">Q8</a>.</p>
+</section>
+
+<!-- ============ PROVA ============ -->
+<section id="prova" class="stop">
+  <p class="kicker">Prova 2 · 26/11/2026</p>
+  <h2>As 10 questões resolvidas passo a passo</h2>
+  <p class="lead">Tente cada uma antes de abrir. Clique em "Ver resolução".</p>
+
+  <!-- Q1 -->
+  <article id="q1" class="q">
+    <header><b>Q1</b> Estável, instável ou marginal? <a href="#p2">parada 2</a></header>
+    $$\text{I: } \frac{2}{s^3+s+1} \qquad \text{II: } \frac{s+1}{s^3-s^2+s+2} \qquad \text{III: } \frac{s+10}{s^3+s^2+s}$$
+    <p class="opts">A) todos estáveis · B) I e II estáveis, III instável · C) I estável, II marg., III instáveis · D) I marginal, II e III instáveis · E) I, II e III instáveis</p>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">I</span>
+        <h3>$s^3 + 0s^2 + s + 1$: falta o $s^2$</h3>
+        <p>Atalho 2: falta potência → <b>não é estável</b>. Confirmando com Routh (o 0 vira $\varepsilon$):</p>
+        <table class="t routh">
+          <tr><th>$s^3$</th><td>1</td><td>1</td><td class="sg">+</td></tr>
+          <tr><th>$s^2$</th><td>$0\to\varepsilon$</td><td>1</td><td class="sg">+</td></tr>
+          <tr><th>$s^1$</th><td>$\frac{\varepsilon-1}{\varepsilon}\approx -\frac1\varepsilon$</td><td>0</td><td class="sg r">−</td></tr>
+          <tr><th>$s^0$</th><td>1</td><td></td><td class="sg">+</td></tr>
+        </table>
+        <p>2 trocas → 2 polos à direita → <b class="r">instável</b>. (Polos: $\pr{-0{,}68}$ e $\pr{0{,}34 \pm 1{,}16j}$.)</p>
+      </div>
+      <div class="card step"><span class="n">II</span>
+        <h3>$s^3 - s^2 + s + 2$: tem um sinal negativo</h3>
+        <p>Atalho 1 → <b class="r">instável</b> na hora. Routh confirma:</p>
+        <table class="t routh">
+          <tr><th>$s^3$</th><td>1</td><td>1</td><td class="sg">+</td></tr>
+          <tr><th>$s^2$</th><td>−1</td><td>2</td><td class="sg r">−</td></tr>
+          <tr><th>$s^1$</th><td>$\frac{(-1)(1)-(1)(2)}{-1}=3$</td><td>0</td><td class="sg">+</td></tr>
+          <tr><th>$s^0$</th><td>2</td><td></td><td class="sg">+</td></tr>
+        </table>
+        <p>2 trocas → 2 polos à direita. (Polos: $\pr{-0{,}81}$ e $\pr{0{,}91 \pm 1{,}28j}$.)</p>
+      </div>
+      <div class="card step"><span class="n">III</span>
+        <h3>$s^3 + s^2 + s = s\,(s^2+s+1)$: falta o termo independente</h3>
+        <p>Polos: $\pr{0}$ e $\pr{-0{,}5 \pm 0{,}87j}$. Um polo <b>em cima do eixo</b> (na origem), os outros à esquerda.</p>
+        <div class="plano" data-p="0,0;-0.5,0.866;-0.5,-0.866" data-z="-10,0" data-cap="III: polo na origem → não é estável"></div>
+        <p>Rigorosamente é <b class="y">marginalmente estável</b>, ou seja, <b>não é estável</b>.</p>
+      </div>
+      <div class="card answer">
+        <p><b>Resposta: E</b> (nenhum dos três é estável).</p>
+        <p class="small">Atenção: nenhuma alternativa diz "I e II instáveis, III marginal", que seria o mais exato. Esse é o exemplo do slide 19 da Aula 3, onde o professor classifica os três como "não estáveis" pelos atalhos. A E é a única que acerta I e II (as alternativas A, B, C e D chamam o I de estável ou marginal, e o Routh mostra 2 polos à direita). Se cair igual na final e você tiver dúvida, vale perguntar ao professor na hora.</p>
+      </div>
+    </details>
+  </article>
+
+  <!-- Q2 -->
+  <article id="q2" class="q">
+    <header><b>Q2</b> Routh com duas trocas de sinal <a href="#p3">parada 3</a></header>
+    <p>Ao aplicar Routh-Hurwitz, observou-se <b>duas trocas de sinal</b> na primeira coluna. O que se pode afirmar?</p>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span><p>Regra: <b>nº de trocas = nº de polos no semiplano direito</b>.</p></div>
+      <div class="card step"><span class="n">2</span><p>2 trocas → 2 polos à direita → <b class="r">instável</b>.</p></div>
+      <div class="card step"><span class="n">3</span><p>Elimina: A, B e E dizem "estável" (errado). C diz marginal (marginal seria linha de zeros, não troca de sinal).</p></div>
+      <div class="card answer"><p><b>Resposta: D</b> · instável, com dois polos no semiplano direito.</p></div>
+    </details>
+  </article>
+
+  <!-- Q3 -->
+  <article id="q3" class="q">
+    <header><b>Q3</b> Erro para rampa dada a FTMF <a href="#p4">parada 4</a></header>
+    $$T(s) = G_{MF}(s) = \frac{5(s+3)}{s^2 + 9s + 15} \qquad R(s) = \frac{1}{s^2}$$
+    <p class="opts">A) 0 · B) 0,27 · C) 1 · D) 3,75 · E) infinito</p>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span>
+        <h3>É estável?</h3>
+        <p>$s^2+9s+15$: 2ª ordem, todos positivos → <b class="g">estável</b>. Pode usar valor final.</p>
+      </div>
+      <div class="card step"><span class="n">2</span>
+        <h3>Volte para a malha aberta: $G = \frac{N}{D-N}$</h3>
+        $$D - N = s^2 + 9s + 15 - (5s + 15) = s^2 + 4s = \pr{s}(s+4)$$
+        $$G(s) = \frac{5(s+3)}{\pr{s}(s+4)} \;\Rightarrow\; \text{tipo 1}$$
+      </div>
+      <div class="card step"><span class="n">3</span>
+        <h3>Tipo 1 com rampa → $1/K_v$</h3>
+        $$K_v = \lim_{s\to0} s\,G = \frac{5\cdot 3}{4} = 3{,}75 \qquad e(\infty) = \frac{1}{3{,}75} = \frac{4}{15} \approx 0{,}27$$
+      </div>
+      <div class="card step"><span class="n">✓</span>
+        <h3>Conferindo pelo caminho direto</h3>
+        $$e = \lim_{s\to0} s\cdot\frac{1}{s^2}\cdot\frac{s(s+4)}{s^2+9s+15} = \frac{4}{15} \approx 0{,}27$$
+      </div>
+      <div class="card answer"><p><b>Resposta: B</b> · 0,27.</p><p class="small">Pegadinha: a D (3,75) é o $K_v$, não o erro. O erro é o inverso.</p></div>
+    </details>
+  </article>
+
+  <!-- Q4 -->
+  <article id="q4" class="q">
+    <header><b>Q4</b> Função erro E(s) para degrau <a href="#p4">parada 4</a></header>
+    $$G(s) = \frac{10}{s(s+2)}, \quad H = 1, \quad R(s) = \frac{1}{s}$$
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span>
+        <h3>Fórmula do erro</h3>
+        $$E(s) = \frac{R(s)}{1+G(s)}$$
+      </div>
+      <div class="card step"><span class="n">2</span>
+        <h3>Calcule $1 + G$ (mesmo denominador)</h3>
+        $$1 + \frac{10}{s(s+2)} = \frac{s(s+2) + 10}{s(s+2)} = \frac{s^2+2s+10}{s(s+2)}$$
+      </div>
+      <div class="card step"><span class="n">3</span>
+        <h3>Divida $R$ por isso (inverte e multiplica)</h3>
+        $$E(s) = \frac{1}{s}\cdot\frac{s(s+2)}{s^2+2s+10} = \frac{s+2}{s^2+2s+10}$$
+        <p class="why">O "s" de fora cancela com o "s" de dentro.</p>
+      </div>
+      <div class="card answer"><p><b>Resposta: E</b> · $\dfrac{s+2}{s^2+2s+10}$.</p>
+        <p class="small">Pegadinhas: A é a FTMF $T(s)$, B é a própria $G$, C esqueceu de multiplicar por $R = 1/s$. Bônus: $e(\infty) = \lim s\,E = 0$, como manda a tabela (tipo 1, degrau).</p></div>
+    </details>
+  </article>
+
+  <!-- Q5 -->
+  <article id="q5" class="q">
+    <header><b>Q5</b> Efeitos do PD: $C(s) = K_p + K_d s$ <a href="#p5">parada 5</a></header>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span><p>$K_p + K_d s = K_d(s + K_p/K_d)$ → adiciona um <span class="blue">zero</span>, não um polo.</p></div>
+      <div class="card step"><span class="n">2</span><p>O D antecipa → mais amortecimento → <b>menos overshoot</b> e <b>resposta mais rápida</b>.</p></div>
+      <div class="card step"><span class="n">3</span><p>Elimina: B e E falam de polo na origem (isso é o I). C fala de polos (é zero). D diz que vai para a direita e reduz amortecimento (é o contrário).</p></div>
+      <div class="card answer"><p><b>Resposta: A</b> · adiciona um zero, acelera a resposta e pode reduzir o overshoot.</p></div>
+    </details>
+  </article>
+
+  <!-- Q6 -->
+  <article id="q6" class="q">
+    <header><b>Q6</b> Efeito principal do P <a href="#p5">parada 5</a></header>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span><p>P só multiplica o erro por $K_p$. Não cria polo na origem → o tipo não muda → <b>não zera</b> o erro (A errada).</p></div>
+      <div class="card step"><span class="n">2</span><p>Mas $K_p$ maior deixa a resposta mais rápida e o erro menor (ex.: tipo 0 ao degrau, $\frac{1}{1+K_p K}$ diminui).</p></div>
+      <div class="card step"><span class="n">3</span><p>C: P maior <b>aumenta</b> overshoot. D: não "torna marginal". E: ele justamente altera o ganho.</p></div>
+      <div class="card answer"><p><b>Resposta: B</b> · melhora o tempo de acomodação e reduz o erro, mas não o elimina.</p></div>
+    </details>
+  </article>
+
+  <!-- Q7 -->
+  <article id="q7" class="q">
+    <header><b>Q7</b> Para que serve o controlador I <a href="#p5">parada 5</a></header>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span><p>$K_i/s$ adiciona <span class="red">polo na origem</span> → sobe o tipo → erro ao degrau vira 0.</p></div>
+      <div class="card step"><span class="n">2</span><p>Ele não deixa mais rápido (C), nem reduz overshoot (E, na verdade costuma aumentar).</p></div>
+      <div class="card answer"><p><b>Resposta: D</b> · eliminar o erro de regime permanente.</p></div>
+    </details>
+  </article>
+
+  <!-- Q8 -->
+  <article id="q8" class="q">
+    <header><b>Q8</b> Os dois métodos de Ziegler-Nichols <a href="#p6">parada 6</a></header>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span><p><b>Curva de reação:</b> malha aberta + degrau → ganho, constante de tempo e atraso.</p></div>
+      <div class="card step"><span class="n">2</span><p><b>Oscilação:</b> malha fechada + sobe ganho → $K_u$ (crítico) e $P_u$ (período).</p></div>
+      <div class="card step"><span class="n">3</span><p>A e E <b>trocam</b> os métodos. C diz que os dois são em malha fechada (curva é aberta). D inventa restrições.</p></div>
+      <div class="card answer"><p><b>Resposta: B</b>.</p></div>
+    </details>
+  </article>
+
+  <!-- Q9 -->
+  <article id="q9" class="q">
+    <header><b>Q9</b> Intervalo de K por Routh (1,5 ponto) <a href="#p3">parada 3</a></header>
+    $$G(s) = \frac{K\,\zb{(s+20)}}{\pr{s(s+2)(s+3)}}, \quad H = 1$$
+    <p class="small">O enunciado escreve "$G_{MF}$", mas pede "malha aberta com realimentação unitária". Então é a G da malha aberta e temos que fechar a malha.</p>
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">1</span>
+        <h3>Equação característica: $D + N = 0$</h3>
+        $$s(s+2)(s+3) + K(s+20) = 0$$
+        <p>Abra: $s(s+2)(s+3) = s(s^2+5s+6) = s^3 + 5s^2 + 6s$.</p>
+        $$s^3 + 5s^2 + (6+K)\,s + 20K = 0$$
+        <p class="why">Junte o $Ks$ com o $6s$, porque os dois multiplicam $s$.</p>
+      </div>
+      <div class="card step"><span class="n">2</span>
+        <h3>Monte a tabela</h3>
+        <table class="t routh">
+          <tr><th>$s^3$</th><td>1</td><td>$6+K$</td></tr>
+          <tr><th>$s^2$</th><td>5</td><td>$20K$</td></tr>
+          <tr><th>$s^1$</th><td>$\frac{5(6+K) - 1\cdot 20K}{5} = 6 - 3K$</td><td>0</td></tr>
+          <tr><th>$s^0$</th><td>$20K$</td><td></td></tr>
+        </table>
+        <p class="why">Conta da linha $s^1$: $\frac{30 + 5K - 20K}{5} = \frac{30 - 15K}{5} = 6 - 3K$.</p>
+      </div>
+      <div class="card step"><span class="n">3</span>
+        <h3>Condições: toda a 1ª coluna &gt; 0</h3>
+        <ul class="clean">
+          <li>1 e 5: já são positivos.</li>
+          <li>$6 - 3K > 0 \Rightarrow K < 2$</li>
+          <li>$20K > 0 \Rightarrow K > 0$</li>
+        </ul>
+      </div>
+      <div class="card step"><span class="n">4</span>
+        <h3>Intersecção</h3>
+        <div class="numline"><span>0</span><i></i><span>2</span></div>
+        $$\boxed{0 < K < 2}$$
+      </div>
+      <div class="card step"><span class="n">✓</span>
+        <h3>Conferência pelo atalho de 3ª ordem</h3>
+        <p>$a_2 a_1 > a_0$: $5(6+K) > 20K \Rightarrow 30 > 15K \Rightarrow K < 2$. Bate.</p>
+      </div>
+      <details class="card extra"><summary>Bônus: o que acontece em K = 2 (liga com Ziegler-Nichols)</summary>
+        <p>Com $K = 2$ a linha $s^1$ zera. Polinômio auxiliar da linha $s^2$: $5s^2 + 40 = 0 \Rightarrow s = \pm j\sqrt8 \approx \pm 2{,}83j$.</p>
+        <p>Os polos ficam em cima do eixo → oscilação sustentada. Então $K_u = 2$ e $P_u = \frac{2\pi}{2{,}83} \approx 2{,}22\,\text{s}$.</p>
+      </details>
+      <div class="card answer"><p><b>Resposta: $0 < K < 2$</b>.</p></div>
+    </details>
+  </article>
+
+  <!-- Q10 -->
+  <article id="q10" class="q">
+    <header><b>Q10</b> Erro, FTMF com P e novo erro (1,5 ponto) <a href="#p4">parada 4</a></header>
+    $$G(s) = \frac{10}{\pr{s}(s+5)}$$
+    <details><summary>Ver resolução</summary>
+      <div class="card step"><span class="n">A</span>
+        <h3>Erro ao degrau unitário</h3>
+        <p>Malha fechada $s^2 + 5s + 10$: 2ª ordem, positivos → estável. G tem <span class="red">1 polo na origem</span> → <b>tipo 1</b>.</p>
+        $$K_p = \lim_{s\to0}\frac{10}{s(s+5)} = \infty \;\Rightarrow\; e(\infty) = \frac{1}{1+\infty} = 0$$
+        <p class="why">Pelo caminho longo: $E = \frac1s\cdot\frac{s(s+5)}{s^2+5s+10}$, então $e = \lim s\,E = \frac{0\cdot5}{10} = 0$.</p>
+      </div>
+      <div class="card step"><span class="n">B</span>
+        <h3>FTMF com $K_p = 10$</h3>
+        <p>Nova malha aberta: $K_p\,G = \dfrac{100}{s(s+5)}$. Usando $T = \frac{N}{D+N}$:</p>
+        $$T(s) = \frac{100}{s^2 + 5s + 100}$$
+      </div>
+      <div class="card step"><span class="n">C</span>
+        <h3>Novo erro ao degrau</h3>
+        $$e(\infty) = 1 - T(0) = 1 - \frac{100}{100} = 0$$
+        <p class="why">O P não colocou nem tirou polo na origem: continua tipo 1, erro continua 0.</p>
+      </div>
+      <div class="card step"><span class="n">!</span>
+        <h3>O que o P mudou então?</h3>
+        <p>Só o transitório. Polos foram de $\pr{-2{,}5 \pm 1{,}94j}$ para $\pr{-2{,}5 \pm 9{,}68j}$: oscila <b>mais rápido</b> e com <b>mais overshoot</b> ($\zeta$ caiu de 0,79 para 0,25).</p>
+      </div>
+      <div class="card answer"><p><b>Respostas:</b> A) $0$ · B) $\dfrac{100}{s^2+5s+100}$ · C) $0$.</p>
+        <p class="small">Se o professor quis dizer em A "sem realimentação" (malha aberta pura), o erro cresceria sem parar. A leitura usual nesta matéria é com realimentação unitária, como acima.</p></div>
+    </details>
+  </article>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section id="cola" class="stop">
+  <p class="kicker">Para revisar na véspera</p>
+  <h2>Resumo em uma tela</h2>
+  <div class="grid">
+    <div class="card mini"><h3>Malha fechada</h3>$$T = \frac{G}{1+G} = \frac{N}{D+N}$$</div>
+    <div class="card mini"><h3>Estabilidade</h3><p>Todos os <span class="red">polos</span> à esquerda. Sinal trocado → instável. Falta potência → não é estável.</p></div>
+    <div class="card mini"><h3>Routh</h3><p>Trocas de sinal na 1ª coluna = polos à direita. Com K: tudo &gt; 0.</p>$$b_1 = \frac{a_2a_1 - a_3a_0}{a_2}$$</div>
+    <div class="card mini"><h3>Erro</h3>$$E = \frac{R}{1+G} \quad e = \lim_{s\to0} sE$$<p>Tipo 1: degrau 0, rampa $1/K_v$.</p></div>
+    <div class="card mini"><h3>P · I · D</h3><p>P: mais rápido, erro menor, não zera. I: <span class="red">polo em 0</span>, zera erro. D/PD: <span class="blue">zero</span>, menos overshoot.</p></div>
+    <div class="card mini"><h3>Ziegler-Nichols</h3><p>Curva: aberta + degrau → L, T. Oscilação: fechada + $K_u$, $P_u$.</p></div>
+  </div>
+  <p class="small">Teoria completa de cada assunto: <a href="../#mapa">tópicos 13 a 18 do site</a>. Folha de consulta: <a href="../#folha">Folha A4</a>.</p>
+</section>
+
+</main>
+<footer class="foot">Material de estudo pessoal · Sistemas de Controle I · Prova 2 (Avaliação Pontual 2º bimestre 2026/2), Prof. Matheus B. Luchini.</footer>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="final.js"></script>
+</body>
+</html>
