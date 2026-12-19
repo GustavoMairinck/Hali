@@ -588,6 +588,7 @@
     <div class="curva" data-z="0,0.3,1,2" data-wn="4.3" data-t="4" data-l="A,B,C,D"></div>
     <p class="opts">a) não amort., sub, crítico, super · b) sub, amort., super, não amort. · c) não amort., super, crítico, sub · d) instável, não amort., super, sub · e) não amort., sub, super, crítico</p>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p3">ver receita</a></h3><ol><li>Oscila sem parar → não amortecida</li><li>Passa do final e acomoda → subamortecida</li><li>Não passa e é a mais rápida → crítica</li><li>Não passa e é a mais lenta → superamortecida</li></ol></div>
       <div class="card step"><span class="n">A</span><p>Sobe e desce <b>sem parar</b>, sempre com a mesma altura → <b>não amortecida</b> (ζ = 0).</p></div>
       <div class="card step"><span class="n">B</span><p><b>Passa</b> do valor final e depois acomoda → <b>subamortecida</b>.</p></div>
       <div class="card step"><span class="n">C</span><p>Não passa, e é a <b>mais rápida</b> das que não passam → <b>criticamente amortecida</b>.</p></div>
@@ -600,6 +601,7 @@
     <header><b>P1 · Q2</b> Nome dos blocos A a F <a href="#p1">parada 1</a></header>
     <p>A entra no somador; B depois do somador; C e D dentro da "planta" (D recebe o distúrbio F de cima); E no caminho de volta, recebendo o ruído.</p>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p1">ver receita</a></h3><ol><li>Entra no somador → referência</li><li>Logo depois do somador → controlador</li><li>Dentro da planta: primeiro atuador, depois processo</li><li>Caminho de volta → sensor; entra de fora → distúrbio</li></ol></div>
       <div class="card step"><span class="n">1</span><p><b>A</b> entra no somador antes de tudo → <b>referência</b> (o que você quer).</p></div>
       <div class="card step"><span class="n">2</span><p><b>B</b> recebe o erro e gera o "sinal de controle" → <b>controlador</b>.</p></div>
       <div class="card step"><span class="n">3</span><p>Dentro da planta, primeiro quem faz força: <b>C = atuador</b>. Depois onde acontece: <b>D = processo</b>.</p></div>
@@ -612,6 +614,7 @@
     <header><b>P1 · Q3</b> Natureza da resposta <a href="#p3">parada 3</a></header>
     $$G(s) = \frac{400}{s^2 + 12s + 400}$$
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p3">ver receita</a></h3><ol><li>Ache ω<sub>n</sub> = raiz do número sozinho</li><li>Ache ζ = número do s ÷ 2ω<sub>n</sub></li><li>Compare ζ com 0 e com 1</li></ol></div>
       <div class="card step"><span class="n">1</span><p>$\omega_n = \sqrt{400} = 20$ rad/s.</p></div>
       <div class="card step"><span class="n">2</span><p>$\zeta = \dfrac{12}{2\cdot20} = 0{,}3$.</p></div>
       <div class="card step"><span class="n">3</span><p>$0 &lt; 0{,}3 &lt; 1$ → <b>subamortecida</b>. (Conferindo pelo Δ: $144 - 1600 &lt; 0$.)</p></div>
@@ -623,6 +626,7 @@
     <header><b>P1 · Q4</b> Do diagrama de polos e zeros para a FT <a href="#p2">parada 2</a></header>
     <div class="plano" data-p="0,0;-2,2;-2,-2" data-z="-1,0" data-cap="O desenho da prova: ✕ em 0 e em −2±2j, ○ em −1"></div>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p2">ver receita</a></h3><ol><li>Cada zero z vira (s − z) em cima</li><li>Cada polo real p vira (s − p) embaixo</li><li>Cada par −a ± bj vira (s + a)² + b² embaixo</li></ol></div>
       <div class="card step"><span class="n">1</span><p><span class="blue">Zero em −1</span> → $(s+1)$ em cima.</p></div>
       <div class="card step"><span class="n">2</span><p><span class="red">Polo em 0</span> → $s$ embaixo.</p></div>
       <div class="card step"><span class="n">3</span><p><span class="red">Par em −2 ± 2j</span> → $(s+2)^2 + 4 = s^2 + 4s + 8$ embaixo.</p></div>
@@ -633,6 +637,7 @@
   <article id="a5" class="q">
     <header><b>P1 · Q5</b> Malha aberta × fechada <a href="#p1">parada 1</a></header>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p1">ver receita</a></h3><ol><li>Aberta não mede; fechada mede e corrige</li><li>Elimine frases absolutas ("sempre estável")</li><li>Elimine o que não tem a ver (analógico/digital)</li></ol></div>
       <div class="card step"><span class="n">1</span><p>Diferença real: aberta <b>não mede</b> a saída, fechada <b>realimenta</b> e reduz o erro.</p></div>
       <div class="card step"><span class="n">2</span><p>a e d: estabilidade não depende de ser aberta ou fechada, depende dos polos. b: nada a ver com analógico/digital. e: o comportamento muda, sim.</p></div>
       <div class="card answer"><p><b>Resposta: c</b>.</p></div>
@@ -643,6 +648,7 @@
     <header><b>P1 · Q6</b> As duas partes da resposta <a href="#p2">parada 2</a></header>
     <p>"...componentes que correspondem às características do sistema, independente da entrada, e à contribuição da entrada..."</p>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p2">ver receita</a></h3><ol><li>Depende só do sistema → natural (o começo)</li><li>Depende da entrada → forçada (o final)</li><li>Procure a alternativa que fala dessas duas</li></ol></div>
       <div class="card step"><span class="n">1</span><p>"Características do sistema, independente da entrada" = <b>resposta natural</b>.</p></div>
       <div class="card step"><span class="n">2</span><p>"Contribuição da entrada" = <b>resposta forçada</b>.</p></div>
       <div class="card step"><span class="n">3</span><p>A b é a única que fala de natural e forçada: a natural aparece no começo (transitório) e a forçada é o que sobra no regime permanente.</p></div>
@@ -654,6 +660,7 @@
     <header><b>P1 · Q7</b> B para ser criticamente amortecido <a href="#p3">parada 3</a></header>
     $$G = \frac{1}{Ms^2 + Bs + k}, \quad M = 15\ \text{kg}, \quad k = 220\ \text{N/m}$$
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p3">ver receita</a></h3><ol><li>Crítico é Δ = 0, então B = 2√(Mk)</li><li>Faça a conta</li><li>Se a questão já deu B: ζ = B ÷ B<sub>crit</sub> e compare com 1</li></ol></div>
       <div class="card step"><span class="n">1</span><p>Crítico = raízes iguais = $\Delta = 0$: $B^2 - 4Mk = 0$.</p></div>
       <div class="card step"><span class="n">2</span>$$B = 2\sqrt{M k} = 2\sqrt{15\cdot 220} = 2\sqrt{3300} = 2\cdot 57{,}45$$</div>
       <div class="card answer"><p><b>Resposta: b</b> · $B \approx 114{,}89$ N·s/m.</p><p class="small">A d (80,42) é a pegadinha de quem erra a conta do Δ.</p></div>
@@ -664,6 +671,7 @@
     <header><b>P1 · Q8</b> W, X, Y e Z no gráfico <a href="#p4">parada 4</a></header>
     <p>W vai de 0,1 a 0,9 do valor final; X vai até o pico; Y vai até entrar na faixa de ±2%; Z é a altura acima do valor final.</p>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p4">ver receita</a></h3><ol><li>De 10% a 90% → subida</li><li>Até o ponto mais alto → pico</li><li>Até ficar em ±2% → acomodação</li><li>Altura acima do final → sobressinal</li></ol></div>
       <div class="card step"><span class="n">W</span><p>De 10% a 90% → <b>tempo de subida</b>.</p></div>
       <div class="card step"><span class="n">X</span><p>Até o ponto mais alto → <b>instante de pico</b>.</p></div>
       <div class="card step"><span class="n">Y</span><p>Até ficar dentro de 0,98 a 1,02 → <b>tempo de estabelecimento</b> (acomodação).</p></div>
@@ -676,6 +684,7 @@
     <header><b>P1 · Q9</b> FTMF, diagrama e estabilidade (1,5 ponto) <a href="#p2">parada 2</a></header>
     $$G(s) = \frac{1}{s - 0{,}5}, \quad H = 1$$
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#ra">ver receita</a></h3><ol><li>Separe N (cima) e D (baixo)</li><li>Malha fechada: N em cima, D + N embaixo</li><li>Polo: o valor de s que zera o de baixo</li><li>Polo negativo = estável, positivo = instável</li></ol></div>
       <div class="card step"><span class="n">a</span>
         <h3>FTMF</h3>
         $$T = \frac{G}{1+G} = \frac{\frac{1}{s-0{,}5}}{1 + \frac{1}{s-0{,}5}} = \frac{1}{s - 0{,}5 + 1} = \frac{1}{s + 0{,}5}$$
@@ -699,6 +708,7 @@
     <header><b>P1 · Q10</b> ζ, ω<sub>n</sub>, T<sub>p</sub>, %UP, T<sub>s</sub>, T<sub>r</sub> e o esboço (1,5 ponto) <a href="#p4">parada 4</a></header>
     $$G(s) = \frac{361}{s^2 + 16s + 361}$$
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rb">ver receita</a></h3><ol><li>Deixe o s² sozinho (divida se precisar)</li><li>ω<sub>n</sub> = √(número sozinho)</li><li>ζ = número do s ÷ 2ω<sub>n</sub></li><li>Peça: √(1 − ζ²) e ω<sub>d</sub></li><li>T<sub>p</sub> = π ÷ ω<sub>d</sub></li><li>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></li><li>T<sub>s</sub> = 4 ÷ ζω<sub>n</sub></li><li>T<sub>r</sub> = tabela ÷ ω<sub>n</sub></li></ol></div>
       <div class="card step"><span class="n">1</span>
         <h3>ω<sub>n</sub> e ζ</h3>
         $$\omega_n = \sqrt{361} = 19\ \text{rad/s} \qquad \zeta = \frac{16}{2\cdot 19} = \frac{16}{38} \approx 0{,}421$$
@@ -747,6 +757,7 @@
     $$\text{I: } \frac{2}{s^3+s+1} \qquad \text{II: } \frac{s+1}{s^3-s^2+s+2} \qquad \text{III: } \frac{s+10}{s^3+s^2+s}$$
     <p class="opts">A) todos estáveis · B) I e II estáveis, III instável · C) I estável, II marg., III instáveis · D) I marginal, II e III instáveis · E) I, II e III instáveis</p>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p5">ver receita</a></h3><ol><li>Tem sinal negativo? → instável</li><li>Falta potência? Fatore e ache os polos no eixo</li><li>Todos positivos e 3ª ordem: teste a₂·a₁ &gt; a₀</li><li>Decida</li></ol></div>
       <div class="card step"><span class="n">I</span>
         <h3>$s^3 + 0s^2 + s + 1$: falta o $s^2$</h3>
         <p>Atalho 2: falta potência → <b>não é estável</b>. Confirmando com Routh (o 0 vira $\varepsilon$):</p>
@@ -787,6 +798,7 @@
     <header><b>P2 · Q2</b> Routh com duas trocas de sinal <a href="#p6">parada 6</a></header>
     <p>Ao aplicar Routh-Hurwitz, observou-se <b>duas trocas de sinal</b> na primeira coluna. O que se pode afirmar?</p>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p6">ver receita</a></h3><ol><li>Escreva só os sinais da 1ª coluna</li><li>Conte as viradas (+ para − ou − para +)</li><li>Viradas = polos à direita; zero viradas = estável</li></ol></div>
       <div class="card step"><span class="n">1</span><p>Regra: <b>nº de trocas = nº de polos no semiplano direito</b>.</p></div>
       <div class="card step"><span class="n">2</span><p>2 trocas → 2 polos à direita → <b class="r">instável</b>.</p></div>
       <div class="card step"><span class="n">3</span><p>Elimina: A, B e E dizem "estável" (errado). C diz marginal (marginal seria linha de zeros, não troca de sinal).</p></div>
@@ -800,6 +812,7 @@
     $$T(s) = G_{MF}(s) = \frac{5(s+3)}{s^2 + 9s + 15} \qquad R(s) = \frac{1}{s^2}$$
     <p class="opts">A) 0 · B) 0,27 · C) 1 · D) 3,75 · E) infinito</p>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rd">ver receita</a></h3><ol><li>Confira se é estável</li><li>Degrau: e = 1 − T(0). Rampa: volte para G = N ÷ (D − N)</li><li>Conte os s sozinhos embaixo (tipo)</li><li>Use a tabela de ouro</li></ol></div>
       <div class="card step"><span class="n">1</span>
         <h3>É estável?</h3>
         <p>$s^2+9s+15$: 2ª ordem, todos positivos → <b class="g">estável</b>. Pode usar valor final.</p>
@@ -826,6 +839,7 @@
     <header><b>P2 · Q4</b> Função erro E(s) para degrau <a href="#p7">parada 7</a></header>
     $$G(s) = \frac{10}{s(s+2)}, \quad H = 1, \quad R(s) = \frac{1}{s}$$
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rd">ver receita</a></h3><ol><li>Separe D e N e faça D + N</li><li>E(s) = R(s) · D ÷ (D + N)</li><li>Simplifique (o s do degrau cancela)</li><li>Se pedir o erro: lim s·E(s)</li></ol></div>
       <div class="card step"><span class="n">1</span>
         <h3>Fórmula do erro</h3>
         $$E(s) = \frac{R(s)}{1+G(s)}$$
@@ -848,6 +862,7 @@
   <article id="b5" class="q">
     <header><b>P2 · Q5</b> Efeitos do PD: $C(s) = K_p + K_d s$ <a href="#p8">parada 8</a></header>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p8">ver receita</a></h3><ol><li>PD adiciona um zero (não polo)</li><li>D aumenta o amortecimento → menos overshoot e mais rápido</li><li>Elimine as que falam de polo na origem (isso é o I)</li></ol></div>
       <div class="card step"><span class="n">1</span><p>$K_p + K_d s = K_d(s + K_p/K_d)$ → adiciona um <span class="blue">zero</span>, não um polo.</p></div>
       <div class="card step"><span class="n">2</span><p>O D antecipa → mais amortecimento → <b>menos overshoot</b> e <b>resposta mais rápida</b>.</p></div>
       <div class="card step"><span class="n">3</span><p>Elimina: B e E falam de polo na origem (isso é o I). C fala de polos (é zero). D diz que vai para a direita e reduz amortecimento (é o contrário).</p></div>
@@ -859,6 +874,7 @@
   <article id="b6" class="q">
     <header><b>P2 · Q6</b> Efeito principal do P <a href="#p8">parada 8</a></header>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p8">ver receita</a></h3><ol><li>P só multiplica o erro</li><li>Não cria polo na origem → não zera o erro</li><li>K<sub>p</sub> maior → mais rápido, erro menor, mais overshoot</li></ol></div>
       <div class="card step"><span class="n">1</span><p>P só multiplica o erro por $K_p$. Não cria polo na origem → o tipo não muda → <b>não zera</b> o erro (A errada).</p></div>
       <div class="card step"><span class="n">2</span><p>Mas $K_p$ maior deixa a resposta mais rápida e o erro menor (ex.: tipo 0 ao degrau, $\frac{1}{1+K_p K}$ diminui).</p></div>
       <div class="card step"><span class="n">3</span><p>C: P maior <b>aumenta</b> overshoot. D: não "torna marginal". E: ele justamente altera o ganho.</p></div>
@@ -870,6 +886,7 @@
   <article id="b7" class="q">
     <header><b>P2 · Q7</b> Para que serve o controlador I <a href="#p8">parada 8</a></header>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p8">ver receita</a></h3><ol><li>Quer zerar o erro? → I</li><li>Quer menos overshoot? → D</li><li>Quer mais rápido e erro menor? → P</li></ol></div>
       <div class="card step"><span class="n">1</span><p>$K_i/s$ adiciona <span class="red">polo na origem</span> → sobe o tipo → erro ao degrau vira 0.</p></div>
       <div class="card step"><span class="n">2</span><p>Ele não deixa mais rápido (C), nem reduz overshoot (E, na verdade costuma aumentar).</p></div>
       <div class="card answer"><p><b>Resposta: D</b> · eliminar o erro de regime permanente.</p></div>
@@ -880,6 +897,7 @@
   <article id="b8" class="q">
     <header><b>P2 · Q8</b> Os dois métodos de Ziegler-Nichols <a href="#p9">parada 9</a></header>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p9">ver receita</a></h3><ol><li>Curva de reação = aberta + degrau → L e T</li><li>Oscilação = fechada + ganho crítico → K<sub>u</sub> e P<sub>u</sub></li><li>Elimine as que trocam os dois</li></ol></div>
       <div class="card step"><span class="n">1</span><p><b>Curva de reação:</b> malha aberta + degrau → ganho, constante de tempo e atraso.</p></div>
       <div class="card step"><span class="n">2</span><p><b>Oscilação:</b> malha fechada + sobe ganho → $K_u$ (crítico) e $P_u$ (período).</p></div>
       <div class="card step"><span class="n">3</span><p>A e E <b>trocam</b> os métodos. C diz que os dois são em malha fechada (curva é aberta). D inventa restrições.</p></div>
@@ -893,6 +911,7 @@
     $$G(s) = \frac{K\,\zb{(s+20)}}{\pr{s(s+2)(s+3)}}, \quad H = 1$$
     <p class="small">O enunciado escreve "$G_{MF}$", mas pede "malha aberta com realimentação unitária". Então é a G da malha aberta e temos que fechar a malha.</p>
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc">ver receita</a></h3><ol><li>Abra o de baixo, dois parênteses por vez</li><li>Some o N: D + N = 0</li><li>Monte a tabela em zigue-zague</li><li>Linha s¹ com a cruz</li><li>Cada elemento da 1ª coluna &gt; 0</li><li>Junte as condições (e ache K<sub>u</sub> se pedir)</li></ol></div>
       <div class="card step"><span class="n">1</span>
         <h3>Equação característica: $D + N = 0$</h3>
         $$s(s+2)(s+3) + K(s+20) = 0$$
@@ -940,6 +959,7 @@
     <header><b>P2 · Q10</b> Erro, FTMF com P e novo erro (1,5 ponto) <a href="#p7">parada 7</a></header>
     $$G(s) = \frac{10}{\pr{s}(s+5)}$$
     <details><summary>Ver resolução</summary>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rd">ver receita</a></h3><ol><li>Erro original pelo tipo</li><li>Multiplique a G pelo K<sub>p</sub></li><li>FTMF com N ÷ (D + N)</li><li>Novo erro (tipo ou 1 − T(0))</li></ol></div>
       <div class="card step"><span class="n">A</span>
         <h3>Erro ao degrau unitário</h3>
         <p>Malha fechada $s^2 + 5s + 10$: 2ª ordem, positivos → estável. G tem <span class="red">1 polo na origem</span> → <b>tipo 1</b>.</p>
@@ -1348,14 +1368,14 @@
 <section id="treino" class="stop">
   <p class="kicker">Treino · perguntas derivadas das provas</p>
   <h2>Treino com valores diferentes</h2>
-  <p class="lead">Cada grupo é uma questão das provas com outros números. Resolva no papel, depois clique em "Ver como resolver" para conferir passo a passo.</p>
+  <p class="lead">Cada grupo é uma questão das provas com outros números. Resolva no papel, depois clique em "Ver como resolver": primeiro aparece a receita ("para questões assim, faça isso"), depois cada passo dela aplicado aos números.</p>
   <div class="tindex">
     <a href="#tg1">Tipo de resposta pelo ζ <small>P1·Q1 e P1·Q3</small></a>
     <a href="#tg2">Massa-mola-amortecedor <small>P1·Q7</small></a>
     <a href="#tg3">Do desenho de polos e zeros para a FT <small>P1·Q4</small></a>
     <a href="#tg4">FTMF de 1ª ordem, polo e estabilidade <small>P1·Q9</small></a>
     <a href="#tg5">Especificações de 2ª ordem (discursiva) <small>P1·Q10</small></a>
-    <a href="#tg6">Estável, instável ou marginal? <small>P2·Q1</small></a>
+    <a href="#tg6">Estável, instável ou marginal? <small>P2·Q1 e P2·Q2</small></a>
     <a href="#tg7">Routh com K (discursiva) <small>P2·Q9</small></a>
     <a href="#tg8">Erro de regime dada a FTMF <small>P2·Q3</small></a>
     <a href="#tg9">Função erro E(s) <small>P2·Q4</small></a>
@@ -1367,11 +1387,10 @@
     <header><b>T1</b> Classifique as 4 respostas</header>
     <p>Diga se cada sistema é não amortecido, sub, crítico ou superamortecido: a) $\frac{9}{s^2+9}$ · b) $\frac{9}{s^2+6s+9}$ · c) $\frac{9}{s^2+2s+9}$ · d) $\frac{9}{s^2+10s+9}$</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>Em todos, $\omega_n = \sqrt9 = 3$. Então $\zeta = \frac{\text{número do s}}{2\cdot3} = \frac{\text{número do s}}{6}$.</p></div>
-      <div class="card step"><span class="n">2</span><p>a) não tem termo em s → $\zeta = 0$ → <b>não amortecido</b>.</p></div>
-      <div class="card step"><span class="n">3</span><p>b) $\zeta = 6/6 = 1$ → <b>criticamente amortecido</b>.</p></div>
-      <div class="card step"><span class="n">4</span><p>c) $\zeta = 2/6 \approx 0{,}33$ → <b>subamortecido</b>.</p></div>
-      <div class="card step"><span class="n">5</span><p>d) $\zeta = 10/6 \approx 1{,}67$ → <b>superamortecido</b>.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim:</h3><ol><li>Ache ω<sub>n</sub> = raiz do número sozinho</li><li>Ache ζ = número do s ÷ 2ω<sub>n</sub></li><li>Compare ζ com 0 e com 1</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>ω<sub>n</sub> de todos</h3><p>$\omega_n = \sqrt9 = 3$ nos quatro.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ζ de cada um</h3><p>$\zeta = \frac{\text{número do s}}{6}$: a) 0 · b) $6/6 = 1$ · c) $2/6 \approx 0{,}33$ · d) $10/6 \approx 1{,}67$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Compare com 0 e 1</h3><p>a) ζ = 0 → não amortecido · b) ζ = 1 → crítico · c) entre 0 e 1 → sub · d) maior que 1 → super.</p></div>
       <div class="card answer"><p><b>Resposta:</b> a) não amortecido · b) crítico · c) sub · d) super</p><p class="small">Atalho sem ζ: $\Delta = b^2 - 4c$. Em b) $36 - 36 = 0$ (crítico); em d) $100 - 36 > 0$ (super).</p></div>
     </details>
   </article>
@@ -1379,9 +1398,10 @@
     <header><b>T2</b> Natureza da resposta</header>
     <p>$G(s) = \dfrac{900}{s^2 + 30s + 900}$. Qual a natureza da resposta?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$\omega_n = \sqrt{900} = 30$ rad/s.</p></div>
-      <div class="card step"><span class="n">2</span><p>$\zeta = \frac{30}{2\cdot30} = 0{,}5$.</p></div>
-      <div class="card step"><span class="n">3</span><p>$0 < 0{,}5 < 1$ → subamortecida.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim:</h3><ol><li>Ache ω<sub>n</sub> = raiz do número sozinho</li><li>Ache ζ = número do s ÷ 2ω<sub>n</sub></li><li>Compare ζ com 0 e com 1</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>ω<sub>n</sub></h3><p>$\omega_n = \sqrt{900} = 30$ rad/s.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ζ</h3><p>$\zeta = \frac{30}{2\cdot30} = 0{,}5$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Compare</h3><p>$0 < 0{,}5 < 1$ → subamortecida.</p></div>
       <div class="card answer"><p><b>Resposta:</b> Subamortecida (ζ = 0,5)</p></div>
     </details>
   </article>
@@ -1389,9 +1409,10 @@
     <header><b>T3</b> Natureza da resposta (2)</header>
     <p>$G(s) = \dfrac{49}{s^2 + 14s + 49}$. Qual a natureza da resposta?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$\omega_n = \sqrt{49} = 7$.</p></div>
-      <div class="card step"><span class="n">2</span><p>$\zeta = \frac{14}{2\cdot7} = 1$.</p></div>
-      <div class="card step"><span class="n">3</span><p>$\zeta = 1$ → criticamente amortecida. Repare: $s^2+14s+49 = (s+7)^2$, dois polos iguais em −7.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim:</h3><ol><li>Ache ω<sub>n</sub> = raiz do número sozinho</li><li>Ache ζ = número do s ÷ 2ω<sub>n</sub></li><li>Compare ζ com 0 e com 1</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>ω<sub>n</sub></h3><p>$\omega_n = \sqrt{49} = 7$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ζ</h3><p>$\zeta = \frac{14}{2\cdot7} = 1$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Compare</h3><p>$\zeta = 1$ → criticamente amortecida. Repare: $s^2+14s+49 = (s+7)^2$, dois polos iguais em −7.</p></div>
       <div class="card answer"><p><b>Resposta:</b> Criticamente amortecida</p></div>
     </details>
   </article>
@@ -1400,9 +1421,9 @@
     <header><b>T4</b> B crítico</header>
     <p>$G = \dfrac{1}{Ms^2+Bs+k}$ com $M = 10$ kg e $k = 250$ N/m. Qual B deixa o sistema criticamente amortecido?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>Crítico = $\Delta = 0$: $B^2 - 4Mk = 0$.</p></div>
-      <div class="card step"><span class="n">2</span><p>$B = 2\sqrt{Mk} = 2\sqrt{10\cdot250} = 2\sqrt{2500}$.</p></div>
-      <div class="card step"><span class="n">3</span><p>$\sqrt{2500} = 50$ → $B = 100$.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p3">ver receita</a></h3><ol><li>Crítico é Δ = 0, então B = 2√(Mk)</li><li>Faça a conta</li><li>Se a questão já deu B: ζ = B ÷ B<sub>crit</sub> e compare com 1</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Escreva a fórmula</h3><p>$\Delta = B^2 - 4Mk = 0 \Rightarrow B = 2\sqrt{Mk}$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Faça a conta</h3><p>$B = 2\sqrt{10\cdot250} = 2\sqrt{2500} = 2\cdot50 = 100$.</p></div>
       <div class="card answer"><p><b>Resposta:</b> B = 100 N·s/m</p></div>
     </details>
   </article>
@@ -1410,9 +1431,9 @@
     <header><b>T5</b> Que tipo de resposta?</header>
     <p>$M = 4$ kg, $k = 100$ N/m e $B = 16$ N·s/m. Que tipo de resposta o sistema tem?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$B_{crit} = 2\sqrt{4\cdot100} = 2\cdot20 = 40$.</p></div>
-      <div class="card step"><span class="n">2</span><p>$\zeta = \frac{B}{B_{crit}} = \frac{16}{40} = 0{,}4$.</p></div>
-      <div class="card step"><span class="n">3</span><p>$0{,}4 < 1$ → subamortecido.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p3">ver receita</a></h3><ol><li>Crítico é Δ = 0, então B = 2√(Mk)</li><li>Faça a conta</li><li>Se a questão já deu B: ζ = B ÷ B<sub>crit</sub> e compare com 1</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>B crítico</h3><p>$B_{crit} = 2\sqrt{4\cdot100} = 2\cdot20 = 40$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ζ e compare</h3><p>$\zeta = \frac{16}{40} = 0{,}4 < 1$ → subamortecido.</p></div>
       <div class="card answer"><p><b>Resposta:</b> Subamortecido (ζ = 0,4)</p><p class="small">Outro caminho: divida por M → $s^2 + 4s + 25$ → $\omega_n = 5$, $\zeta = 4/10 = 0{,}4$.</p></div>
     </details>
   </article>
@@ -1421,9 +1442,10 @@
     <header><b>T6</b> Monte a FT</header>
     <p>Um sistema tem <span class='red'>polos</span> em $0$ e $-3 \pm 4j$ e um <span class='blue'>zero</span> em $-2$. Qual a FT (ganho 1)?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>Zero em −2 → $(s+2)$ em cima.</p></div>
-      <div class="card step"><span class="n">2</span><p>Polo em 0 → $s$ embaixo.</p></div>
-      <div class="card step"><span class="n">3</span><p>Par $-3\pm4j$ → $(s+3)^2 + 4^2 = s^2 + 6s + 9 + 16 = s^2 + 6s + 25$.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p2">ver receita</a></h3><ol><li>Cada zero z vira (s − z) em cima</li><li>Cada polo real p vira (s − p) embaixo</li><li>Cada par −a ± bj vira (s + a)² + b² embaixo</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Zero</h3><p>$\zb{-2}$ → $(s+2)$ em cima.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Polo real</h3><p>$\pr{0}$ → $s$ embaixo.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Par complexo</h3><p>$\pr{-3\pm4j}$ → $(s+3)^2 + 4^2 = s^2 + 6s + 9 + 16 = s^2 + 6s + 25$.</p></div>
       <div class="card answer"><p><b>Resposta:</b> $G = \dfrac{s+2}{s\,(s^2+6s+25)}$</p></div>
     </details>
   </article>
@@ -1431,8 +1453,9 @@
     <header><b>T7</b> Monte a FT (2)</header>
     <p><span class='red'>Polos</span> em $-1$ e $-4$, <span class='blue'>zero</span> em $0$. Qual a FT?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>Zero em 0 → $s$ em cima.</p></div>
-      <div class="card step"><span class="n">2</span><p>Polos reais → um fator para cada: $(s+1)(s+4)$ embaixo.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p2">ver receita</a></h3><ol><li>Cada zero z vira (s − z) em cima</li><li>Cada polo real p vira (s − p) embaixo</li><li>Cada par −a ± bj vira (s + a)² + b² embaixo</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Zero</h3><p>$\zb{0}$ → $s$ em cima.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Polos reais</h3><p>$\pr{-1}$ e $\pr{-4}$ → $(s+1)(s+4)$ embaixo.</p></div>
       <div class="card answer"><p><b>Resposta:</b> $G = \dfrac{s}{(s+1)(s+4)}$</p></div>
     </details>
   </article>
@@ -1441,9 +1464,11 @@
     <header><b>T8</b> FTMF e estabilidade</header>
     <p>$G(s) = \dfrac{3}{s-2}$, realimentação unitária. Ache a FTMF, o polo e diga se é estável.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$N = 3$, $D = s - 2$. FTMF: $\frac{N}{D+N} = \frac{3}{s - 2 + 3} = \frac{3}{s+1}$.</p></div>
-      <div class="card step"><span class="n">2</span><p>Polo: $s + 1 = 0 \Rightarrow s = -1$. Sem zeros.</p></div>
-      <div class="card step"><span class="n">3</span><p>Polo à esquerda → estável (a aberta, com polo em +2, era instável).</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#ra">ver receita</a></h3><ol><li>Separe N (cima) e D (baixo)</li><li>Malha fechada: N em cima, D + N embaixo</li><li>Polo: o valor de s que zera o de baixo</li><li>Polo negativo = estável, positivo = instável</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>N e D</h3><p>$N = 3$, $D = s - 2$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>FTMF</h3><p>$T = \frac{3}{s - 2 + 3} = \frac{3}{s+1}$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Polo</h3><p>$s + 1 = 0 \Rightarrow s = \pr{-1}$. Sem zeros.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Decida</h3><p>Negativo → estável. (A aberta, com polo em +2, era instável.)</p></div>
       <div class="card answer"><p><b>Resposta:</b> $T = \frac{3}{s+1}$, polo em −1, estável</p></div>
     </details>
   </article>
@@ -1451,9 +1476,11 @@
     <header><b>T9</b> FTMF e estabilidade (2)</header>
     <p>$G(s) = \dfrac{1}{s-4}$, realimentação unitária. É estável em malha fechada?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$T = \frac{1}{s - 4 + 1} = \frac{1}{s-3}$.</p></div>
-      <div class="card step"><span class="n">2</span><p>Polo em $+3$ → lado direito → instável.</p></div>
-      <div class="card step"><span class="n">3</span><p>O ganho 1 não foi suficiente para puxar o polo para a esquerda (precisaria ser maior que 4).</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#ra">ver receita</a></h3><ol><li>Separe N (cima) e D (baixo)</li><li>Malha fechada: N em cima, D + N embaixo</li><li>Polo: o valor de s que zera o de baixo</li><li>Polo negativo = estável, positivo = instável</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>N e D</h3><p>$N = 1$, $D = s - 4$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>FTMF</h3><p>$T = \frac{1}{s - 4 + 1} = \frac{1}{s-3}$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Polo</h3><p>$s = \pr{+3}$.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Decida</h3><p>Positivo → instável. O ganho 1 não basta (precisaria ser maior que 4).</p></div>
       <div class="card answer"><p><b>Resposta:</b> $T = \frac{1}{s-3}$, instável</p></div>
     </details>
   </article>
@@ -1461,8 +1488,11 @@
     <header><b>T10</b> FTMF e estabilidade (3)</header>
     <p>$G(s) = \dfrac{5}{s+1}$, realimentação unitária. Ache a FTMF e o polo.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$T = \frac{5}{s + 1 + 5} = \frac{5}{s+6}$.</p></div>
-      <div class="card step"><span class="n">2</span><p>Polo em −6: já era estável e ficou mais rápido (−1 → −6).</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#ra">ver receita</a></h3><ol><li>Separe N (cima) e D (baixo)</li><li>Malha fechada: N em cima, D + N embaixo</li><li>Polo: o valor de s que zera o de baixo</li><li>Polo negativo = estável, positivo = instável</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>N e D</h3><p>$N = 5$, $D = s + 1$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>FTMF</h3><p>$T = \frac{5}{s + 1 + 5} = \frac{5}{s+6}$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Polo</h3><p>$s = \pr{-6}$.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Decida</h3><p>Estável, e mais rápido que antes (−1 → −6).</p></div>
       <div class="card answer"><p><b>Resposta:</b> $T = \frac{5}{s+6}$, polo em −6, estável</p></div>
     </details>
   </article>
@@ -1471,12 +1501,15 @@
     <header><b>T11</b> ζ, ωn, Tp, %UP, Ts e Tr</header>
     <p>$G(s) = \dfrac{100}{s^2 + 12s + 100}$</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$\omega_n = \sqrt{100} = 10$ · $\zeta = \frac{12}{20} = 0{,}6$.</p></div>
-      <div class="card step"><span class="n">2</span><p>$\sqrt{1-0{,}36} = \sqrt{0{,}64} = 0{,}8$ · $\omega_d = 10\cdot0{,}8 = 8$.</p></div>
-      <div class="card step"><span class="n">3</span><p>$T_p = \frac{\pi}{8} \approx 0{,}393$ s.</p></div>
-      <div class="card step"><span class="n">4</span><p>Expoente: $\frac{0{,}6\pi}{0{,}8} \approx 2{,}356$ → $\%UP = 100\,e^{-2{,}356} \approx 9{,}5\%$.</p></div>
-      <div class="card step"><span class="n">5</span><p>$T_s = \frac{4}{0{,}6\cdot10} = \frac{4}{6} \approx 0{,}667$ s.</p></div>
-      <div class="card step"><span class="n">6</span><p>Tabela em ζ = 0,6: 1,854 → $T_r = \frac{1{,}854}{10} \approx 0{,}185$ s.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rb">ver receita</a></h3><ol><li>Deixe o s² sozinho (divida se precisar)</li><li>ω<sub>n</sub> = √(número sozinho)</li><li>ζ = número do s ÷ 2ω<sub>n</sub></li><li>Peça: √(1 − ζ²) e ω<sub>d</sub></li><li>T<sub>p</sub> = π ÷ ω<sub>d</sub></li><li>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></li><li>T<sub>s</sub> = 4 ÷ ζω<sub>n</sub></li><li>T<sub>r</sub> = tabela ÷ ω<sub>n</sub></li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>s² sozinho?</h3><p>Sim, coeficiente 1.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ω<sub>n</sub></h3><p>$\sqrt{100} = 10$ rad/s.</p></div>
+      <div class="card step"><span class="n">3</span><h3>ζ</h3><p>$\frac{12}{20} = 0{,}6$.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Peça</h3><p>$\sqrt{1-0{,}36} = 0{,}8$<br>$\omega_d = 10\cdot0{,}8 = 8$.</p></div>
+      <div class="card step"><span class="n">5</span><h3>T<sub>p</sub></h3><p>$\frac{\pi}{8} \approx 0{,}393$ s.</p></div>
+      <div class="card step"><span class="n">6</span><h3>%UP</h3><p>Expoente $\frac{0{,}6\pi}{0{,}8} \approx 2{,}356$ → $100\,e^{-2{,}356} \approx 9{,}5\%$.</p></div>
+      <div class="card step"><span class="n">7</span><h3>T<sub>s</sub></h3><p>$\frac{4}{0{,}6\cdot10} = \frac46 \approx 0{,}667$ s.</p></div>
+      <div class="card step"><span class="n">8</span><h3>T<sub>r</sub></h3><p>Tabela (0,6) = 1,854 → $\frac{1{,}854}{10} \approx 0{,}185$ s.</p></div>
       <div class="card answer"><p><b>Resposta:</b> ζ = 0,6 · ωn = 10 · Tp ≈ 0,393 s · %UP ≈ 9,5% · Ts ≈ 0,667 s · Tr ≈ 0,185 s</p></div>
     </details>
   </article>
@@ -1484,36 +1517,43 @@
     <header><b>T12</b> ζ, ωn, Tp, %UP, Ts e Tr (2)</header>
     <p>$G(s) = \dfrac{144}{s^2 + 9{,}6s + 144}$</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$\omega_n = 12$ · $\zeta = \frac{9{,}6}{24} = 0{,}4$.</p></div>
-      <div class="card step"><span class="n">2</span><p>$\sqrt{1-0{,}16} \approx 0{,}917$ · $\omega_d = 12\cdot0{,}917 \approx 11{,}0$.</p></div>
-      <div class="card step"><span class="n">3</span><p>$T_p = \frac{\pi}{11{,}0} \approx 0{,}286$ s.</p></div>
-      <div class="card step"><span class="n">4</span><p>Expoente: $\frac{0{,}4\pi}{0{,}917} \approx 1{,}371$ → $\%UP \approx 25{,}4\%$.</p></div>
-      <div class="card step"><span class="n">5</span><p>$T_s = \frac{4}{0{,}4\cdot12} = \frac{4}{4{,}8} \approx 0{,}833$ s.</p></div>
-      <div class="card step"><span class="n">6</span><p>Tabela em 0,4: 1,463 → $T_r = \frac{1{,}463}{12} \approx 0{,}122$ s.</p></div>
-      <div class="card answer"><p><b>Resposta:</b> ζ = 0,4 · ωn = 12 · Tp ≈ 0,286 s · %UP ≈ 25,4% · Ts ≈ 0,833 s · Tr ≈ 0,122 s</p><p class="small">Mesmo ζ do exemplo da Receita B: o %UP é igual (só depende de ζ), mas os tempos mudam porque ωn mudou.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rb">ver receita</a></h3><ol><li>Deixe o s² sozinho (divida se precisar)</li><li>ω<sub>n</sub> = √(número sozinho)</li><li>ζ = número do s ÷ 2ω<sub>n</sub></li><li>Peça: √(1 − ζ²) e ω<sub>d</sub></li><li>T<sub>p</sub> = π ÷ ω<sub>d</sub></li><li>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></li><li>T<sub>s</sub> = 4 ÷ ζω<sub>n</sub></li><li>T<sub>r</sub> = tabela ÷ ω<sub>n</sub></li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>s² sozinho?</h3><p>Sim.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ω<sub>n</sub></h3><p>$\sqrt{144} = 12$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>ζ</h3><p>$\frac{9{,}6}{24} = 0{,}4$.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Peça</h3><p>$\sqrt{0{,}84} \approx 0{,}917$<br>$\omega_d \approx 11{,}0$.</p></div>
+      <div class="card step"><span class="n">5</span><h3>T<sub>p</sub></h3><p>$\frac{\pi}{11{,}0} \approx 0{,}286$ s.</p></div>
+      <div class="card step"><span class="n">6</span><h3>%UP</h3><p>Expoente $\frac{0{,}4\pi}{0{,}917} \approx 1{,}371$ → $\approx 25{,}4\%$.</p></div>
+      <div class="card step"><span class="n">7</span><h3>T<sub>s</sub></h3><p>$\frac{4}{4{,}8} \approx 0{,}833$ s.</p></div>
+      <div class="card step"><span class="n">8</span><h3>T<sub>r</sub></h3><p>$\frac{1{,}463}{12} \approx 0{,}122$ s.</p></div>
+      <div class="card answer"><p><b>Resposta:</b> ζ = 0,4 · ωn = 12 · Tp ≈ 0,286 s · %UP ≈ 25,4% · Ts ≈ 0,833 s · Tr ≈ 0,122 s</p><p class="small">Mesmo ζ da Receita B: o %UP é igual (só depende de ζ), mas os tempos mudam porque ωn mudou.</p></div>
     </details>
   </article>
   <article id="t13" class="q">
     <header><b>T13</b> Pegadinha: o s² com número na frente</header>
     <p>$G(s) = \dfrac{50}{2s^2 + 8s + 50}$. Ache ζ, ωn, Tp, %UP e Ts.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>Primeiro deixe o $s^2$ sozinho: divida em cima e embaixo por 2 → $\frac{25}{s^2 + 4s + 25}$.</p></div>
-      <div class="card step"><span class="n">2</span><p>$\omega_n = 5$ · $\zeta = \frac{4}{10} = 0{,}4$.</p></div>
-      <div class="card step"><span class="n">3</span><p>$\omega_d = 5\cdot0{,}917 \approx 4{,}58$ → $T_p = \frac{\pi}{4{,}58} \approx 0{,}686$ s.</p></div>
-      <div class="card step"><span class="n">4</span><p>$\%UP \approx 25{,}4\%$ (ζ = 0,4 de novo).</p></div>
-      <div class="card step"><span class="n">5</span><p>$T_s = \frac{4}{0{,}4\cdot5} = 2$ s.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rb">ver receita</a></h3><ol><li>Deixe o s² sozinho (divida se precisar)</li><li>ω<sub>n</sub> = √(número sozinho)</li><li>ζ = número do s ÷ 2ω<sub>n</sub></li><li>Peça: √(1 − ζ²) e ω<sub>d</sub></li><li>T<sub>p</sub> = π ÷ ω<sub>d</sub></li><li>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></li><li>T<sub>s</sub> = 4 ÷ ζω<sub>n</sub></li><li>T<sub>r</sub> = tabela ÷ ω<sub>n</sub></li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>s² sozinho?</h3><p>Não! Divida tudo por 2: $\frac{25}{s^2 + 4s + 25}$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ω<sub>n</sub></h3><p>$\sqrt{25} = 5$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>ζ</h3><p>$\frac{4}{10} = 0{,}4$.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Peça</h3><p>$0{,}917$<br>$\omega_d = 5\cdot0{,}917 \approx 4{,}58$.</p></div>
+      <div class="card step"><span class="n">5</span><h3>T<sub>p</sub></h3><p>$\frac{\pi}{4{,}58} \approx 0{,}686$ s.</p></div>
+      <div class="card step"><span class="n">6</span><h3>%UP</h3><p>$\approx 25{,}4\%$ (ζ = 0,4 de novo).</p></div>
+      <div class="card step"><span class="n">7</span><h3>T<sub>s</sub></h3><p>$\frac{4}{0{,}4\cdot5} = 2$ s.</p></div>
       <div class="card answer"><p><b>Resposta:</b> ζ = 0,4 · ωn = 5 · Tp ≈ 0,686 s · %UP ≈ 25,4% · Ts = 2 s</p><p class="small">Se usasse $\omega_n = \sqrt{50}$ sem dividir, tudo sairia errado.</p></div>
     </details>
   </article>
-  <h3 class="tgroup" id="tg6">Estável, instável ou marginal? <span class="chips"><span>parecida com P2·Q1</span></span> <a href="#p5">revisar</a></h3>
+  <h3 class="tgroup" id="tg6">Estável, instável ou marginal? <span class="chips"><span>parecida com P2·Q1 e P2·Q2</span></span> <a href="#p5">revisar</a></h3>
   <article id="t14" class="q">
     <header><b>T14</b> Classifique os 4</header>
     <p>a) $\frac{5}{s^3+2s^2+3s+1}$ · b) $\frac{1}{s^3+2s^2-s+4}$ · c) $\frac{s+2}{s^3+4s}$ · d) $\frac{1}{s^3+s^2+2s+8}$</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>a) Todos positivos, 3ª ordem → teste $a_2 a_1 > a_0$: $2\cdot3 = 6 > 1$ → <b class='g'>estável</b>.</p></div>
-      <div class="card step"><span class="n">2</span><p>b) Tem $-s$ (sinal trocado) → <b class='r'>instável</b> na hora.</p></div>
-      <div class="card step"><span class="n">3</span><p>c) $s^3 + 4s = s(s^2+4)$ → polos $0$ e $\pm 2j$, simples, no eixo → <b class='y'>marginalmente estável</b>.</p></div>
-      <div class="card step"><span class="n">4</span><p>d) Todos positivos, mas $1\cdot2 = 2 < 8$ → <b class='r'>instável</b> (Routh dá 2 trocas).</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p5">ver receita</a></h3><ol><li>Tem sinal negativo? → instável</li><li>Falta potência? Fatore e ache os polos no eixo</li><li>Todos positivos e 3ª ordem: teste a₂·a₁ &gt; a₀</li><li>Decida</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Sinal negativo?</h3><p>Só o b) tem ($-s$) → <b class='r'>instável</b>.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Falta potência?</h3><p>c) $s^3 + 4s = s(s^2+4)$ → polos $\pr{0}$ e $\pr{\pm2j}$, simples, no eixo → <b class='y'>marginal</b>.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Teste a₂·a₁ > a₀</h3><p>a) $2\cdot3 = 6 > 1$ ✔ · d) $1\cdot2 = 2 < 8$ ✘.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Decida</h3><p>a) <b class='g'>estável</b> · d) <b class='r'>instável</b> (Routh dá 2 trocas).</p></div>
       <div class="card answer"><p><b>Resposta:</b> a) estável · b) instável · c) marginal · d) instável</p><p class="small">O d) é a pegadinha: todos positivos não garante nada em 3ª ordem.</p></div>
     </details>
   </article>
@@ -1521,8 +1561,10 @@
     <header><b>T15</b> Leia a 1ª coluna</header>
     <p>A primeira coluna de Routh deu: a) $1,\ 3,\ -2,\ 5$ · b) $1,\ 2,\ 4,\ 6$. O que você conclui?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>a) Sinais $+,+,-,+$: troca de + para − e de − para + → 2 trocas → 2 polos à direita → instável.</p></div>
-      <div class="card step"><span class="n">2</span><p>b) Todos positivos → 0 trocas → estável.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p6">ver receita</a></h3><ol><li>Escreva só os sinais da 1ª coluna</li><li>Conte as viradas (+ para − ou − para +)</li><li>Viradas = polos à direita; zero viradas = estável</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Só os sinais</h3><p>a) $+,+,-,+$ · b) $+,+,+,+$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Conte as viradas</h3><p>a) + → − e − → +: <b>2</b> · b) <b>0</b>.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Decida</h3><p>a) 2 polos à direita, instável · b) estável.</p></div>
       <div class="card answer"><p><b>Resposta:</b> a) instável, 2 polos no semiplano direito · b) estável</p></div>
     </details>
   </article>
@@ -1531,12 +1573,13 @@
     <header><b>T16</b> Intervalo de K</header>
     <p>$G(s) = \dfrac{K(s+10)}{s(s+1)(s+4)}$, realimentação unitária.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>Abra: $s(s+1)(s+4) = s(s^2+5s+4) = s^3 + 5s^2 + 4s$.</p></div>
-      <div class="card step"><span class="n">2</span><p>Some N: $s^3 + 5s^2 + 4s + Ks + 10K = s^3 + 5s^2 + (4+K)s + 10K$.</p></div>
-      <div class="card step"><span class="n">3</span><p>Tabela:</p><table class='t routh'><tr><th>$s^3$</th><td>$1$</td><td>$4+K$</td></tr><tr><th>$s^2$</th><td>$5$</td><td>$10K$</td></tr><tr><th>$s^1$</th><td>$4-K$</td><td>$0$</td></tr><tr><th>$s^0$</th><td>$10K$</td><td></td></tr></table><p></p></div>
-      <div class="card step"><span class="n">4</span><p>Conta da linha $s^1$: $\frac{5(4+K) - 1\cdot10K}{5} = \frac{20 - 5K}{5} = 4 - K$.</p></div>
-      <div class="card step"><span class="n">5</span><p>$4 - K > 0 \Rightarrow K < 4$ e $10K > 0 \Rightarrow K > 0$.</p></div>
-      <div class="card step"><span class="n">6</span><p>Ku = 4: $5s^2 + 40 = 0 \Rightarrow \omega = \sqrt8 \approx 2{,}83$ rad/s, $P_u = 2\pi/2{,}83 \approx 2{,}22$ s.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc">ver receita</a></h3><ol><li>Abra o de baixo, dois parênteses por vez</li><li>Some o N: D + N = 0</li><li>Monte a tabela em zigue-zague</li><li>Linha s¹ com a cruz</li><li>Cada elemento da 1ª coluna &gt; 0</li><li>Junte as condições (e ache K<sub>u</sub> se pedir)</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Abra o de baixo</h3><p>$s(s+1)(s+4) = s(s^2+5s+4) = s^3 + 5s^2 + 4s$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>D + N = 0</h3><p>$s^3 + 5s^2 + (4+K)s + 10K = 0$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Tabela (a conta da linha s¹ está no passo 4)</h3><table class='t routh'><tr><th>$s^3$</th><td>$1$</td><td>$4+K$</td></tr><tr><th>$s^2$</th><td>$5$</td><td>$10K$</td></tr><tr><th>$s^1$</th><td>$4-K$</td><td>$0$</td></tr><tr><th>$s^0$</th><td>$10K$</td><td></td></tr></table></div>
+      <div class="card step"><span class="n">4</span><h3>Linha s¹</h3><p>$\frac{5(4+K) - 1\cdot10K}{5} = \frac{20 - 5K}{5} = 4 - K$.</p></div>
+      <div class="card step"><span class="n">5</span><h3>Tudo > 0</h3><p>$4 - K > 0 \Rightarrow K < 4$<br>$10K > 0 \Rightarrow K > 0$.</p></div>
+      <div class="card step"><span class="n">6</span><h3>Junte (e K<sub>u</sub>)</h3><p>$0 < K < 4$. Com $K_u = 4$: $5s^2 + 40 = 0 \Rightarrow \omega = \sqrt8 \approx 2{,}83$, $P_u \approx 2{,}22$ s.</p></div>
       <div class="card answer"><p><b>Resposta:</b> $0 < K < 4$ (Ku = 4, Pu ≈ 2,22 s)</p></div>
     </details>
   </article>
@@ -1544,10 +1587,13 @@
     <header><b>T17</b> Intervalo de K (2)</header>
     <p>$G(s) = \dfrac{K}{s(s+2)(s+5)}$, realimentação unitária. Ache o intervalo de K e o Ku.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$s(s+2)(s+5) = s(s^2+7s+10) = s^3 + 7s^2 + 10s$ → equação $s^3 + 7s^2 + 10s + K = 0$.</p></div>
-      <div class="card step"><span class="n">2</span><p>Tabela (linha $s^1$: $\frac{7\cdot10 - 1\cdot K}{7}$):</p><table class='t routh'><tr><th>$s^3$</th><td>$1$</td><td>$10$</td></tr><tr><th>$s^2$</th><td>$7$</td><td>$K$</td></tr><tr><th>$s^1$</th><td>$\frac{70-K}{7}$</td><td>$0$</td></tr><tr><th>$s^0$</th><td>$K$</td><td></td></tr></table><p></p></div>
-      <div class="card step"><span class="n">3</span><p>$70 - K > 0 \Rightarrow K < 70$ e $K > 0$.</p></div>
-      <div class="card step"><span class="n">4</span><p>Ku = 70: $7s^2 + 70 = 0 \Rightarrow \omega = \sqrt{10} \approx 3{,}16$ → $P_u \approx 1{,}99$ s.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc">ver receita</a></h3><ol><li>Abra o de baixo, dois parênteses por vez</li><li>Some o N: D + N = 0</li><li>Monte a tabela em zigue-zague</li><li>Linha s¹ com a cruz</li><li>Cada elemento da 1ª coluna &gt; 0</li><li>Junte as condições (e ache K<sub>u</sub> se pedir)</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Abra o de baixo</h3><p>$s(s^2+7s+10) = s^3 + 7s^2 + 10s$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>D + N = 0</h3><p>$s^3 + 7s^2 + 10s + K = 0$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Tabela (a conta da linha s¹ está no passo 4)</h3><table class='t routh'><tr><th>$s^3$</th><td>$1$</td><td>$10$</td></tr><tr><th>$s^2$</th><td>$7$</td><td>$K$</td></tr><tr><th>$s^1$</th><td>$\frac{70-K}{7}$</td><td>$0$</td></tr><tr><th>$s^0$</th><td>$K$</td><td></td></tr></table></div>
+      <div class="card step"><span class="n">4</span><h3>Linha s¹</h3><p>$\frac{7\cdot10 - 1\cdot K}{7} = \frac{70-K}{7}$.</p></div>
+      <div class="card step"><span class="n">5</span><h3>Tudo > 0</h3><p>$K < 70$ e $K > 0$.</p></div>
+      <div class="card step"><span class="n">6</span><h3>Junte (e K<sub>u</sub>)</h3><p>$0 < K < 70$. $K_u = 70$: $7s^2 + 70 = 0 \Rightarrow \omega = \sqrt{10} \approx 3{,}16$, $P_u \approx 1{,}99$ s.</p></div>
       <div class="card answer"><p><b>Resposta:</b> $0 < K < 70$ (Ku = 70)</p></div>
     </details>
   </article>
@@ -1555,11 +1601,13 @@
     <header><b>T18</b> Pegadinha: K mínimo</header>
     <p>$G(s) = \dfrac{K(s+1)}{s(s-1)(s+6)}$, realimentação unitária. Ache o intervalo de K.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$s(s-1)(s+6) = s(s^2 + 5s - 6) = s^3 + 5s^2 - 6s$.</p></div>
-      <div class="card step"><span class="n">2</span><p>Some N: $s^3 + 5s^2 + (K - 6)s + K$.</p></div>
-      <div class="card step"><span class="n">3</span><p>Tabela (linha $s^1$: $\frac{5(K-6) - 1\cdot K}{5} = \frac{4K-30}{5}$):</p><table class='t routh'><tr><th>$s^3$</th><td>$1$</td><td>$K-6$</td></tr><tr><th>$s^2$</th><td>$5$</td><td>$K$</td></tr><tr><th>$s^1$</th><td>$\frac{4K-30}{5}$</td><td>$0$</td></tr><tr><th>$s^0$</th><td>$K$</td><td></td></tr></table><p></p></div>
-      <div class="card step"><span class="n">4</span><p>$4K - 30 > 0 \Rightarrow K > 7{,}5$ e $K > 0$.</p></div>
-      <div class="card step"><span class="n">5</span><p>As duas juntas: $K > 7{,}5$. Não tem limite de cima!</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc">ver receita</a></h3><ol><li>Abra o de baixo, dois parênteses por vez</li><li>Some o N: D + N = 0</li><li>Monte a tabela em zigue-zague</li><li>Linha s¹ com a cruz</li><li>Cada elemento da 1ª coluna &gt; 0</li><li>Junte as condições (e ache K<sub>u</sub> se pedir)</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Abra o de baixo</h3><p>$s(s^2 + 5s - 6) = s^3 + 5s^2 - 6s$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>D + N = 0</h3><p>$s^3 + 5s^2 + (K - 6)s + K = 0$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Tabela (a conta da linha s¹ está no passo 4)</h3><table class='t routh'><tr><th>$s^3$</th><td>$1$</td><td>$K-6$</td></tr><tr><th>$s^2$</th><td>$5$</td><td>$K$</td></tr><tr><th>$s^1$</th><td>$\frac{4K-30}{5}$</td><td>$0$</td></tr><tr><th>$s^0$</th><td>$K$</td><td></td></tr></table></div>
+      <div class="card step"><span class="n">4</span><h3>Linha s¹</h3><p>$\frac{5(K-6) - 1\cdot K}{5} = \frac{4K-30}{5}$.</p></div>
+      <div class="card step"><span class="n">5</span><h3>Tudo > 0</h3><p>$4K - 30 > 0 \Rightarrow K > 7{,}5$<br>$K > 0$.</p></div>
+      <div class="card step"><span class="n">6</span><h3>Junte</h3><p>$K > 7{,}5$. Não tem limite de cima!</p></div>
       <div class="card answer"><p><b>Resposta:</b> $K > 7{,}5$</p><p class="small">Aqui a planta tem polo à direita (s − 1). O controlador precisa de ganho mínimo para estabilizar.</p></div>
     </details>
   </article>
@@ -1568,10 +1616,11 @@
     <header><b>T19</b> Erro à rampa</header>
     <p>$T(s) = \dfrac{6(s+2)}{s^2 + 10s + 12}$, realimentação unitária. Erro à rampa unitária?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>Estável? $s^2+10s+12$, 2ª ordem positiva → sim.</p></div>
-      <div class="card step"><span class="n">2</span><p>Volte para G: $D - N = s^2 + 10s + 12 - 6s - 12 = s^2 + 4s = s(s+4)$.</p></div>
-      <div class="card step"><span class="n">3</span><p>$G = \frac{6(s+2)}{s(s+4)}$ → tipo 1.</p></div>
-      <div class="card step"><span class="n">4</span><p>$K_v = \frac{6\cdot2}{4} = 3$ → $e = \frac13 \approx 0{,}333$.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rd">ver receita</a></h3><ol><li>Confira se é estável</li><li>Degrau: e = 1 − T(0). Rampa: volte para G = N ÷ (D − N)</li><li>Conte os s sozinhos embaixo (tipo)</li><li>Use a tabela de ouro</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Estável?</h3><p>$s^2+10s+12$: 2ª ordem positiva → sim.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Volte para G</h3><p>$D - N = s^2 + 10s + 12 - 6s - 12 = s^2 + 4s$ → $G = \frac{6(s+2)}{s(s+4)}$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Tipo</h3><p>Um s sozinho → tipo 1.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Tabela</h3><p>Rampa no tipo 1: $\frac{1}{K_v}$, com $K_v = \frac{6\cdot2}{4} = 3$ → $e \approx 0{,}333$.</p></div>
       <div class="card answer"><p><b>Resposta:</b> e ≈ 0,333</p><p class="small">Conferindo direto: $\lim \frac{s+4}{s^2+10s+12} = \frac{4}{12}$. Bate.</p></div>
     </details>
   </article>
@@ -1579,9 +1628,9 @@
     <header><b>T20</b> Erro ao degrau</header>
     <p>$T(s) = \dfrac{8}{s^2 + 4s + 10}$. Erro ao degrau unitário?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>Para degrau, atalho: $e = 1 - T(0)$.</p></div>
-      <div class="card step"><span class="n">2</span><p>$T(0) = \frac{8}{10} = 0{,}8$.</p></div>
-      <div class="card step"><span class="n">3</span><p>$e = 1 - 0{,}8 = 0{,}2$.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rd">ver receita</a></h3><ol><li>Confira se é estável</li><li>Degrau: e = 1 − T(0). Rampa: volte para G = N ÷ (D − N)</li><li>Conte os s sozinhos embaixo (tipo)</li><li>Use a tabela de ouro</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Estável?</h3><p>2ª ordem positiva → sim.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Degrau: 1 − T(0)</h3><p>$T(0) = \frac{8}{10} = 0{,}8$ → $e = 1 - 0{,}8 = 0{,}2$.</p></div>
       <div class="card answer"><p><b>Resposta:</b> e = 0,2</p></div>
     </details>
   </article>
@@ -1590,9 +1639,10 @@
     <header><b>T21</b> E(s) para degrau</header>
     <p>$G(s) = \dfrac{20}{s(s+4)}$, $H = 1$, entrada degrau unitário. Ache E(s).</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$E = R\cdot\frac{D}{D+N}$ com $D = s(s+4)$, $N = 20$.</p></div>
-      <div class="card step"><span class="n">2</span><p>$D + N = s^2 + 4s + 20$.</p></div>
-      <div class="card step"><span class="n">3</span><p>$E = \frac1s\cdot\frac{s(s+4)}{s^2+4s+20} = \frac{s+4}{s^2+4s+20}$ (o s cancela).</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rd">ver receita</a></h3><ol><li>Separe D e N e faça D + N</li><li>E(s) = R(s) · D ÷ (D + N)</li><li>Simplifique (o s do degrau cancela)</li><li>Se pedir o erro: lim s·E(s)</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>D e D + N</h3><p>$D = s(s+4)$, $N = 20$ → $D + N = s^2 + 4s + 20$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>E = R·D/(D+N)</h3><p>$E = \frac1s\cdot\frac{s(s+4)}{s^2+4s+20}$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Simplifique</h3><p>O s cancela: $E = \frac{s+4}{s^2+4s+20}$.</p></div>
       <div class="card answer"><p><b>Resposta:</b> $E(s) = \dfrac{s+4}{s^2+4s+20}$</p></div>
     </details>
   </article>
@@ -1600,10 +1650,11 @@
     <header><b>T22</b> E(s) e o erro final</header>
     <p>$G(s) = \dfrac{6}{(s+1)(s+2)}$, $H = 1$, degrau unitário. Ache E(s) e o erro final.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$D = s^2 + 3s + 2$, $D + N = s^2 + 3s + 8$.</p></div>
-      <div class="card step"><span class="n">2</span><p>$E(s) = \frac1s\cdot\frac{s^2+3s+2}{s^2+3s+8}$.</p></div>
-      <div class="card step"><span class="n">3</span><p>$e = \lim_{s\to0} s\,E = \frac{2}{8} = 0{,}25$.</p></div>
-      <div class="card step"><span class="n">4</span><p>Conferindo pelo tipo 0: $K_p = \frac{6}{2} = 3$ → $\frac{1}{1+3} = 0{,}25$.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rd">ver receita</a></h3><ol><li>Separe D e N e faça D + N</li><li>E(s) = R(s) · D ÷ (D + N)</li><li>Simplifique (o s do degrau cancela)</li><li>Se pedir o erro: lim s·E(s)</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>D e D + N</h3><p>$D = s^2 + 3s + 2$ → $D + N = s^2 + 3s + 8$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>E = R·D/(D+N)</h3><p>$E = \frac1s\cdot\frac{s^2+3s+2}{s^2+3s+8}$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Simplifique</h3><p>Aqui nada cancela (não tem s sozinho no D).</p></div>
+      <div class="card step"><span class="n">4</span><h3>lim s·E</h3><p>$e = \frac{2}{8} = 0{,}25$. Conferindo pelo tipo 0: $K_p = 3$ → $\frac{1}{4}$.</p></div>
       <div class="card answer"><p><b>Resposta:</b> $E(s) = \dfrac{s^2+3s+2}{s\,(s^2+3s+8)}$, e = 0,25</p></div>
     </details>
   </article>
@@ -1612,10 +1663,11 @@
     <header><b>T23</b> Erro, FTMF com Kp e novo erro</header>
     <p>$G(s) = \dfrac{8}{s(s+4)}$. a) Erro ao degrau. b) FTMF com $K_p = 5$. c) Novo erro ao degrau.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>a) Tipo 1 → erro ao degrau = 0.</p></div>
-      <div class="card step"><span class="n">2</span><p>b) $K_p G = \frac{40}{s(s+4)}$ → $T = \frac{40}{s^2 + 4s + 40}$.</p></div>
-      <div class="card step"><span class="n">3</span><p>c) $e = 1 - T(0) = 1 - 1 = 0$.</p></div>
-      <div class="card step"><span class="n">4</span><p>O que mudou: ζ caiu de 0,71 para 0,32. Mais rápido, mais overshoot.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rd">ver receita</a></h3><ol><li>Erro original pelo tipo</li><li>Multiplique a G pelo K<sub>p</sub></li><li>FTMF com N ÷ (D + N)</li><li>Novo erro (tipo ou 1 − T(0))</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Erro original</h3><p>Tipo 1 → degrau: 0.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Multiplique por K<sub>p</sub></h3><p>$K_pG = \frac{40}{s(s+4)}$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>FTMF</h3><p>$T = \frac{40}{s^2 + 4s + 40}$.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Novo erro</h3><p>$1 - T(0) = 1 - 1 = 0$. Só o transitório mudou: ζ de 0,71 para 0,32.</p></div>
       <div class="card answer"><p><b>Resposta:</b> a) 0 · b) $\frac{40}{s^2+4s+40}$ · c) 0</p></div>
     </details>
   </article>
@@ -1623,9 +1675,11 @@
     <header><b>T24</b> Mesmo com tipo 0</header>
     <p>$G(s) = \dfrac{12}{(s+2)(s+3)}$. a) Erro ao degrau. b) FTMF com $K_p = 4$. c) Novo erro.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>a) Tipo 0: $K_p = \frac{12}{6} = 2$ → $e = \frac{1}{3} \approx 0{,}333$.</p></div>
-      <div class="card step"><span class="n">2</span><p>b) $K_pG = \frac{48}{s^2+5s+6}$ → $T = \frac{48}{s^2 + 5s + 54}$.</p></div>
-      <div class="card step"><span class="n">3</span><p>c) Nova constante: $\frac{48}{6} = 8$ → $e = \frac{1}{9} \approx 0{,}111$. (Ou $1 - \frac{48}{54} = \frac{6}{54}$.)</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rd">ver receita</a></h3><ol><li>Erro original pelo tipo</li><li>Multiplique a G pelo K<sub>p</sub></li><li>FTMF com N ÷ (D + N)</li><li>Novo erro (tipo ou 1 − T(0))</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Erro original</h3><p>Tipo 0: $K_p = \frac{12}{6} = 2$ → $e = \frac13 \approx 0{,}333$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Multiplique por K<sub>p</sub></h3><p>$\frac{48}{s^2+5s+6}$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>FTMF</h3><p>$T = \frac{48}{s^2 + 5s + 54}$.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Novo erro</h3><p>Constante $\frac{48}{6} = 8$ → $e = \frac19 \approx 0{,}111$ (ou $1 - \frac{48}{54}$).</p></div>
       <div class="card answer"><p><b>Resposta:</b> a) 0,333 · b) $\frac{48}{s^2+5s+54}$ · c) 0,111</p><p class="small">O P diminuiu o erro, mas não zerou. Para zerar, só com ação integral.</p></div>
     </details>
   </article>
@@ -1634,9 +1688,10 @@
     <header><b>T25</b> Qual controlador?</header>
     <p>Qual ação usar quando você quer: a) zerar o erro ao degrau · b) reduzir o overshoot · c) deixar mais rápido e diminuir o erro, sem zerar?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>a) Ação <b>I</b> (PI ou PID): coloca polo na origem.</p></div>
-      <div class="card step"><span class="n">2</span><p>b) Ação <b>D</b> (PD ou PID): adiciona zero, aumenta o amortecimento.</p></div>
-      <div class="card step"><span class="n">3</span><p>c) Aumentar o <b>P</b>.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p8">ver receita</a></h3><ol><li>Quer zerar o erro? → I</li><li>Quer menos overshoot? → D</li><li>Quer mais rápido e erro menor? → P</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Zerar erro</h3><p>a) <b>I</b> (PI ou PID): polo na origem.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Menos overshoot</h3><p>b) <b>D</b> (PD ou PID): zero, mais amortecimento.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Rápido, erro menor</h3><p>c) aumentar o <b>P</b>.</p></div>
       <div class="card answer"><p><b>Resposta:</b> a) I · b) D · c) P</p></div>
     </details>
   </article>
@@ -1644,10 +1699,10 @@
     <header><b>T26</b> Verdadeiro ou falso</header>
     <p>a) O controlador P elimina o erro de regime. b) O PD adiciona um polo na origem. c) O I pode aumentar o overshoot. d) No método da curva de reação o sistema fica em malha aberta.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>a) <b class='r'>Falso</b>: reduz, não elimina.</p></div>
-      <div class="card step"><span class="n">2</span><p>b) <b class='r'>Falso</b>: o PD adiciona um <span class='blue'>zero</span>. Polo na origem é do I.</p></div>
-      <div class="card step"><span class="n">3</span><p>c) <b class='g'>Verdadeiro</b>.</p></div>
-      <div class="card step"><span class="n">4</span><p>d) <b class='g'>Verdadeiro</b>: curva = aberta + degrau.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p8">ver receita</a></h3><ol><li>Procure palavra absoluta (elimina, sempre)</li><li>Lembre: I = polo na origem, D = zero</li><li>Curva = aberta + degrau; oscilação = fechada + K<sub>u</sub></li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Palavra absoluta</h3><p>a) "elimina" → <b class='r'>Falso</b>: o P reduz, não elimina.</p></div>
+      <div class="card step"><span class="n">2</span><h3>I = polo, D = zero</h3><p>b) <b class='r'>Falso</b>: PD adiciona <span class='blue'>zero</span> · c) <b class='g'>Verdadeiro</b>.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Curva = aberta</h3><p>d) <b class='g'>Verdadeiro</b>.</p></div>
       <div class="card answer"><p><b>Resposta:</b> F, F, V, V</p></div>
     </details>
   </article>
@@ -1655,9 +1710,10 @@
     <header><b>T27</b> ZN pela curva de reação</header>
     <p>No teste ao degrau em malha aberta você leu $L = 0{,}5$ s e $T = 4$ s. Ache Kp, Ti e Td de um PID.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>$K_p = 1{,}2\,\frac{T}{L} = 1{,}2\cdot\frac{4}{0{,}5} = 1{,}2\cdot8 = 9{,}6$.</p></div>
-      <div class="card step"><span class="n">2</span><p>$T_i = 2L = 1$ s.</p></div>
-      <div class="card step"><span class="n">3</span><p>$T_d = 0{,}5L = 0{,}25$ s.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p9">ver receita</a></h3><ol><li>Qual método? Aberta (L, T) ou fechada (K<sub>u</sub>, P<sub>u</sub>)</li><li>Pegue a linha da tabela (P, PI ou PID)</li><li>Substitua os números</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Qual método?</h3><p>Aberta + degrau + L e T → curva de reação.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Linha PID</h3><p>$K_p = 1{,}2\,T/L$<br>$T_i = 2L$<br>$T_d = 0{,}5L$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Substitua</h3><p>$K_p = 1{,}2\cdot8 = 9{,}6$<br>$T_i = 1$ s · $T_d = 0{,}25$ s.</p></div>
       <div class="card answer"><p><b>Resposta:</b> Kp = 9,6 · Ti = 1 s · Td = 0,25 s</p></div>
     </details>
   </article>
@@ -1665,8 +1721,10 @@
     <header><b>T28</b> ZN pela oscilação</header>
     <p>No teste em malha fechada o sistema oscilou com $K_u = 10$ e $P_u = 2$ s. Ache os ganhos de um PI e de um PID.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card step"><span class="n">1</span><p>PI: $K_p = 0{,}45\cdot10 = 4{,}5$ · $T_i = \frac{2}{1{,}2} \approx 1{,}67$ s.</p></div>
-      <div class="card step"><span class="n">2</span><p>PID: $K_p = 0{,}6\cdot10 = 6$ · $T_i = \frac{2}{2} = 1$ s · $T_d = \frac{2}{8} = 0{,}25$ s.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p9">ver receita</a></h3><ol><li>Qual método? Aberta (L, T) ou fechada (K<sub>u</sub>, P<sub>u</sub>)</li><li>Pegue a linha da tabela (P, PI ou PID)</li><li>Substitua os números</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>Qual método?</h3><p>Fechada + K<sub>u</sub> e P<sub>u</sub> → oscilação.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Linhas PI e PID</h3><p>PI: $0{,}45K_u$, $P_u/1{,}2$ · PID: $0{,}6K_u$, $P_u/2$, $P_u/8$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Substitua</h3><p>PI: $K_p = 4{,}5$, $T_i \approx 1{,}67$ s · PID: $K_p = 6$, $T_i = 1$ s, $T_d = 0{,}25$ s.</p></div>
       <div class="card answer"><p><b>Resposta:</b> PI: Kp = 4,5, Ti ≈ 1,67 s · PID: Kp = 6, Ti = 1 s, Td = 0,25 s</p></div>
     </details>
   </article>

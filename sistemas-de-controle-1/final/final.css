@@ -97,3 +97,7 @@ table.t.routh{width:auto;min-width:260px}
 .tindex small{display:block;color:var(--y);font-size:12px}
 .tgroup{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:26px 0 10px;font-size:18px;scroll-margin-top:60px}
 .tgroup .chips{margin:0}.tgroup a{font-size:13px;font-weight:400}
+.card.recbox{border:1px solid var(--green);background:rgba(95,211,141,.07)}
+.card.recbox h3{color:var(--green)}
+.card.recbox h3 a{font-size:13px;font-weight:400;margin-left:6px}
+.card.recbox ol{margin:0;padding-left:22px}.card.recbox li{margin:3px 0}
