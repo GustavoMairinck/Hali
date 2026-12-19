@@ -80,7 +80,7 @@ function Block({ b, t, t0, rec, starts }: { b: any; t: number; t0: number; rec: 
   if (b.t === 'q') return <div className="rb q" style={style}><span className="qt">{b.tag}</span><div dangerouslySetInnerHTML={{ __html: inl(b.html) }} /></div>;
   if (b.t === 'table') return (
     <table className="rb tb" style={style}><tbody>{b.rows.map((r: string[], i: number) => (
-      <tr key={i} className={b.hl === 'r' + i ? 'on' : ''}>{r.map((c, j) => i === 0 && b.rows[0][0] === '' || j === 0 ? <th key={j}>{c}</th> : <td key={j} className={b.hl === j && i > 0 ? 'on' : b.hl === j ? 'onh' : ''}>{c}</td>)}</tr>))}</tbody></table>);
+      <tr key={i} className={b.hl === 'r' + i ? 'on' : ''}>{r.map((c, j) => i === 0 && b.rows[0][0] === '' || j === 0 ? <th key={j}>{c}</th> : <td key={j} className={(b.hl === j && i > 0) || b.hl === 'c' + j ? 'on' : b.hl === j ? 'onh' : ''}>{c}</td>)}</tr>))}</tbody></table>);
   if (b.t === 'plano') return <div className="rb fig" style={style}><Plano b={b} t={t} t0={t0} /></div>;
   if (b.t === 'curva') return <div className="rb fig" style={style}><Curva b={b} t={t} t0={t0} s1={starts[1] ?? t0 + 3} s2={starts[2] ?? t0 + 6} /></div>;
   if (b.t === 'check') return (

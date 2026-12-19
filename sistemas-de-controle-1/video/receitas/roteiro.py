@@ -112,38 +112,50 @@ V['B']={'title':'Especificações de 2ª ordem','steps':['a, b, c e ωn','ζ','�
  ]},
 ]}
 # ---------------- RECEITA C ----------------
-V['C']={'title':'Routh com K','steps':['Abra o de baixo','Some o N: D + N = 0','Tabela em zigue-zague','Linha s¹ com a cruz','1ª coluna toda > 0','Junte (e ache Ku)'],'scenes':[
+V['C']={'title':'Routh com K','steps':['Abra o de baixo','D + N = 0 e nomeie a₃…a₀','Esqueleto da tabela','Linha s¹: a cruz','Linha s⁰ repete a₀','Leia a 1ª coluna','Resolva e junte','Ku e Pu'],'scenes':[
  {'kick':'Como cai na prova','rail':-1,'items':[
   ('Na prova, essa questão vem assim.',None,Q('P2 · Q9 · 1,5 ponto',r'$G(s)=\dfrac{K(s+20)}{s(s+2)(s+3)}$, realimentação unitária. Determine o intervalo de $K$ que torna o sistema estável, aplicando Routh-Hurwitz.')),
   ('Foi a discursiva de um ponto e meio da segunda prova. A pergunta é: para quais valores de ká o sistema fica estável?','Foi a discursiva de 1,5 ponto da 2ª prova. A pergunta é: para quais valores de K o sistema fica estável?',None),
-  ('A ideia é montar a tabela com o ká dentro, como se fosse um número qualquer. São seis passos.','A ideia é montar a tabela com o K dentro, como se fosse um número qualquer. São seis passos.',F(r'G(s)=\dfrac{K}{(s+1)(s+2)(s+3)}')),
+  ('A ideia é montar a tabela com o ká dentro, como se fosse um número qualquer. Vamos treinar com este exemplo.','A ideia é montar a tabela com o K dentro, como se fosse um número qualquer. Vamos treinar com este exemplo.',F(r'G(s)=\dfrac{K}{(s+1)(s+2)(s+3)}')),
  ]},
  {'kick':'Passo 1 · Abra o de baixo','rail':0,'items':[
   ('Passo um: abra o de baixo, dois parênteses por vez.','Passo 1: abra o de baixo, dois parênteses por vez.',F(r'(s+1)(s+2)=s^2+3s+2')),
   ('Depois multiplique o resultado pelo terceiro.',None,F(r'(s^2+3s+2)(s+3)=s^3+6s^2+11s+6')),
-  ('Abrir os três de uma vez é onde mais se erra conta.',None,None),
  ]},
- {'kick':'Passo 2 · D + N = 0','rail':1,'items':[
-  ('Passo dois: some o ene e iguale a zero. O ká não tem esse, então junta com o seis.','Passo 2: some o N e iguale a zero. O K não tem s, então junta com o 6.',F(r's^3+6s^2+11s+(6+K)=0',True)),
+ {'kick':'Passo 2 · D + N = 0 e os nomes','rail':1,'items':[
+  ('Passo dois: some o ene e iguale a zero. O ká não tem esse, então soma no seis.','Passo 2: some o N e iguale a zero. O K não tem s, então soma no 6.',F(r's^3+6s^2+11s+(6+K)=0',True)),
+  ('Agora dê nome aos coeficientes, do maior expoente para o menor: á três, á dois, á um e á zero.','Agora dê nome aos coeficientes, do maior expoente para o menor: a₃, a₂, a₁ e a₀.',F(r'\underbrace{1}_{a_3}s^3+\underbrace{6}_{a_2}s^2+\underbrace{11}_{a_1}s+\underbrace{(6+K)}_{a_0}')),
  ]},
- {'kick':'Passo 3 · Zigue-zague','rail':2,'items':[
-  ('Passo três: pegue os coeficientes em ordem. Um, seis, onze e seis mais ká.','Passo 3: pegue os coeficientes em ordem: 1, 6, 11 e 6 + K.',P('Coeficientes: <b>1</b>, <b>6</b>, <b>11</b>, <b>6 + K</b>')),
-  ('O primeiro e o terceiro vão em cima. O segundo e o quarto, embaixo.',None,T([['s³','1','11'],['s²','6','6 + K']])),
+ {'kick':'Passo 3 · O esqueleto da tabela','rail':2,'items':[
+  ('Passo três: a tabela tem uma linha para cada potência, de esse três até esse zero.','Passo 3: a tabela tem uma linha para cada potência, de s³ até s⁰.',F(r'\begin{array}{c|cc} s^3 & a_3 & a_1\\ s^2 & a_2 & a_0\\ s^1 & b_1 & 0\\ s^0 & c_1 & \end{array}')),
+  ('As duas de cima são os coeficientes em zigue-zague. O primeiro e o terceiro em cima, o segundo e o quarto embaixo.','As duas de cima são os coeficientes em zigue-zague: 1º e 3º em cima, 2º e 4º embaixo.',T([['s³','1','11'],['s²','6','6 + K']])),
+  ('E o zero? Os coeficientes acabaram. À direita não tem mais nada, então essas casas valem zero.','E o 0? Os coeficientes acabaram. À direita não tem mais nada, então essas casas valem 0.',BOX('casa vazia = <b>0</b>')),
  ]},
- {'kick':'Passo 4 · A cruz','rail':3,'items':[
-  ('Passo quatro: a linha de esse um sai da cruz.','Passo 4: a linha s¹ sai da cruz.',F(r'\dfrac{6\cdot 11 - 1\cdot(6+K)}{6}=\dfrac{60-K}{6}',True)),
-  ('De baixo vezes o da direita de cima, menos o de cima vezes o da direita de baixo, dividido pelo de baixo.',None,None),
-  ('A última linha só repete o número sozinho, seis mais ká.','A última linha só repete o número sozinho, 6 + K.',T([['s³','1','11'],['s²','6','6 + K'],['s¹','(60 − K)/6','0'],['s⁰','6 + K','']],hl=None)),
+ {'kick':'Passo 4 · Linha s¹: a cruz','rail':3,'items':[
+  ('Passo quatro: bê um é á dois vezes á um, menos á três vezes á zero, tudo dividido por á dois.','Passo 4: b₁ = (a₂·a₁ − a₃·a₀) ÷ a₂.',F(r'b_1=\dfrac{a_2\,a_1-a_3\,a_0}{a_2}')),
+  ('Substitua: seis vezes onze, menos um vezes seis mais ká, dividido por seis. Dá sessenta menos ká, sobre seis.','Substitua: (6·11 − 1·(6 + K)) ÷ 6 = (60 − K)/6.',F(r'b_1=\dfrac{6\cdot 11-1\cdot(6+K)}{6}=\dfrac{60-K}{6}',True)),
+  ('O zero ao lado é a mesma cruz feita com as casas vazias. Zero menos zero, dá zero.','O 0 ao lado é a mesma cruz feita com as casas vazias: 0 − 0 = 0.',None),
  ]},
- {'kick':'Passo 5 · Tudo positivo','rail':4,'items':[
-  ('Passo cinco: cada elemento da primeira coluna tem que ser positivo.','Passo 5: cada elemento da 1ª coluna tem que ser positivo.',None),
-  ('Sessenta menos ká maior que zero dá ká menor que sessenta.','60 − K > 0 dá K < 60.',F(r'60-K>0 \Rightarrow K<60')),
+ {'kick':'Passo 5 · Linha s⁰ repete a₀','rail':4,'items':[
+  ('Passo cinco: a última linha usa a mesma cruz, agora com as linhas esse dois e esse um.','Passo 5: a última linha usa a mesma cruz, agora com as linhas s² e s¹.',F(r'c_1=\dfrac{b_1\,a_0-a_2\cdot 0}{b_1}=\dfrac{b_1\,a_0}{b_1}=a_0')),
+  ('O bê um cancela em cima e embaixo. Sobra á zero. Por isso a última linha sempre repete o último número da linha esse dois.','O b₁ cancela em cima e embaixo. Sobra a₀. Por isso a última linha sempre repete o último número da linha s².',T([['s³','1','11'],['s²','6','6 + K'],['s¹','(60 − K)/6','0'],['s⁰','6 + K','']],hl='r3')),
+ ]},
+ {'kick':'Passo 6 · Leia a 1ª coluna','rail':5,'items':[
+  ('Passo seis: olhe só a primeira coluna. Um, seis, sessenta menos ká sobre seis, e seis mais ká.','Passo 6: olhe só a 1ª coluna: 1, 6, (60 − K)/6 e 6 + K.',T([['s³','1','11'],['s²','6','6 + K'],['s¹','(60 − K)/6','0'],['s⁰','6 + K','']],hl='c1')),
+  ('A regra: cada troca de sinal é um polo do lado direito. Para ser estável, todos têm que ser positivos.','A regra: cada troca de sinal é um polo do lado direito. Para ser estável, todos têm que ser positivos.',BOX('todos &gt; 0 → estável · cada troca de sinal = 1 polo à direita')),
+  ('O um e o seis já são positivos. Só os que têm ká viram condição.','O 1 e o 6 já são positivos. Só os que têm K viram condição.',None),
+ ]},
+ {'kick':'Passo 7 · Resolva e junte','rail':6,'items':[
+  ('Sessenta menos ká sobre seis maior que zero. Multiplique por seis, que é positivo e não vira o sinal: ká menor que sessenta.','(60 − K)/6 > 0. Multiplique por 6 (positivo, não vira o sinal): K < 60.',F(r'\dfrac{60-K}{6}>0 \Rightarrow 60-K>0 \Rightarrow K<60')),
   ('Seis mais ká maior que zero dá ká maior que menos seis.','6 + K > 0 dá K > −6.',F(r'6+K>0 \Rightarrow K>-6')),
+  ('O ká tem que obedecer às duas ao mesmo tempo. Fica no meio: entre menos seis e sessenta.','O K tem que obedecer às duas ao mesmo tempo. Fica no meio: entre −6 e 60.',F(r'-6<K<60',True)),
+  ('Teste: com ká igual a cem, a coluna fica um, seis, menos seis vírgula sete, cento e seis. Duas trocas de sinal, instável.','Teste: com K = 100, a coluna fica 1, 6, −6,7, 106. Duas trocas de sinal: instável.',P('K = 100 → 1, 6, <b style="color:#ff6b6b">−6,7</b>, 106 → 2 trocas → instável')),
+  ('Como ká é ganho de controlador, normalmente se escreve entre zero e sessenta.','Como K é ganho de controlador, normalmente se escreve 0 < K < 60.',None),
  ]},
- {'kick':'Passo 6 · Junte','rail':5,'items':[
-  ('Passo seis: junte as condições. Como ká é um ganho, fica entre zero e sessenta.','Passo 6: junte as condições. Como K é um ganho, fica entre 0 e 60.',F(r'0<K<60',True)),
-  ('Se pedir o ganho crítico, é o limite de cima: ká u igual a sessenta.','Se pedir o ganho crítico, é o limite de cima: Ku = 60.',F(r'6s^2+66=0 \Rightarrow \omega=\sqrt{11}\approx 3{,}32')),
-  ('O período é dois pi sobre ômega, um vírgula oitenta e nove segundos. É isso que vai na tabela de Ziegler e Nichols.','O período é 2π/ω ≈ 1,89 s. É isso que vai na tabela de Ziegler-Nichols.',F(r'P_u=\dfrac{2\pi}{\omega}\approx 1{,}89\ \text{s}')),
+ {'kick':'Passo 8 · Ku e Pu','rail':7,'items':[
+  ('Se pedir o ganho crítico, é o limite de cima, onde a linha esse um zera: ká u igual a sessenta.','Se pedir o ganho crítico, é o limite de cima, onde a linha s¹ zera: Ku = 60.',F(r'K_u=60')),
+  ('A frequência sai da linha esse dois: á dois esse ao quadrado mais á zero igual a zero.','A frequência sai da linha s²: a₂s² + a₀ = 0.',F(r'a_2s^2+a_0=0 \Rightarrow 6s^2+66=0 \Rightarrow \omega=\sqrt{11}\approx 3{,}32')),
+  ('O período é dois pi sobre ômega, um vírgula oitenta e nove segundos.','O período é 2π/ω ≈ 1,89 s.',F(r'P_u=\dfrac{2\pi}{\omega}\approx 1{,}89\ \text{s}')),
  ]},
  {'kick':'Agora a questão da prova','rail':-1,'items':[
   ('Na prova, a equação ficava assim.',None,F(r's^3+5s^2+(6+K)s+20K=0')),
@@ -151,9 +163,9 @@ V['C']={'title':'Routh com K','steps':['Abra o de baixo','Some o N: D + N = 0','
   ('Então ká menor que dois e ká maior que zero. Resposta: entre zero e dois.','Então K < 2 e K > 0. Resposta: 0 < K < 2.',F(r'0<K<2',True)),
  ]},
  {'kick':'Confira em 10 segundos','rail':-1,'items':[
-  ('Para conferir em terceiro grau: o produto dos dois do meio tem que ser maior que o último.','Para conferir em 3º grau: o produto dos dois do meio tem que ser maior que o último.',F(r's^3+a_2\,s^2+a_1\,s+a_0:\quad a_2\cdot a_1>a_0')),
+  ('Para conferir em terceiro grau: o produto dos dois do meio tem que ser maior que o último.','Para conferir em 3º grau: o produto dos dois do meio tem que ser maior que o último.',F(r'a_3s^3+a_2s^2+a_1s+a_0:\quad a_2\cdot a_1>a_3\cdot a_0')),
   ('No exemplo: seis vezes onze maior que seis mais ká, que dá ká menor que sessenta. Bate.','No exemplo: 6·11 > 6 + K, que dá K < 60. Bate.',None),
-  ('Resumindo os seis passos.',None,{'t':'check'}),
+  ('Resumindo os oito passos.',None,{'t':'check'}),
  ]},
 ]}
 # ---------------- RECEITA D ----------------
