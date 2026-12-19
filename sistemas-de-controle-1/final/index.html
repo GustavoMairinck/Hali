@@ -188,8 +188,8 @@
     <h3>A forma padrão e a receita</h3>
     $$G(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n\, s + \omega_n^2}$$
     <ol class="clean">
-      <li>$\omega_n = \sqrt{\text{termo independente}}$</li>
-      <li>$\zeta = \dfrac{\text{número que multiplica } s}{2\,\omega_n}$</li>
+      <li>Escreva o de baixo como $as^2 + bs + c$ (os termos da Bhaskara) e deixe $a = 1$</li><li>$\omega_n = \sqrt{c}$</li>
+      <li>$\zeta = \dfrac{b}{2\,\omega_n}$</li>
     </ol>
     <p class="ex">Ex.: $\dfrac{400}{s^2+12s+400}$ → $\omega_n = \sqrt{400} = 20$ → $\zeta = \dfrac{12}{2\cdot 20} = 0{,}3$.</p>
     <p class="why">ζ (zeta) é "quanto amortecedor". ω<sub>n</sub> é "quão rápida é a mola".</p>
@@ -267,9 +267,9 @@
   <div class="card step warn"><span class="n">!</span>
     <h3>Os 3 erros que mais tiram ponto</h3>
     <ol class="clean">
-      <li>ζ é o termo do s dividido por <b>2ω<sub>n</sub></b>. Não é dividido por ω<sub>n</sub>, nem por $\sqrt{\ }$ do termo do s.</li>
+      <li>ζ é o <b>b</b> dividido por <b>2ω<sub>n</sub></b>. Não é b ÷ ω<sub>n</sub>, nem $\sqrt{b}$.</li>
       <li>ζ de subamortecido fica <b>entre 0 e 1</b>. Se deu 4,5, a conta está errada (e $\sqrt{1-\zeta^2}$ nem existe).</li>
-      <li>T<sub>s</sub> e T<sub>r</sub> usam <b>ω<sub>n</sub></b> (ex.: 19), não o termo independente (361).</li>
+      <li>T<sub>s</sub> e T<sub>r</sub> usam <b>ω<sub>n</sub></b> (ex.: 19), não o c (361).</li>
     </ol>
   </div>
   <p class="goto">Agora tente a <a href="#a8">P1·Q8</a> e a <a href="#a10">P1·Q10</a>. Passo a passo de prova: <a href="#rb">Receita B</a>.</p>
@@ -588,7 +588,7 @@
     <div class="curva" data-z="0,0.3,1,2" data-wn="4.3" data-t="4" data-l="A,B,C,D"></div>
     <p class="opts">a) não amort., sub, crítico, super · b) sub, amort., super, não amort. · c) não amort., super, crítico, sub · d) instável, não amort., super, sub · e) não amort., sub, super, crítico</p>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p3">ver receita</a></h3><ol><li>Oscila sem parar → não amortecida</li><li>Passa do final e acomoda → subamortecida</li><li>Não passa e é a mais rápida → crítica</li><li>Não passa e é a mais lenta → superamortecida</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#re">ver receita</a></h3><ol><li>Oscila sem parar → não amortecida</li><li>Passa do final e acomoda → subamortecida</li><li>Não passa e é a mais rápida → crítica</li><li>Não passa e é a mais lenta → superamortecida</li></ol></div>
       <div class="card step"><span class="n">A</span><p>Sobe e desce <b>sem parar</b>, sempre com a mesma altura → <b>não amortecida</b> (ζ = 0).</p></div>
       <div class="card step"><span class="n">B</span><p><b>Passa</b> do valor final e depois acomoda → <b>subamortecida</b>.</p></div>
       <div class="card step"><span class="n">C</span><p>Não passa, e é a <b>mais rápida</b> das que não passam → <b>criticamente amortecida</b>.</p></div>
@@ -601,7 +601,7 @@
     <header><b>P1 · Q2</b> Nome dos blocos A a F <a href="#p1">parada 1</a></header>
     <p>A entra no somador; B depois do somador; C e D dentro da "planta" (D recebe o distúrbio F de cima); E no caminho de volta, recebendo o ruído.</p>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p1">ver receita</a></h3><ol><li>Entra no somador → referência</li><li>Logo depois do somador → controlador</li><li>Dentro da planta: primeiro atuador, depois processo</li><li>Caminho de volta → sensor; entra de fora → distúrbio</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rf">ver receita</a></h3><ol><li>Entra no somador → referência</li><li>Logo depois do somador → controlador</li><li>Dentro da planta: primeiro atuador, depois processo</li><li>Caminho de volta → sensor; entra de fora → distúrbio</li></ol></div>
       <div class="card step"><span class="n">1</span><p><b>A</b> entra no somador antes de tudo → <b>referência</b> (o que você quer).</p></div>
       <div class="card step"><span class="n">2</span><p><b>B</b> recebe o erro e gera o "sinal de controle" → <b>controlador</b>.</p></div>
       <div class="card step"><span class="n">3</span><p>Dentro da planta, primeiro quem faz força: <b>C = atuador</b>. Depois onde acontece: <b>D = processo</b>.</p></div>
@@ -614,7 +614,7 @@
     <header><b>P1 · Q3</b> Natureza da resposta <a href="#p3">parada 3</a></header>
     $$G(s) = \frac{400}{s^2 + 12s + 400}$$
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p3">ver receita</a></h3><ol><li>Ache ω<sub>n</sub> = raiz do número sozinho</li><li>Ache ζ = número do s ÷ 2ω<sub>n</sub></li><li>Compare ζ com 0 e com 1</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#re">ver receita</a></h3><ol><li>Ache ω<sub>n</sub> = raiz do c</li><li>Ache ζ = b ÷ 2ω<sub>n</sub></li><li>Compare ζ com 0 e com 1</li></ol></div>
       <div class="card step"><span class="n">1</span><p>$\omega_n = \sqrt{400} = 20$ rad/s.</p></div>
       <div class="card step"><span class="n">2</span><p>$\zeta = \dfrac{12}{2\cdot20} = 0{,}3$.</p></div>
       <div class="card step"><span class="n">3</span><p>$0 &lt; 0{,}3 &lt; 1$ → <b>subamortecida</b>. (Conferindo pelo Δ: $144 - 1600 &lt; 0$.)</p></div>
@@ -626,7 +626,7 @@
     <header><b>P1 · Q4</b> Do diagrama de polos e zeros para a FT <a href="#p2">parada 2</a></header>
     <div class="plano" data-p="0,0;-2,2;-2,-2" data-z="-1,0" data-cap="O desenho da prova: ✕ em 0 e em −2±2j, ○ em −1"></div>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p2">ver receita</a></h3><ol><li>Cada zero z vira (s − z) em cima</li><li>Cada polo real p vira (s − p) embaixo</li><li>Cada par −a ± bj vira (s + a)² + b² embaixo</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rf">ver receita</a></h3><ol><li>Cada zero z vira (s − z) em cima</li><li>Cada polo real p vira (s − p) embaixo</li><li>Cada par −a ± bj vira (s + a)² + b² embaixo</li></ol></div>
       <div class="card step"><span class="n">1</span><p><span class="blue">Zero em −1</span> → $(s+1)$ em cima.</p></div>
       <div class="card step"><span class="n">2</span><p><span class="red">Polo em 0</span> → $s$ embaixo.</p></div>
       <div class="card step"><span class="n">3</span><p><span class="red">Par em −2 ± 2j</span> → $(s+2)^2 + 4 = s^2 + 4s + 8$ embaixo.</p></div>
@@ -637,7 +637,7 @@
   <article id="a5" class="q">
     <header><b>P1 · Q5</b> Malha aberta × fechada <a href="#p1">parada 1</a></header>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p1">ver receita</a></h3><ol><li>Aberta não mede; fechada mede e corrige</li><li>Elimine frases absolutas ("sempre estável")</li><li>Elimine o que não tem a ver (analógico/digital)</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rf">ver receita</a></h3><ol><li>Aberta não mede; fechada mede e corrige</li><li>Elimine frases absolutas ("sempre estável")</li><li>Elimine o que não tem a ver (analógico/digital)</li></ol></div>
       <div class="card step"><span class="n">1</span><p>Diferença real: aberta <b>não mede</b> a saída, fechada <b>realimenta</b> e reduz o erro.</p></div>
       <div class="card step"><span class="n">2</span><p>a e d: estabilidade não depende de ser aberta ou fechada, depende dos polos. b: nada a ver com analógico/digital. e: o comportamento muda, sim.</p></div>
       <div class="card answer"><p><b>Resposta: c</b>.</p></div>
@@ -648,7 +648,7 @@
     <header><b>P1 · Q6</b> As duas partes da resposta <a href="#p2">parada 2</a></header>
     <p>"...componentes que correspondem às características do sistema, independente da entrada, e à contribuição da entrada..."</p>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p2">ver receita</a></h3><ol><li>Depende só do sistema → natural (o começo)</li><li>Depende da entrada → forçada (o final)</li><li>Procure a alternativa que fala dessas duas</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rf">ver receita</a></h3><ol><li>Depende só do sistema → natural (o começo)</li><li>Depende da entrada → forçada (o final)</li><li>Procure a alternativa que fala dessas duas</li></ol></div>
       <div class="card step"><span class="n">1</span><p>"Características do sistema, independente da entrada" = <b>resposta natural</b>.</p></div>
       <div class="card step"><span class="n">2</span><p>"Contribuição da entrada" = <b>resposta forçada</b>.</p></div>
       <div class="card step"><span class="n">3</span><p>A b é a única que fala de natural e forçada: a natural aparece no começo (transitório) e a forçada é o que sobra no regime permanente.</p></div>
@@ -660,7 +660,7 @@
     <header><b>P1 · Q7</b> B para ser criticamente amortecido <a href="#p3">parada 3</a></header>
     $$G = \frac{1}{Ms^2 + Bs + k}, \quad M = 15\ \text{kg}, \quad k = 220\ \text{N/m}$$
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p3">ver receita</a></h3><ol><li>Crítico é Δ = 0, então B = 2√(Mk)</li><li>Faça a conta</li><li>Se a questão já deu B: ζ = B ÷ B<sub>crit</sub> e compare com 1</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#re">ver receita</a></h3><ol><li>Crítico é Δ = 0, então B = 2√(Mk)</li><li>Faça a conta</li><li>Se a questão já deu B: ζ = B ÷ B<sub>crit</sub> e compare com 1</li></ol></div>
       <div class="card step"><span class="n">1</span><p>Crítico = raízes iguais = $\Delta = 0$: $B^2 - 4Mk = 0$.</p></div>
       <div class="card step"><span class="n">2</span>$$B = 2\sqrt{M k} = 2\sqrt{15\cdot 220} = 2\sqrt{3300} = 2\cdot 57{,}45$$</div>
       <div class="card answer"><p><b>Resposta: b</b> · $B \approx 114{,}89$ N·s/m.</p><p class="small">A d (80,42) é a pegadinha de quem erra a conta do Δ.</p></div>
@@ -671,7 +671,7 @@
     <header><b>P1 · Q8</b> W, X, Y e Z no gráfico <a href="#p4">parada 4</a></header>
     <p>W vai de 0,1 a 0,9 do valor final; X vai até o pico; Y vai até entrar na faixa de ±2%; Z é a altura acima do valor final.</p>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p4">ver receita</a></h3><ol><li>De 10% a 90% → subida</li><li>Até o ponto mais alto → pico</li><li>Até ficar em ±2% → acomodação</li><li>Altura acima do final → sobressinal</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rf">ver receita</a></h3><ol><li>De 10% a 90% → subida</li><li>Até o ponto mais alto → pico</li><li>Até ficar em ±2% → acomodação</li><li>Altura acima do final → sobressinal</li></ol></div>
       <div class="card step"><span class="n">W</span><p>De 10% a 90% → <b>tempo de subida</b>.</p></div>
       <div class="card step"><span class="n">X</span><p>Até o ponto mais alto → <b>instante de pico</b>.</p></div>
       <div class="card step"><span class="n">Y</span><p>Até ficar dentro de 0,98 a 1,02 → <b>tempo de estabelecimento</b> (acomodação).</p></div>
@@ -708,32 +708,32 @@
     <header><b>P1 · Q10</b> ζ, ω<sub>n</sub>, T<sub>p</sub>, %UP, T<sub>s</sub>, T<sub>r</sub> e o esboço (1,5 ponto) <a href="#p4">parada 4</a></header>
     $$G(s) = \frac{361}{s^2 + 16s + 361}$$
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rb">ver receita</a></h3><ol><li>Deixe o s² sozinho (divida se precisar)</li><li>ω<sub>n</sub> = √(número sozinho)</li><li>ζ = número do s ÷ 2ω<sub>n</sub></li><li>Peça: √(1 − ζ²) e ω<sub>d</sub></li><li>T<sub>p</sub> = π ÷ ω<sub>d</sub></li><li>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></li><li>T<sub>s</sub> = 4 ÷ ζω<sub>n</sub></li><li>T<sub>r</sub> = tabela ÷ ω<sub>n</sub></li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rb">ver receita</a></h3><ol><li>Escreva como as² + bs + c e deixe a = 1 (divida tudo por a)</li><li>ω<sub>n</sub> = √c</li><li>ζ = b ÷ 2ω<sub>n</sub></li><li>ω<sub>d</sub> = ω<sub>n</sub>·√(1 − ζ²)</li><li>T<sub>p</sub> = π ÷ ω<sub>d</sub></li><li>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></li><li>T<sub>s</sub> = 4 ÷ ζω<sub>n</sub></li><li>T<sub>r</sub> = tabela ÷ ω<sub>n</sub></li></ol></div>
       <div class="card step"><span class="n">1</span>
-        <h3>ω<sub>n</sub> e ζ</h3>
-        $$\omega_n = \sqrt{361} = 19\ \text{rad/s} \qquad \zeta = \frac{16}{2\cdot 19} = \frac{16}{38} \approx 0{,}421$$
+        <h3>ω<sub>n</sub> e ζ ($a = 1$, $b = 16$, $c = 361$)</h3>
+        $$\omega_n = \sqrt{c} = \sqrt{361} = 19\ \text{rad/s} \qquad \zeta = \frac{b}{2\,\omega_n} = \frac{16}{2\cdot 19} \approx 0{,}421$$
       </div>
       <div class="card step"><span class="n">2</span>
-        <h3>A peça que se repete</h3>
-        $$\sqrt{1-\zeta^2} = \sqrt{1 - 0{,}177} \approx 0{,}907 \qquad \omega_d = 19\cdot 0{,}907 \approx 17{,}23\ \text{rad/s}$$
+        <h3>ω<sub>d</sub>, a frequência amortecida</h3>
+        $$\omega_d = \omega_n\sqrt{1-\zeta^2} = 19\cdot\sqrt{1 - 0{,}421^2} = 19\cdot 0{,}907 \approx 17{,}23\ \text{rad/s}$$
       </div>
       <div class="card step"><span class="n">3</span>
         <h3>T<sub>p</sub></h3>
-        $$T_p = \frac{\pi}{17{,}23} \approx 0{,}182\ \text{s}$$
+        $$T_p = \frac{\pi}{\omega_d} = \frac{\pi}{17{,}23} \approx 0{,}182\ \text{s}$$
       </div>
       <div class="card step"><span class="n">4</span>
         <h3>%UP</h3>
-        $$\%UP = 100\, e^{-0{,}421\cdot\pi/0{,}907} = 100\,e^{-1{,}458} \approx 23{,}3\%$$
+        $$\%UP = 100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}} = 100\, e^{-0{,}421\cdot\pi/0{,}907} = 100\,e^{-1{,}458} \approx 23{,}3\%$$
       </div>
       <div class="card step"><span class="n">5</span>
         <h3>T<sub>s</sub></h3>
         $$T_s = \frac{4}{\zeta\omega_n} = \frac{4}{0{,}421\cdot 19} = \frac{4}{8} = 0{,}5\ \text{s}$$
-        <p class="why">Truque: $\zeta\omega_n$ é sempre a metade do termo do s (16/2 = 8).</p>
+        <p class="why">Truque: $\zeta\omega_n$ é sempre a metade do b (16/2 = 8).</p>
       </div>
       <div class="card step"><span class="n">6</span>
         <h3>T<sub>r</sub> pela tabela</h3>
         <p>ζ = 0,421 fica entre 0,4 (1,463) e 0,5 (1,638). Regra de três: $1{,}463 + 0{,}21\cdot 0{,}175 \approx 1{,}50$.</p>
-        $$T_r = \frac{1{,}50}{19} \approx 0{,}079\ \text{s}$$
+        $$T_r = \frac{\text{tabela}(\zeta)}{\omega_n} = \frac{1{,}50}{19} \approx 0{,}079\ \text{s}$$
       </div>
       <div class="card step"><span class="n">b</span>
         <h3>O esboço</h3>
@@ -862,7 +862,7 @@
   <article id="b5" class="q">
     <header><b>P2 · Q5</b> Efeitos do PD: $C(s) = K_p + K_d s$ <a href="#p8">parada 8</a></header>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p8">ver receita</a></h3><ol><li>PD adiciona um zero (não polo)</li><li>D aumenta o amortecimento → menos overshoot e mais rápido</li><li>Elimine as que falam de polo na origem (isso é o I)</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rg">ver receita</a></h3><ol><li>PD adiciona um zero (não polo)</li><li>D aumenta o amortecimento → menos overshoot e mais rápido</li><li>Elimine as que falam de polo na origem (isso é o I)</li></ol></div>
       <div class="card step"><span class="n">1</span><p>$K_p + K_d s = K_d(s + K_p/K_d)$ → adiciona um <span class="blue">zero</span>, não um polo.</p></div>
       <div class="card step"><span class="n">2</span><p>O D antecipa → mais amortecimento → <b>menos overshoot</b> e <b>resposta mais rápida</b>.</p></div>
       <div class="card step"><span class="n">3</span><p>Elimina: B e E falam de polo na origem (isso é o I). C fala de polos (é zero). D diz que vai para a direita e reduz amortecimento (é o contrário).</p></div>
@@ -874,7 +874,7 @@
   <article id="b6" class="q">
     <header><b>P2 · Q6</b> Efeito principal do P <a href="#p8">parada 8</a></header>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p8">ver receita</a></h3><ol><li>P só multiplica o erro</li><li>Não cria polo na origem → não zera o erro</li><li>K<sub>p</sub> maior → mais rápido, erro menor, mais overshoot</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rg">ver receita</a></h3><ol><li>P só multiplica o erro</li><li>Não cria polo na origem → não zera o erro</li><li>K<sub>p</sub> maior → mais rápido, erro menor, mais overshoot</li></ol></div>
       <div class="card step"><span class="n">1</span><p>P só multiplica o erro por $K_p$. Não cria polo na origem → o tipo não muda → <b>não zera</b> o erro (A errada).</p></div>
       <div class="card step"><span class="n">2</span><p>Mas $K_p$ maior deixa a resposta mais rápida e o erro menor (ex.: tipo 0 ao degrau, $\frac{1}{1+K_p K}$ diminui).</p></div>
       <div class="card step"><span class="n">3</span><p>C: P maior <b>aumenta</b> overshoot. D: não "torna marginal". E: ele justamente altera o ganho.</p></div>
@@ -886,7 +886,7 @@
   <article id="b7" class="q">
     <header><b>P2 · Q7</b> Para que serve o controlador I <a href="#p8">parada 8</a></header>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p8">ver receita</a></h3><ol><li>Quer zerar o erro? → I</li><li>Quer menos overshoot? → D</li><li>Quer mais rápido e erro menor? → P</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rg">ver receita</a></h3><ol><li>Quer zerar o erro? → I</li><li>Quer menos overshoot? → D</li><li>Quer mais rápido e erro menor? → P</li></ol></div>
       <div class="card step"><span class="n">1</span><p>$K_i/s$ adiciona <span class="red">polo na origem</span> → sobe o tipo → erro ao degrau vira 0.</p></div>
       <div class="card step"><span class="n">2</span><p>Ele não deixa mais rápido (C), nem reduz overshoot (E, na verdade costuma aumentar).</p></div>
       <div class="card answer"><p><b>Resposta: D</b> · eliminar o erro de regime permanente.</p></div>
@@ -897,7 +897,7 @@
   <article id="b8" class="q">
     <header><b>P2 · Q8</b> Os dois métodos de Ziegler-Nichols <a href="#p9">parada 9</a></header>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p9">ver receita</a></h3><ol><li>Curva de reação = aberta + degrau → L e T</li><li>Oscilação = fechada + ganho crítico → K<sub>u</sub> e P<sub>u</sub></li><li>Elimine as que trocam os dois</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rg">ver receita</a></h3><ol><li>Curva de reação = aberta + degrau → L e T</li><li>Oscilação = fechada + ganho crítico → K<sub>u</sub> e P<sub>u</sub></li><li>Elimine as que trocam os dois</li></ol></div>
       <div class="card step"><span class="n">1</span><p><b>Curva de reação:</b> malha aberta + degrau → ganho, constante de tempo e atraso.</p></div>
       <div class="card step"><span class="n">2</span><p><b>Oscilação:</b> malha fechada + sobe ganho → $K_u$ (crítico) e $P_u$ (período).</p></div>
       <div class="card step"><span class="n">3</span><p>A e E <b>trocam</b> os métodos. C diz que os dois são em malha fechada (curva é aberta). D inventa restrições.</p></div>
@@ -1045,7 +1045,7 @@
 <!-- ============ RECEITAS ============ -->
 <section id="receitas" class="stop">
   <p class="kicker">Como fazer na prova</p>
-  <h2>Receitas passo a passo dos 4 temas que mais caem</h2>
+  <h2>Receitas passo a passo para todas as questões das provas</h2>
   <p class="lead">Cada receita é como uma receita de bolo: você não precisa entender a química do fermento para o bolo crescer. Siga os passos na ordem, com o exemplo do lado, e o resultado sai. Depois de fazer duas ou três vezes, o "porquê" começa a fazer sentido sozinho.</p>
 
   <div class="card">
@@ -1057,13 +1057,16 @@
       <tr><td>"intervalo de K", "faixa de K", "Routh-Hurwitz", "ganho crítico", "Ku"</td><td><a href="#rc">Receita C</a></td></tr>
       <tr><td>"erro de regime permanente", "degrau", "rampa", "função erro E(s)"</td><td><a href="#rd">Receita D</a></td></tr>
       <tr><td>"controlador proporcional de ganho Kp = ..."</td><td>Multiplique a G pelo Kp e siga a A ou a D</td></tr>
-      <tr><td>"Ziegler-Nichols"</td><td>Ache Ku e Pu pela C, depois a tabela da <a href="#p9">parada 9</a></td></tr>
+      <tr><td>"natureza da resposta", "criticamente amortecido", "massa-mola", "curvas A, B, C, D"</td><td><a href="#re">Receita E</a></td></tr>
+      <tr><td>"diagrama de polos e zeros", "W, X, Y, Z no gráfico", "os blocos representam", "resposta natural e forçada"</td><td><a href="#rf">Receita F</a></td></tr>
+      <tr><td>"controlador P, I, PD, PID", "efeito", "Ziegler-Nichols", "curva de reação", "oscilação"</td><td><a href="#rg">Receita G</a> (Ku e Pu pela C)</td></tr>
     </table>
   </div>
 
   <!-- RECEITA A -->
   <article id="ra" class="recipe">
     <header><b>A</b> FTMF e estabilidade</header>
+    <div class="card rvideo"><h3>Vídeo: a receita passo a passo</h3><video controls preload="metadata" playsinline src="../videos/receita-a.mp4"></video></div>
     <div class="card analogy"><p><b>Ideia:</b> fechar a malha é "somar o de cima no de baixo". Depois você olha onde caíram os polos: se todos ficaram à esquerda, é estável.</p></div>
     <p class="exq"><b>Exemplo:</b> $G(s) = \dfrac{4}{(s+1)(s+3)}$, realimentação unitária. Ache a FTMF e diga se é estável.</p>
 
@@ -1111,46 +1114,48 @@
   <!-- RECEITA B -->
   <article id="rb" class="recipe">
     <header><b>B</b> Especificações de 2ª ordem (a discursiva da P1)</header>
+    <div class="card rvideo"><h3>Vídeo: a receita passo a passo</h3><video controls preload="metadata" playsinline src="../videos/receita-b.mp4"></video></div>
     <div class="card analogy"><p><b>Ideia:</b> tudo sai de <b>dois números</b>, ω<sub>n</sub> e ζ. Ache esses dois primeiro, depois é só encaixar nas fórmulas, sempre na mesma ordem.</p></div>
     <p class="exq"><b>Exemplo:</b> $G(s) = \dfrac{64}{s^2 + 6{,}4s + 64}$. Ache ζ, ω<sub>n</sub>, T<sub>p</sub>, %UP, T<sub>s</sub>, T<sub>r</sub> e esboce.</p>
 
     <div class="card step"><span class="n">0</span>
-      <h3>Confira a forma: o $s^2$ tem que estar sozinho (coeficiente 1)</h3>
-      <p>Aqui está. Se viesse $2s^2 + 8s + 50$, divida tudo por 2 antes: $s^2 + 4s + 25$.</p>
+      <h3>Leia os termos da Bhaskara: $as^2 + bs + c$, com $a = 1$</h3>
+      <p>Aqui $a = 1$, $b = 6{,}4$, $c = 64$. Se viesse $2s^2 + 8s + 50$, divida tudo por 2 antes: $s^2 + 4s + 25$.</p>
     </div>
     <div class="card step"><span class="n">1</span>
-      <h3>ω<sub>n</sub> = raiz do número sozinho</h3>
-      $$\omega_n = \sqrt{64} = 8\ \text{rad/s}$$
+      <h3>ω<sub>n</sub> = raiz do c</h3>
+      $$\omega_n = \sqrt{c} = \sqrt{64} = 8\ \text{rad/s}$$
     </div>
     <div class="card step"><span class="n">2</span>
-      <h3>ζ = número do s dividido por 2ω<sub>n</sub></h3>
-      $$\zeta = \frac{6{,}4}{2\cdot 8} = \frac{6{,}4}{16} = 0{,}4$$
+      <h3>ζ = b dividido por 2ω<sub>n</sub></h3>
+      $$\zeta = \frac{b}{2\,\omega_n} = \frac{6{,}4}{2\cdot 8} = \frac{6{,}4}{16} = 0{,}4$$
       <p class="why">Confira: ζ entre 0 e 1 → subamortecida. Se deu maior que 1, refaça.</p>
     </div>
     <div class="card step"><span class="n">3</span>
-      <h3>Calcule a "peça" $\sqrt{1-\zeta^2}$ uma vez só</h3>
-      $$\sqrt{1 - 0{,}4^2} = \sqrt{1 - 0{,}16} = \sqrt{0{,}84} \approx 0{,}917$$
-      <p class="why">Ela aparece no T<sub>p</sub> e no %UP. Anote num canto da folha.</p>
+      <h3>ω<sub>d</sub>, a frequência amortecida</h3>
+      $$\omega_d = \omega_n\sqrt{1-\zeta^2} = 8\cdot\sqrt{1 - 0{,}4^2} = 8\cdot\sqrt{0{,}84} = 8\cdot 0{,}917 \approx 7{,}33\ \text{rad/s}$$
+      <p class="why">É a velocidade com que a resposta oscila. Anote também o $\sqrt{1-\zeta^2} \approx 0{,}917$ num canto da folha, porque ele volta no %UP.</p>
     </div>
     <div class="card step"><span class="n">4</span>
       <h3>T<sub>p</sub> (instante de pico)</h3>
-      $$T_p = \frac{\pi}{\omega_n \cdot 0{,}917} = \frac{3{,}1416}{8 \cdot 0{,}917} = \frac{3{,}1416}{7{,}33} \approx 0{,}429\ \text{s}$$
+      $$T_p = \frac{\pi}{\omega_d} = \frac{3{,}1416}{7{,}33} \approx 0{,}429\ \text{s}$$
     </div>
     <div class="card step"><span class="n">5</span>
       <h3>%UP (sobressinal), em 2 contas na calculadora</h3>
-      <p>Conta 1, o expoente: $\dfrac{\zeta\cdot\pi}{0{,}917} = \dfrac{0{,}4 \cdot 3{,}1416}{0{,}917} \approx 1{,}371$</p>
+      $$\%UP = 100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}}$$
+      <p>Conta 1, o expoente: $\dfrac{\zeta\cdot\pi}{\sqrt{1-\zeta^2}} = \dfrac{0{,}4 \cdot 3{,}1416}{0{,}917} \approx 1{,}371$</p>
       <p>Conta 2: $e^{-1{,}371} \approx 0{,}254$ → vezes 100 → <b>%UP ≈ 25,4%</b></p>
       <p class="why">Na calculadora: tecla <b>e<sup>x</sup></b> (ou SHIFT + ln), digite <b>−1,371</b>. Não esqueça o sinal de menos.</p>
     </div>
     <div class="card step"><span class="n">6</span>
       <h3>T<sub>s</sub> (acomodação)</h3>
       $$T_s = \frac{4}{\zeta\cdot\omega_n} = \frac{4}{0{,}4 \cdot 8} = \frac{4}{3{,}2} = 1{,}25\ \text{s}$$
-      <p class="why">Atalho: ζω<sub>n</sub> é sempre a metade do número do s (6,4 ÷ 2 = 3,2).</p>
+      <p class="why">Atalho: ζω<sub>n</sub> é sempre b/2 (6,4 ÷ 2 = 3,2).</p>
     </div>
     <div class="card step"><span class="n">7</span>
       <h3>T<sub>r</sub> (subida) pela tabela</h3>
       <p>Na tabela da <a href="#p4">parada 4</a>, ζ = 0,4 dá <b>1,463</b>. Divida por ω<sub>n</sub>:</p>
-      $$T_r = \frac{1{,}463}{8} \approx 0{,}183\ \text{s}$$
+      $$T_r = \frac{\text{tabela}(\zeta)}{\omega_n} = \frac{1{,}463}{8} \approx 0{,}183\ \text{s}$$
     </div>
     <div class="card step"><span class="n">8</span>
       <h3>Esboço: marque 4 coisas e ligue</h3>
@@ -1164,13 +1169,14 @@
     </div>
     <div class="card tip">
       <h3>Folha de prova: escreva nessa ordem</h3>
-      <p>ω<sub>n</sub> → ζ → $\sqrt{1-\zeta^2}$ → T<sub>p</sub> → %UP → T<sub>s</sub> → T<sub>r</sub> → gráfico. Cada um com a fórmula escrita antes do número: o professor dá ponto pela fórmula mesmo se a conta errar.</p>
+      <p>ω<sub>n</sub> → ζ → ω<sub>d</sub> → T<sub>p</sub> → %UP → T<sub>s</sub> → T<sub>r</sub> → gráfico. Cada um com a fórmula escrita antes do número: o professor dá ponto pela fórmula mesmo se a conta errar.</p>
     </div>
   </article>
 
   <!-- RECEITA C -->
   <article id="rc" class="recipe">
     <header><b>C</b> Routh com K (a discursiva da P2)</header>
+    <div class="card rvideo"><h3>Vídeo: a receita passo a passo</h3><video controls preload="metadata" playsinline src="../videos/receita-c.mp4"></video></div>
     <div class="card analogy"><p><b>Ideia:</b> monte a tabela com o K dentro, como se ele fosse um número qualquer. No fim, exija que a primeira coluna seja toda positiva. Cada exigência vira uma continha de "K maior que" ou "K menor que".</p></div>
     <p class="exq"><b>Exemplo:</b> $G(s) = \dfrac{K}{(s+1)(s+2)(s+3)}$, realimentação unitária. Ache o intervalo de K.</p>
 
@@ -1223,7 +1229,7 @@
     <div class="card step"><span class="n">+</span>
       <h3>Se pedir ganho crítico (Ku) e período (Pu)</h3>
       <p>Ku é o limite de cima: <b>Ku = 60</b>. Coloque K = 60 na linha s² e iguale a zero:</p>
-      $$6s^2 + (6+60) = 0 \Rightarrow s^2 = -11 \Rightarrow \omega = \sqrt{11} \approx 3{,}32\ \text{rad/s}$$
+      $$6s^2 + (6+K_u) = 0 \Rightarrow 6s^2 + 66 = 0 \Rightarrow s^2 = -11 \Rightarrow \omega = \sqrt{11} \approx 3{,}32\ \text{rad/s}$$
       $$P_u = \frac{2\pi}{\omega} = \frac{6{,}283}{3{,}32} \approx 1{,}89\ \text{s}$$
     </div>
     <div class="card tip">
@@ -1235,6 +1241,7 @@
   <!-- RECEITA D -->
   <article id="rd" class="recipe">
     <header><b>D</b> Erro de regime permanente</header>
+    <div class="card rvideo"><h3>Vídeo: a receita passo a passo</h3><video controls preload="metadata" playsinline src="../videos/receita-d.mp4"></video></div>
     <div class="card analogy"><p><b>Ideia:</b> conte quantos "s sozinhos" tem embaixo da G. Esse número (o tipo) mais o tipo da entrada (degrau ou rampa) já dizem se o erro é 0, um número ou infinito. Só no caso "um número" você faz conta.</p></div>
     <p class="exq"><b>Exemplo:</b> $G(s) = \dfrac{50(s+2)}{s(s+5)(s+10)}$, realimentação unitária. Ache o erro ao degrau e à rampa. Depois, com um controlador $K_p = 4$, o novo erro à rampa.</p>
 
@@ -1269,7 +1276,7 @@
     </div>
     <div class="card step"><span class="n">6</span>
       <h3>Com controlador P: multiplique a G pelo K<sub>p</sub> e repita o passo 5</h3>
-      $$K_p\,G = \frac{4\cdot50(s+2)}{s(s+5)(s+10)} \Rightarrow K_v = \frac{200\cdot 2}{50} = 8 \Rightarrow e = \frac18 = 0{,}125$$
+      $$K_p\,G = \frac{4\cdot50(s+2)}{s(s+5)(s+10)} \Rightarrow K_v = \lim_{s\to0} s\,K_pG = \frac{200\cdot 2}{50} = 8 \Rightarrow e = \frac{1}{K_v} = \frac18 = 0{,}125$$
       <p class="why">O P <b>diminuiu</b> o erro (0,5 → 0,125), mas não zerou: continua tipo 1. Só a ação I zera.</p>
     </div>
     <div class="card tip">
@@ -1281,6 +1288,177 @@
       </ol>
       <p class="why">Ou seja: $E(s) = R(s)\cdot\dfrac{D}{D+N}$.</p>
     </div>
+  </article>
+  <!-- RECEITA E -->
+  <article id="re" class="recipe">
+    <header><b>E</b> Tipo de resposta e massa-mola</header>
+    <div class="card analogy"><p><b>Ideia:</b> o tipo de resposta depende só de <b>um número</b>, o ζ (quanto "amortecedor" o sistema tem). Ache o ζ e compare com 0 e com 1. No massa-mola, o "crítico" é o amortecedor no ponto exato.</p></div>
+    <p class="exq"><b>Cai assim:</b> "caracterize a natureza da resposta" (P1·Q3), "determine B para ser criticamente amortecido" (P1·Q7), "indique a forma das curvas A, B, C e D" (P1·Q1).</p>
+
+    <h3 class="rpart">Parte 1 · Natureza da resposta pela FT</h3>
+    <p class="exq"><b>Exemplo:</b> $G(s) = \dfrac{25}{s^2 + 6s + 25}$. Qual a natureza da resposta?</p>
+    <div class="card step"><span class="n">1</span>
+      <h3>Leia a, b e c ($as^2 + bs + c$)</h3>
+      <p>Aqui $a = 1$, $b = 6$, $c = 25$. Se viesse $3s^2 + \dots$, divida tudo por 3 antes.</p>
+    </div>
+    <div class="card step"><span class="n">2</span>
+      <h3>ω<sub>n</sub> = raiz do c</h3>
+      $$\omega_n = \sqrt{c} = \sqrt{25} = 5$$
+    </div>
+    <div class="card step"><span class="n">3</span>
+      <h3>ζ = b ÷ 2ω<sub>n</sub></h3>
+      $$\zeta = \frac{b}{2\,\omega_n} = \frac{6}{2\cdot 5} = \frac{6}{10} = 0{,}6$$
+    </div>
+    <div class="card step"><span class="n">4</span>
+      <h3>Compare com 0 e com 1</h3>
+      <table class="t">
+        <tr><th>ζ = 0</th><th>0 &lt; ζ &lt; 1</th><th>ζ = 1</th><th>ζ &gt; 1</th></tr>
+        <tr><td>não amortecida</td><td class="g">subamortecida</td><td>criticamente</td><td>superamortecida</td></tr>
+      </table>
+      <p>0,6 está entre 0 e 1 → <b>subamortecida</b>.</p>
+    </div>
+    <div class="card tip">
+      <h3>Atalho sem ζ (Bhaskara)</h3>
+      <p>$\Delta = b^2 - 4c$ do denominador: $36 - 100 &lt; 0$ → sub. $\Delta = 0$ → crítico. $\Delta &gt; 0$ → super. Sem termo em s → não amortecida.</p>
+    </div>
+
+    <h3 class="rpart">Parte 2 · Massa-mola-amortecedor</h3>
+    <p class="exq"><b>Exemplo:</b> $G = \dfrac{1}{Ms^2 + Bs + k}$ com $M = 5$ kg e $k = 180$ N/m. a) B para ser criticamente amortecido. b) Com $B = 30$, qual o tipo?</p>
+    <div class="card step"><span class="n">1</span>
+      <h3>Crítico = Δ = 0</h3>
+      $$B^2 - 4Mk = 0 \;\Rightarrow\; \boxed{B = 2\sqrt{Mk}}$$
+      <p class="why">Por quê: Δ zero dá duas raízes iguais, que é a definição de crítico.</p>
+    </div>
+    <div class="card step"><span class="n">2</span>
+      <h3>Substitua (primeiro a multiplicação, depois a raiz)</h3>
+      $$B = 2\sqrt{5\cdot180} = 2\sqrt{900} = 2\cdot30 = 60\ \text{N·s/m}$$
+    </div>
+    <div class="card step"><span class="n">3</span>
+      <h3>Se a questão já deu o B: ζ = B ÷ B<sub>crit</sub></h3>
+      $$\zeta = \frac{B}{B_{crit}} = \frac{30}{60} = 0{,}5 \;\Rightarrow\; \text{subamortecido}$$
+    </div>
+
+    <h3 class="rpart">Parte 3 · Qual curva é qual</h3>
+    <div class="curva" data-z="0,0.3,1,2" data-wn="4.3" data-t="4" data-l="não amort.,sub,crítica,super"></div>
+    <div class="card step"><span class="n">1</span><h3>Oscila sem parar, sempre na mesma altura</h3><p>→ <b>não amortecida</b> (ζ = 0).</p></div>
+    <div class="card step"><span class="n">2</span><h3>Passa do valor final e depois acomoda</h3><p>→ <b>subamortecida</b>.</p></div>
+    <div class="card step"><span class="n">3</span><h3>Não passa: qual é a mais rápida?</h3><p>A mais rápida das que não passam → <b>criticamente</b>. A mais lenta → <b>super</b>.</p></div>
+    <div class="card tip"><h3>Pegadinha</h3><p>A alternativa errada troca crítico com super. Lembre: crítico é "o ponto certo", chega antes.</p></div>
+  </article>
+
+  <!-- RECEITA F -->
+  <article id="rf" class="recipe">
+    <header><b>F</b> Ler desenhos: polos e zeros, gráfico da resposta e diagrama de blocos</header>
+    <div class="card analogy"><p><b>Ideia:</b> são questões de "tradução". Cada marca do desenho vira um pedaço da resposta. Siga a regra de tradução, uma marca por vez.</p></div>
+    <p class="exq"><b>Cai assim:</b> "identifique a FT a partir do diagrama de polos e zeros" (P1·Q4), "associe W, X, Y e Z às medidas" (P1·Q8), "os blocos A a E representam" (P1·Q2).</p>
+
+    <h3 class="rpart">Parte 1 · Do diagrama de polos e zeros para a FT</h3>
+    <div class="plano" data-p="0,0;-1,2;-1,-2" data-z="-3,0" data-cap="Exemplo: ✕ em 0 e em −1 ± 2j, ○ em −3"></div>
+    <div class="card step"><span class="n">1</span>
+      <h3>Liste as marcas</h3>
+      <p><span class="red">✕ (polos):</span> $0$, $-1+2j$, $-1-2j$ · <span class="blue">○ (zeros):</span> $-3$</p>
+    </div>
+    <div class="card step"><span class="n">2</span>
+      <h3>Cada zero vira (s − z) em cima</h3>
+      $$\zb{-3} \;\to\; (s+3)$$
+    </div>
+    <div class="card step"><span class="n">3</span>
+      <h3>Cada polo real vira (s − p) embaixo</h3>
+      $$\pr{0} \;\to\; s$$
+    </div>
+    <div class="card step"><span class="n">4</span>
+      <h3>O par −a ± bj vira (s + a)² + b²</h3>
+      $$\pr{-1 \pm 2j} \;\to\; (s+1)^2 + 2^2 = s^2 + 2s + 1 + 4 = s^2 + 2s + 5$$
+    </div>
+    <div class="card step"><span class="n">5</span>
+      <h3>Monte e confira contando</h3>
+      $$G(s) = \frac{\zb{(s+3)}}{\pr{s\,(s^2+2s+5)}}$$
+      <p class="why"><b>Conferência:</b> 3 polos → o de baixo tem grau 3. 1 zero → o de cima tem grau 1. Elimine as alternativas que não batem.</p>
+    </div>
+
+    <h3 class="rpart">Parte 2 · As medidas no gráfico da resposta</h3>
+    <div class="curva" data-z="0.421" data-wn="19" data-t="0.7" data-marks="1"></div>
+    <div class="card step"><span class="n">1</span><h3>Vai de 0,1 a 0,9 do valor final?</h3><p>→ <b>tempo de subida</b> (T<sub>r</sub>).</p></div>
+    <div class="card step"><span class="n">2</span><h3>Vai do zero até o ponto mais alto?</h3><p>→ <b>instante de pico</b> (T<sub>p</sub>).</p></div>
+    <div class="card step"><span class="n">3</span><h3>Vai até a curva entrar na faixa de 0,98 a 1,02 e não sair mais?</h3><p>→ <b>tempo de estabelecimento</b> ou acomodação (T<sub>s</sub>).</p></div>
+    <div class="card step"><span class="n">4</span><h3>É uma altura acima do valor final?</h3><p>→ <b>sobressinal</b> (%UP).</p></div>
+    <div class="card tip"><h3>Truque</h3><p>Medidas de <b>tempo</b> estão no eixo de baixo (W, X, Y). A medida de <b>altura</b> está no eixo do lado (Z).</p></div>
+
+    <h3 class="rpart">Parte 3 · Diagrama de blocos e vocabulário</h3>
+    <div class="card step"><span class="n">1</span><h3>Siga a seta da esquerda para a direita</h3><p>Entra no somador → <b>referência</b> · logo depois do somador → <b>controlador</b> · dentro da planta: primeiro <b>atuador</b>, depois <b>processo</b>.</p></div>
+    <div class="card step"><span class="n">2</span><h3>Depois o caminho de volta e o que entra de fora</h3><p>No caminho de volta → <b>sensor</b> · entra de cima na planta → <b>distúrbio</b> · entra no sensor → <b>ruído</b>.</p></div>
+    <div class="card step"><span class="n">3</span><h3>Questão de frase? Procure a palavra-chave</h3>
+      <ul class="clean">
+        <li>"Depende só do sistema" → resposta <b>natural</b> (o começo). "Contribuição da entrada" → <b>forçada</b> (o final).</li>
+        <li>"Mede a saída e compara" → malha <b>fechada</b>. "Não mede" → malha <b>aberta</b>.</li>
+        <li>Elimine frases com "sempre" e "nunca" (ex.: "aberta é sempre instável").</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- RECEITA G -->
+  <article id="rg" class="recipe">
+    <header><b>G</b> Controladores P, I, D, PID e Ziegler-Nichols</header>
+    <div class="card analogy"><p><b>Ideia:</b> cada ação de controle <b>adiciona uma coisa</b> à malha (nada, um polo na origem ou um zero). Saber o que ela adiciona já diz o efeito. No Ziegler-Nichols, é só achar dois números e usar a tabela.</p></div>
+    <p class="exq"><b>Cai assim:</b> "efeitos típicos do PD" (P2·Q5), "efeito principal do P" (P2·Q6), "o I é adicionado para" (P2·Q7), "os dois métodos de Ziegler-Nichols" (P2·Q8).</p>
+
+    <h3 class="rpart">Parte 1 · Questões de efeito (P, I, D, PD, PI, PID)</h3>
+    <div class="card step"><span class="n">1</span>
+      <h3>Descubra quais ações estão no controlador</h3>
+      <p>$K_p$ → tem P · $\frac{K_i}{s}$ → tem I · $K_d\,s$ → tem D. Ex.: $K_p + K_d s$ é <b>PD</b>.</p>
+    </div>
+    <div class="card step"><span class="n">2</span>
+      <h3>Veja o que cada ação adiciona</h3>
+      <table class="t">
+        <tr><th>Ação</th><th>Adiciona</th><th>Efeito principal</th><th>Efeito colateral</th></tr>
+        <tr><td>P ↑</td><td>só ganho</td><td>mais rápido, erro menor (não zera)</td><td>mais overshoot</td></tr>
+        <tr><td>I</td><td><span class="red">polo na origem</span></td><td class="g">zera o erro ao degrau</td><td>mais lento, mais overshoot</td></tr>
+        <tr><td>D</td><td><span class="blue">zero</span></td><td class="g">menos overshoot, mais amortecido</td><td>amplifica ruído</td></tr>
+      </table>
+    </div>
+    <div class="card step"><span class="n">3</span>
+      <h3>Junte os efeitos das ações presentes</h3>
+      <p>PD = P + D: adiciona um zero, mais rápido e menos overshoot. PI = P + I: zera o erro. PID: tudo.</p>
+    </div>
+    <div class="card step"><span class="n">4</span>
+      <h3>Elimine as alternativas com cara de pegadinha</h3>
+      <ul class="clean">
+        <li>"P <b>elimina</b> o erro" → falso (só reduz).</li>
+        <li>"PD adiciona <b>polo</b>" → falso (é zero; polo na origem é do I).</li>
+        <li>"Desloca para a direita / reduz amortecimento" → é o contrário do D.</li>
+      </ul>
+    </div>
+
+    <h3 class="rpart">Parte 2 · Ziegler-Nichols</h3>
+    <div class="card step"><span class="n">1</span>
+      <h3>Qual método? Olhe o teste descrito</h3>
+      <table class="t">
+        <tr><th></th><th>Curva de reação</th><th>Oscilação (sensibilidade)</th></tr>
+        <tr><td>Malha</td><td><b>aberta</b></td><td><b>fechada</b>, só com P</td></tr>
+        <tr><td>Teste</td><td>degrau, curva em S</td><td>sobe K<sub>p</sub> até oscilar sem parar</td></tr>
+        <tr><td>Números</td><td>L (atraso) e T (constante de tempo)</td><td>K<sub>u</sub> (ganho crítico) e P<sub>u</sub> (período)</td></tr>
+      </table>
+    </div>
+    <div class="card step"><span class="n">2</span>
+      <h3>Pegue a linha da tabela (P, PI ou PID)</h3>
+      <table class="t">
+        <tr><th></th><th>Curva: K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th><th>Oscilação: K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr>
+        <tr><td>P</td><td>T/L</td><td>∞</td><td>0</td><td>0,5K<sub>u</sub></td><td>∞</td><td>0</td></tr>
+        <tr><td>PI</td><td>0,9T/L</td><td>L/0,3</td><td>0</td><td>0,45K<sub>u</sub></td><td>P<sub>u</sub>/1,2</td><td>0</td></tr>
+        <tr><td>PID</td><td>1,2T/L</td><td>2L</td><td>0,5L</td><td>0,6K<sub>u</sub></td><td>P<sub>u</sub>/2</td><td>P<sub>u</sub>/8</td></tr>
+      </table>
+    </div>
+    <div class="card step"><span class="n">3</span>
+      <h3>Substitua (exemplo da oscilação)</h3>
+      <p>Do Routh (<a href="#rc">Receita C</a>) saiu $K_u = 20$ e $P_u = 3{,}14$ s. PID:</p>
+      $$K_p = 0{,}6\,K_u = 0{,}6\cdot20 = 12 \qquad T_i = \frac{P_u}{2} = \frac{3{,}14}{2} = 1{,}57\ \text{s} \qquad T_d = \frac{P_u}{8} = \frac{3{,}14}{8} \approx 0{,}39\ \text{s}$$
+    </div>
+    <div class="card step"><span class="n">4</span>
+      <h3>Substitua (exemplo da curva)</h3>
+      <p>Leu $L = 0{,}2$ s e $T = 2$ s. PI:</p>
+      $$K_p = 0{,}9\,\frac{T}{L} = 0{,}9\cdot\frac{2}{0{,}2} = 9 \qquad T_i = \frac{L}{0{,}3} = \frac{0{,}2}{0{,}3} \approx 0{,}67\ \text{s}$$
+    </div>
+    <div class="card tip"><h3>Frase para não trocar os métodos</h3><p>"<b>Curva</b> = <b>aberta</b> + degrau → L e T. <b>Oscilação</b> = <b>fechada</b> + ganho crítico → K<sub>u</sub> e P<sub>u</sub>." Na P2·Q8, as alternativas erradas trocavam exatamente isso.</p></div>
   </article>
 </section>
 
@@ -1387,9 +1565,9 @@
     <header><b>T1</b> Classifique as 4 respostas</header>
     <p>Diga se cada sistema é não amortecido, sub, crítico ou superamortecido: a) $\frac{9}{s^2+9}$ · b) $\frac{9}{s^2+6s+9}$ · c) $\frac{9}{s^2+2s+9}$ · d) $\frac{9}{s^2+10s+9}$</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim:</h3><ol><li>Ache ω<sub>n</sub> = raiz do número sozinho</li><li>Ache ζ = número do s ÷ 2ω<sub>n</sub></li><li>Compare ζ com 0 e com 1</li></ol></div>
-      <div class="card step"><span class="n">1</span><h3>ω<sub>n</sub> de todos</h3><p>$\omega_n = \sqrt9 = 3$ nos quatro.</p></div>
-      <div class="card step"><span class="n">2</span><h3>ζ de cada um</h3><p>$\zeta = \frac{\text{número do s}}{6}$: a) 0 · b) $6/6 = 1$ · c) $2/6 \approx 0{,}33$ · d) $10/6 \approx 1{,}67$.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#re">ver receita</a></h3><ol><li>Ache ω<sub>n</sub> = raiz do c</li><li>Ache ζ = b ÷ 2ω<sub>n</sub></li><li>Compare ζ com 0 e com 1</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>ω<sub>n</sub> de todos</h3><p>$\omega_n = \sqrt{c} = \sqrt9 = 3$ nos quatro.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ζ de cada um</h3><p>$\zeta = \frac{b}{2\omega_n} = \frac{b}{6}$: a) 0 · b) $6/6 = 1$ · c) $2/6 \approx 0{,}33$ · d) $10/6 \approx 1{,}67$.</p></div>
       <div class="card step"><span class="n">3</span><h3>Compare com 0 e 1</h3><p>a) ζ = 0 → não amortecido · b) ζ = 1 → crítico · c) entre 0 e 1 → sub · d) maior que 1 → super.</p></div>
       <div class="card answer"><p><b>Resposta:</b> a) não amortecido · b) crítico · c) sub · d) super</p><p class="small">Atalho sem ζ: $\Delta = b^2 - 4c$. Em b) $36 - 36 = 0$ (crítico); em d) $100 - 36 > 0$ (super).</p></div>
     </details>
@@ -1398,9 +1576,9 @@
     <header><b>T2</b> Natureza da resposta</header>
     <p>$G(s) = \dfrac{900}{s^2 + 30s + 900}$. Qual a natureza da resposta?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim:</h3><ol><li>Ache ω<sub>n</sub> = raiz do número sozinho</li><li>Ache ζ = número do s ÷ 2ω<sub>n</sub></li><li>Compare ζ com 0 e com 1</li></ol></div>
-      <div class="card step"><span class="n">1</span><h3>ω<sub>n</sub></h3><p>$\omega_n = \sqrt{900} = 30$ rad/s.</p></div>
-      <div class="card step"><span class="n">2</span><h3>ζ</h3><p>$\zeta = \frac{30}{2\cdot30} = 0{,}5$.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#re">ver receita</a></h3><ol><li>Ache ω<sub>n</sub> = raiz do c</li><li>Ache ζ = b ÷ 2ω<sub>n</sub></li><li>Compare ζ com 0 e com 1</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>ω<sub>n</sub> = √c</h3><p>$\omega_n = \sqrt{c} = \sqrt{900} = 30$ rad/s.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ζ = b ÷ 2ω<sub>n</sub></h3><p>$\zeta = \frac{b}{2\omega_n} = \frac{30}{2\cdot30} = 0{,}5$.</p></div>
       <div class="card step"><span class="n">3</span><h3>Compare</h3><p>$0 < 0{,}5 < 1$ → subamortecida.</p></div>
       <div class="card answer"><p><b>Resposta:</b> Subamortecida (ζ = 0,5)</p></div>
     </details>
@@ -1409,9 +1587,9 @@
     <header><b>T3</b> Natureza da resposta (2)</header>
     <p>$G(s) = \dfrac{49}{s^2 + 14s + 49}$. Qual a natureza da resposta?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim:</h3><ol><li>Ache ω<sub>n</sub> = raiz do número sozinho</li><li>Ache ζ = número do s ÷ 2ω<sub>n</sub></li><li>Compare ζ com 0 e com 1</li></ol></div>
-      <div class="card step"><span class="n">1</span><h3>ω<sub>n</sub></h3><p>$\omega_n = \sqrt{49} = 7$.</p></div>
-      <div class="card step"><span class="n">2</span><h3>ζ</h3><p>$\zeta = \frac{14}{2\cdot7} = 1$.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#re">ver receita</a></h3><ol><li>Ache ω<sub>n</sub> = raiz do c</li><li>Ache ζ = b ÷ 2ω<sub>n</sub></li><li>Compare ζ com 0 e com 1</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>ω<sub>n</sub> = √c</h3><p>$\omega_n = \sqrt{c} = \sqrt{49} = 7$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ζ = b ÷ 2ω<sub>n</sub></h3><p>$\zeta = \frac{b}{2\omega_n} = \frac{14}{2\cdot7} = 1$.</p></div>
       <div class="card step"><span class="n">3</span><h3>Compare</h3><p>$\zeta = 1$ → criticamente amortecida. Repare: $s^2+14s+49 = (s+7)^2$, dois polos iguais em −7.</p></div>
       <div class="card answer"><p><b>Resposta:</b> Criticamente amortecida</p></div>
     </details>
@@ -1421,7 +1599,7 @@
     <header><b>T4</b> B crítico</header>
     <p>$G = \dfrac{1}{Ms^2+Bs+k}$ com $M = 10$ kg e $k = 250$ N/m. Qual B deixa o sistema criticamente amortecido?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p3">ver receita</a></h3><ol><li>Crítico é Δ = 0, então B = 2√(Mk)</li><li>Faça a conta</li><li>Se a questão já deu B: ζ = B ÷ B<sub>crit</sub> e compare com 1</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#re">ver receita</a></h3><ol><li>Crítico é Δ = 0, então B = 2√(Mk)</li><li>Faça a conta</li><li>Se a questão já deu B: ζ = B ÷ B<sub>crit</sub> e compare com 1</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Escreva a fórmula</h3><p>$\Delta = B^2 - 4Mk = 0 \Rightarrow B = 2\sqrt{Mk}$.</p></div>
       <div class="card step"><span class="n">2</span><h3>Faça a conta</h3><p>$B = 2\sqrt{10\cdot250} = 2\sqrt{2500} = 2\cdot50 = 100$.</p></div>
       <div class="card answer"><p><b>Resposta:</b> B = 100 N·s/m</p></div>
@@ -1431,9 +1609,9 @@
     <header><b>T5</b> Que tipo de resposta?</header>
     <p>$M = 4$ kg, $k = 100$ N/m e $B = 16$ N·s/m. Que tipo de resposta o sistema tem?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p3">ver receita</a></h3><ol><li>Crítico é Δ = 0, então B = 2√(Mk)</li><li>Faça a conta</li><li>Se a questão já deu B: ζ = B ÷ B<sub>crit</sub> e compare com 1</li></ol></div>
-      <div class="card step"><span class="n">1</span><h3>B crítico</h3><p>$B_{crit} = 2\sqrt{4\cdot100} = 2\cdot20 = 40$.</p></div>
-      <div class="card step"><span class="n">2</span><h3>ζ e compare</h3><p>$\zeta = \frac{16}{40} = 0{,}4 < 1$ → subamortecido.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#re">ver receita</a></h3><ol><li>Crítico é Δ = 0, então B = 2√(Mk)</li><li>Faça a conta</li><li>Se a questão já deu B: ζ = B ÷ B<sub>crit</sub> e compare com 1</li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>B crítico</h3><p>$B_{crit} = 2\sqrt{Mk} = 2\sqrt{4\cdot100} = 2\cdot20 = 40$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ζ e compare</h3><p>$\zeta = \frac{B}{B_{crit}} = \frac{16}{40} = 0{,}4 < 1$ → subamortecido.</p></div>
       <div class="card answer"><p><b>Resposta:</b> Subamortecido (ζ = 0,4)</p><p class="small">Outro caminho: divida por M → $s^2 + 4s + 25$ → $\omega_n = 5$, $\zeta = 4/10 = 0{,}4$.</p></div>
     </details>
   </article>
@@ -1442,7 +1620,7 @@
     <header><b>T6</b> Monte a FT</header>
     <p>Um sistema tem <span class='red'>polos</span> em $0$ e $-3 \pm 4j$ e um <span class='blue'>zero</span> em $-2$. Qual a FT (ganho 1)?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p2">ver receita</a></h3><ol><li>Cada zero z vira (s − z) em cima</li><li>Cada polo real p vira (s − p) embaixo</li><li>Cada par −a ± bj vira (s + a)² + b² embaixo</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rf">ver receita</a></h3><ol><li>Cada zero z vira (s − z) em cima</li><li>Cada polo real p vira (s − p) embaixo</li><li>Cada par −a ± bj vira (s + a)² + b² embaixo</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Zero</h3><p>$\zb{-2}$ → $(s+2)$ em cima.</p></div>
       <div class="card step"><span class="n">2</span><h3>Polo real</h3><p>$\pr{0}$ → $s$ embaixo.</p></div>
       <div class="card step"><span class="n">3</span><h3>Par complexo</h3><p>$\pr{-3\pm4j}$ → $(s+3)^2 + 4^2 = s^2 + 6s + 9 + 16 = s^2 + 6s + 25$.</p></div>
@@ -1453,7 +1631,7 @@
     <header><b>T7</b> Monte a FT (2)</header>
     <p><span class='red'>Polos</span> em $-1$ e $-4$, <span class='blue'>zero</span> em $0$. Qual a FT?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p2">ver receita</a></h3><ol><li>Cada zero z vira (s − z) em cima</li><li>Cada polo real p vira (s − p) embaixo</li><li>Cada par −a ± bj vira (s + a)² + b² embaixo</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rf">ver receita</a></h3><ol><li>Cada zero z vira (s − z) em cima</li><li>Cada polo real p vira (s − p) embaixo</li><li>Cada par −a ± bj vira (s + a)² + b² embaixo</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Zero</h3><p>$\zb{0}$ → $s$ em cima.</p></div>
       <div class="card step"><span class="n">2</span><h3>Polos reais</h3><p>$\pr{-1}$ e $\pr{-4}$ → $(s+1)(s+4)$ embaixo.</p></div>
       <div class="card answer"><p><b>Resposta:</b> $G = \dfrac{s}{(s+1)(s+4)}$</p></div>
@@ -1501,15 +1679,15 @@
     <header><b>T11</b> ζ, ωn, Tp, %UP, Ts e Tr</header>
     <p>$G(s) = \dfrac{100}{s^2 + 12s + 100}$</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rb">ver receita</a></h3><ol><li>Deixe o s² sozinho (divida se precisar)</li><li>ω<sub>n</sub> = √(número sozinho)</li><li>ζ = número do s ÷ 2ω<sub>n</sub></li><li>Peça: √(1 − ζ²) e ω<sub>d</sub></li><li>T<sub>p</sub> = π ÷ ω<sub>d</sub></li><li>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></li><li>T<sub>s</sub> = 4 ÷ ζω<sub>n</sub></li><li>T<sub>r</sub> = tabela ÷ ω<sub>n</sub></li></ol></div>
-      <div class="card step"><span class="n">1</span><h3>s² sozinho?</h3><p>Sim, coeficiente 1.</p></div>
-      <div class="card step"><span class="n">2</span><h3>ω<sub>n</sub></h3><p>$\sqrt{100} = 10$ rad/s.</p></div>
-      <div class="card step"><span class="n">3</span><h3>ζ</h3><p>$\frac{12}{20} = 0{,}6$.</p></div>
-      <div class="card step"><span class="n">4</span><h3>Peça</h3><p>$\sqrt{1-0{,}36} = 0{,}8$<br>$\omega_d = 10\cdot0{,}8 = 8$.</p></div>
-      <div class="card step"><span class="n">5</span><h3>T<sub>p</sub></h3><p>$\frac{\pi}{8} \approx 0{,}393$ s.</p></div>
-      <div class="card step"><span class="n">6</span><h3>%UP</h3><p>Expoente $\frac{0{,}6\pi}{0{,}8} \approx 2{,}356$ → $100\,e^{-2{,}356} \approx 9{,}5\%$.</p></div>
-      <div class="card step"><span class="n">7</span><h3>T<sub>s</sub></h3><p>$\frac{4}{0{,}6\cdot10} = \frac46 \approx 0{,}667$ s.</p></div>
-      <div class="card step"><span class="n">8</span><h3>T<sub>r</sub></h3><p>Tabela (0,6) = 1,854 → $\frac{1{,}854}{10} \approx 0{,}185$ s.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rb">ver receita</a></h3><ol><li>Escreva como as² + bs + c e deixe a = 1 (divida tudo por a)</li><li>ω<sub>n</sub> = √c</li><li>ζ = b ÷ 2ω<sub>n</sub></li><li>ω<sub>d</sub> = ω<sub>n</sub>·√(1 − ζ²)</li><li>T<sub>p</sub> = π ÷ ω<sub>d</sub></li><li>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></li><li>T<sub>s</sub> = 4 ÷ ζω<sub>n</sub></li><li>T<sub>r</sub> = tabela ÷ ω<sub>n</sub></li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>a = 1?</h3><p>Sim. $a = 1$, $b = 12$, $c = 100$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ω<sub>n</sub></h3><p>$\omega_n = \sqrt{c} = \sqrt{100} = 10$ rad/s</p></div>
+      <div class="card step"><span class="n">3</span><h3>ζ</h3><p>$\zeta = \dfrac{b}{2\,\omega_n} = \dfrac{12}{2\cdot 10} = 0{,}6$</p></div>
+      <div class="card step"><span class="n">4</span><h3>ω<sub>d</sub> (frequência amortecida)</h3><p>$\omega_d = \omega_n\sqrt{1-\zeta^2} = 10\cdot\sqrt{1-0{,}6^2} = 10\cdot 0{,}8 \approx 8$ rad/s</p></div>
+      <div class="card step"><span class="n">5</span><h3>T<sub>p</sub></h3><p>$T_p = \dfrac{\pi}{\omega_d} = \dfrac{\pi}{8} \approx 0{,}393$ s</p></div>
+      <div class="card step"><span class="n">6</span><h3>%UP</h3><p>$\%UP = 100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}} = 100\,e^{-0{,}6\pi/0{,}8} = 100\,e^{-2{,}356} \approx 9{,}5\%$</p></div>
+      <div class="card step"><span class="n">7</span><h3>T<sub>s</sub></h3><p>$T_s = \dfrac{4}{\zeta\,\omega_n} = \dfrac{4}{0{,}6\cdot 10} \approx 0{,}667$ s</p></div>
+      <div class="card step"><span class="n">8</span><h3>T<sub>r</sub></h3><p>$T_r = \dfrac{\text{tabela}(\zeta)}{\omega_n} = \dfrac{1{,}854}{10} \approx 0{,}185$ s</p></div>
       <div class="card answer"><p><b>Resposta:</b> ζ = 0,6 · ωn = 10 · Tp ≈ 0,393 s · %UP ≈ 9,5% · Ts ≈ 0,667 s · Tr ≈ 0,185 s</p></div>
     </details>
   </article>
@@ -1517,15 +1695,15 @@
     <header><b>T12</b> ζ, ωn, Tp, %UP, Ts e Tr (2)</header>
     <p>$G(s) = \dfrac{144}{s^2 + 9{,}6s + 144}$</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rb">ver receita</a></h3><ol><li>Deixe o s² sozinho (divida se precisar)</li><li>ω<sub>n</sub> = √(número sozinho)</li><li>ζ = número do s ÷ 2ω<sub>n</sub></li><li>Peça: √(1 − ζ²) e ω<sub>d</sub></li><li>T<sub>p</sub> = π ÷ ω<sub>d</sub></li><li>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></li><li>T<sub>s</sub> = 4 ÷ ζω<sub>n</sub></li><li>T<sub>r</sub> = tabela ÷ ω<sub>n</sub></li></ol></div>
-      <div class="card step"><span class="n">1</span><h3>s² sozinho?</h3><p>Sim.</p></div>
-      <div class="card step"><span class="n">2</span><h3>ω<sub>n</sub></h3><p>$\sqrt{144} = 12$.</p></div>
-      <div class="card step"><span class="n">3</span><h3>ζ</h3><p>$\frac{9{,}6}{24} = 0{,}4$.</p></div>
-      <div class="card step"><span class="n">4</span><h3>Peça</h3><p>$\sqrt{0{,}84} \approx 0{,}917$<br>$\omega_d \approx 11{,}0$.</p></div>
-      <div class="card step"><span class="n">5</span><h3>T<sub>p</sub></h3><p>$\frac{\pi}{11{,}0} \approx 0{,}286$ s.</p></div>
-      <div class="card step"><span class="n">6</span><h3>%UP</h3><p>Expoente $\frac{0{,}4\pi}{0{,}917} \approx 1{,}371$ → $\approx 25{,}4\%$.</p></div>
-      <div class="card step"><span class="n">7</span><h3>T<sub>s</sub></h3><p>$\frac{4}{4{,}8} \approx 0{,}833$ s.</p></div>
-      <div class="card step"><span class="n">8</span><h3>T<sub>r</sub></h3><p>$\frac{1{,}463}{12} \approx 0{,}122$ s.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rb">ver receita</a></h3><ol><li>Escreva como as² + bs + c e deixe a = 1 (divida tudo por a)</li><li>ω<sub>n</sub> = √c</li><li>ζ = b ÷ 2ω<sub>n</sub></li><li>ω<sub>d</sub> = ω<sub>n</sub>·√(1 − ζ²)</li><li>T<sub>p</sub> = π ÷ ω<sub>d</sub></li><li>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></li><li>T<sub>s</sub> = 4 ÷ ζω<sub>n</sub></li><li>T<sub>r</sub> = tabela ÷ ω<sub>n</sub></li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>a = 1?</h3><p>Sim. $a = 1$, $b = 9{,}6$, $c = 144$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ω<sub>n</sub></h3><p>$\omega_n = \sqrt{c} = \sqrt{144} = 12$ rad/s</p></div>
+      <div class="card step"><span class="n">3</span><h3>ζ</h3><p>$\zeta = \dfrac{b}{2\,\omega_n} = \dfrac{9{,}6}{2\cdot 12} = 0{,}4$</p></div>
+      <div class="card step"><span class="n">4</span><h3>ω<sub>d</sub> (frequência amortecida)</h3><p>$\omega_d = \omega_n\sqrt{1-\zeta^2} = 12\cdot\sqrt{1-0{,}4^2} = 12\cdot 0{,}917 \approx 11{,}0$ rad/s</p></div>
+      <div class="card step"><span class="n">5</span><h3>T<sub>p</sub></h3><p>$T_p = \dfrac{\pi}{\omega_d} = \dfrac{\pi}{11{,}0} \approx 0{,}286$ s</p></div>
+      <div class="card step"><span class="n">6</span><h3>%UP</h3><p>$\%UP = 100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}} = 100\,e^{-0{,}4\pi/0{,}917} = 100\,e^{-1{,}371} \approx 25{,}4\%$</p></div>
+      <div class="card step"><span class="n">7</span><h3>T<sub>s</sub></h3><p>$T_s = \dfrac{4}{\zeta\,\omega_n} = \dfrac{4}{0{,}4\cdot 12} \approx 0{,}833$ s</p></div>
+      <div class="card step"><span class="n">8</span><h3>T<sub>r</sub></h3><p>$T_r = \dfrac{\text{tabela}(\zeta)}{\omega_n} = \dfrac{1{,}463}{12} \approx 0{,}122$ s</p></div>
       <div class="card answer"><p><b>Resposta:</b> ζ = 0,4 · ωn = 12 · Tp ≈ 0,286 s · %UP ≈ 25,4% · Ts ≈ 0,833 s · Tr ≈ 0,122 s</p><p class="small">Mesmo ζ da Receita B: o %UP é igual (só depende de ζ), mas os tempos mudam porque ωn mudou.</p></div>
     </details>
   </article>
@@ -1533,14 +1711,14 @@
     <header><b>T13</b> Pegadinha: o s² com número na frente</header>
     <p>$G(s) = \dfrac{50}{2s^2 + 8s + 50}$. Ache ζ, ωn, Tp, %UP e Ts.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rb">ver receita</a></h3><ol><li>Deixe o s² sozinho (divida se precisar)</li><li>ω<sub>n</sub> = √(número sozinho)</li><li>ζ = número do s ÷ 2ω<sub>n</sub></li><li>Peça: √(1 − ζ²) e ω<sub>d</sub></li><li>T<sub>p</sub> = π ÷ ω<sub>d</sub></li><li>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></li><li>T<sub>s</sub> = 4 ÷ ζω<sub>n</sub></li><li>T<sub>r</sub> = tabela ÷ ω<sub>n</sub></li></ol></div>
-      <div class="card step"><span class="n">1</span><h3>s² sozinho?</h3><p>Não! Divida tudo por 2: $\frac{25}{s^2 + 4s + 25}$.</p></div>
-      <div class="card step"><span class="n">2</span><h3>ω<sub>n</sub></h3><p>$\sqrt{25} = 5$.</p></div>
-      <div class="card step"><span class="n">3</span><h3>ζ</h3><p>$\frac{4}{10} = 0{,}4$.</p></div>
-      <div class="card step"><span class="n">4</span><h3>Peça</h3><p>$0{,}917$<br>$\omega_d = 5\cdot0{,}917 \approx 4{,}58$.</p></div>
-      <div class="card step"><span class="n">5</span><h3>T<sub>p</sub></h3><p>$\frac{\pi}{4{,}58} \approx 0{,}686$ s.</p></div>
-      <div class="card step"><span class="n">6</span><h3>%UP</h3><p>$\approx 25{,}4\%$ (ζ = 0,4 de novo).</p></div>
-      <div class="card step"><span class="n">7</span><h3>T<sub>s</sub></h3><p>$\frac{4}{0{,}4\cdot5} = 2$ s.</p></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rb">ver receita</a></h3><ol><li>Escreva como as² + bs + c e deixe a = 1 (divida tudo por a)</li><li>ω<sub>n</sub> = √c</li><li>ζ = b ÷ 2ω<sub>n</sub></li><li>ω<sub>d</sub> = ω<sub>n</sub>·√(1 − ζ²)</li><li>T<sub>p</sub> = π ÷ ω<sub>d</sub></li><li>%UP = 100·e<sup>−ζπ/√(1−ζ²)</sup></li><li>T<sub>s</sub> = 4 ÷ ζω<sub>n</sub></li><li>T<sub>r</sub> = tabela ÷ ω<sub>n</sub></li></ol></div>
+      <div class="card step"><span class="n">1</span><h3>a = 1?</h3><p>Não! Divida tudo por 2: $\frac{25}{s^2 + 4s + 25}$. Agora $a = 1$, $b = 4$, $c = 25$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>ω<sub>n</sub></h3><p>$\omega_n = \sqrt{c} = \sqrt{25} = 5$ rad/s</p></div>
+      <div class="card step"><span class="n">3</span><h3>ζ</h3><p>$\zeta = \dfrac{b}{2\,\omega_n} = \dfrac{4}{2\cdot 5} = 0{,}4$</p></div>
+      <div class="card step"><span class="n">4</span><h3>ω<sub>d</sub> (frequência amortecida)</h3><p>$\omega_d = \omega_n\sqrt{1-\zeta^2} = 5\cdot\sqrt{1-0{,}4^2} = 5\cdot 0{,}917 \approx 4{,}58$ rad/s</p></div>
+      <div class="card step"><span class="n">5</span><h3>T<sub>p</sub></h3><p>$T_p = \dfrac{\pi}{\omega_d} = \dfrac{\pi}{4{,}58} \approx 0{,}686$ s</p></div>
+      <div class="card step"><span class="n">6</span><h3>%UP</h3><p>$\%UP = 100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}} = 100\,e^{-0{,}4\pi/0{,}917} = 100\,e^{-1{,}371} \approx 25{,}4\%$</p></div>
+      <div class="card step"><span class="n">7</span><h3>T<sub>s</sub></h3><p>$T_s = \dfrac{4}{\zeta\,\omega_n} = \dfrac{4}{0{,}4\cdot 5} \approx 2$ s</p></div>
       <div class="card answer"><p><b>Resposta:</b> ζ = 0,4 · ωn = 5 · Tp ≈ 0,686 s · %UP ≈ 25,4% · Ts = 2 s</p><p class="small">Se usasse $\omega_n = \sqrt{50}$ sem dividir, tudo sairia errado.</p></div>
     </details>
   </article>
@@ -1620,7 +1798,7 @@
       <div class="card step"><span class="n">1</span><h3>Estável?</h3><p>$s^2+10s+12$: 2ª ordem positiva → sim.</p></div>
       <div class="card step"><span class="n">2</span><h3>Volte para G</h3><p>$D - N = s^2 + 10s + 12 - 6s - 12 = s^2 + 4s$ → $G = \frac{6(s+2)}{s(s+4)}$.</p></div>
       <div class="card step"><span class="n">3</span><h3>Tipo</h3><p>Um s sozinho → tipo 1.</p></div>
-      <div class="card step"><span class="n">4</span><h3>Tabela</h3><p>Rampa no tipo 1: $\frac{1}{K_v}$, com $K_v = \frac{6\cdot2}{4} = 3$ → $e \approx 0{,}333$.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Tabela</h3><p>Rampa no tipo 1: $e = \frac{1}{K_v}$<br>$K_v = \lim_{s\to0} s\,G(s) = \frac{6\cdot(0+2)}{0+4} = 3$<br>$e = \frac13 \approx 0{,}333$.</p></div>
       <div class="card answer"><p><b>Resposta:</b> e ≈ 0,333</p><p class="small">Conferindo direto: $\lim \frac{s+4}{s^2+10s+12} = \frac{4}{12}$. Bate.</p></div>
     </details>
   </article>
@@ -1630,7 +1808,7 @@
     <details><summary>Ver como resolver</summary>
       <div class="card recbox"><h3>Para resolver questões assim: <a href="#rd">ver receita</a></h3><ol><li>Confira se é estável</li><li>Degrau: e = 1 − T(0). Rampa: volte para G = N ÷ (D − N)</li><li>Conte os s sozinhos embaixo (tipo)</li><li>Use a tabela de ouro</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Estável?</h3><p>2ª ordem positiva → sim.</p></div>
-      <div class="card step"><span class="n">2</span><h3>Degrau: 1 − T(0)</h3><p>$T(0) = \frac{8}{10} = 0{,}8$ → $e = 1 - 0{,}8 = 0{,}2$.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Degrau: 1 − T(0)</h3><p>$e = 1 - T(0) = 1 - \frac{8}{10} = 1 - 0{,}8 = 0{,}2$.</p></div>
       <div class="card answer"><p><b>Resposta:</b> e = 0,2</p></div>
     </details>
   </article>
@@ -1654,7 +1832,7 @@
       <div class="card step"><span class="n">1</span><h3>D e D + N</h3><p>$D = s^2 + 3s + 2$ → $D + N = s^2 + 3s + 8$.</p></div>
       <div class="card step"><span class="n">2</span><h3>E = R·D/(D+N)</h3><p>$E = \frac1s\cdot\frac{s^2+3s+2}{s^2+3s+8}$.</p></div>
       <div class="card step"><span class="n">3</span><h3>Simplifique</h3><p>Aqui nada cancela (não tem s sozinho no D).</p></div>
-      <div class="card step"><span class="n">4</span><h3>lim s·E</h3><p>$e = \frac{2}{8} = 0{,}25$. Conferindo pelo tipo 0: $K_p = 3$ → $\frac{1}{4}$.</p></div>
+      <div class="card step"><span class="n">4</span><h3>lim s·E</h3><p>$e = \lim_{s\to0} s\,E(s) = \frac{0+0+2}{0+0+8} = \frac28 = 0{,}25$. Conferindo pelo tipo 0: $K_p = 3$ → $\frac{1}{4}$.</p></div>
       <div class="card answer"><p><b>Resposta:</b> $E(s) = \dfrac{s^2+3s+2}{s\,(s^2+3s+8)}$, e = 0,25</p></div>
     </details>
   </article>
@@ -1676,10 +1854,10 @@
     <p>$G(s) = \dfrac{12}{(s+2)(s+3)}$. a) Erro ao degrau. b) FTMF com $K_p = 4$. c) Novo erro.</p>
     <details><summary>Ver como resolver</summary>
       <div class="card recbox"><h3>Para resolver questões assim: <a href="#rd">ver receita</a></h3><ol><li>Erro original pelo tipo</li><li>Multiplique a G pelo K<sub>p</sub></li><li>FTMF com N ÷ (D + N)</li><li>Novo erro (tipo ou 1 − T(0))</li></ol></div>
-      <div class="card step"><span class="n">1</span><h3>Erro original</h3><p>Tipo 0: $K_p = \frac{12}{6} = 2$ → $e = \frac13 \approx 0{,}333$.</p></div>
+      <div class="card step"><span class="n">1</span><h3>Erro original</h3><p>Tipo 0: $e = \frac{1}{1+K_p}$, com $K_p = G(0) = \frac{12}{2\cdot3} = 2$<br>$e = \frac{1}{1+2} \approx 0{,}333$.</p></div>
       <div class="card step"><span class="n">2</span><h3>Multiplique por K<sub>p</sub></h3><p>$\frac{48}{s^2+5s+6}$.</p></div>
       <div class="card step"><span class="n">3</span><h3>FTMF</h3><p>$T = \frac{48}{s^2 + 5s + 54}$.</p></div>
-      <div class="card step"><span class="n">4</span><h3>Novo erro</h3><p>Constante $\frac{48}{6} = 8$ → $e = \frac19 \approx 0{,}111$ (ou $1 - \frac{48}{54}$).</p></div>
+      <div class="card step"><span class="n">4</span><h3>Novo erro</h3><p>$e = 1 - T(0) = 1 - \frac{48}{54} = \frac{6}{54} = \frac19 \approx 0{,}111$.</p></div>
       <div class="card answer"><p><b>Resposta:</b> a) 0,333 · b) $\frac{48}{s^2+5s+54}$ · c) 0,111</p><p class="small">O P diminuiu o erro, mas não zerou. Para zerar, só com ação integral.</p></div>
     </details>
   </article>
@@ -1688,7 +1866,7 @@
     <header><b>T25</b> Qual controlador?</header>
     <p>Qual ação usar quando você quer: a) zerar o erro ao degrau · b) reduzir o overshoot · c) deixar mais rápido e diminuir o erro, sem zerar?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p8">ver receita</a></h3><ol><li>Quer zerar o erro? → I</li><li>Quer menos overshoot? → D</li><li>Quer mais rápido e erro menor? → P</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rg">ver receita</a></h3><ol><li>Quer zerar o erro? → I</li><li>Quer menos overshoot? → D</li><li>Quer mais rápido e erro menor? → P</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Zerar erro</h3><p>a) <b>I</b> (PI ou PID): polo na origem.</p></div>
       <div class="card step"><span class="n">2</span><h3>Menos overshoot</h3><p>b) <b>D</b> (PD ou PID): zero, mais amortecimento.</p></div>
       <div class="card step"><span class="n">3</span><h3>Rápido, erro menor</h3><p>c) aumentar o <b>P</b>.</p></div>
@@ -1699,7 +1877,7 @@
     <header><b>T26</b> Verdadeiro ou falso</header>
     <p>a) O controlador P elimina o erro de regime. b) O PD adiciona um polo na origem. c) O I pode aumentar o overshoot. d) No método da curva de reação o sistema fica em malha aberta.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p8">ver receita</a></h3><ol><li>Procure palavra absoluta (elimina, sempre)</li><li>Lembre: I = polo na origem, D = zero</li><li>Curva = aberta + degrau; oscilação = fechada + K<sub>u</sub></li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rg">ver receita</a></h3><ol><li>Procure palavra absoluta (elimina, sempre)</li><li>Lembre: I = polo na origem, D = zero</li><li>Curva = aberta + degrau; oscilação = fechada + K<sub>u</sub></li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Palavra absoluta</h3><p>a) "elimina" → <b class='r'>Falso</b>: o P reduz, não elimina.</p></div>
       <div class="card step"><span class="n">2</span><h3>I = polo, D = zero</h3><p>b) <b class='r'>Falso</b>: PD adiciona <span class='blue'>zero</span> · c) <b class='g'>Verdadeiro</b>.</p></div>
       <div class="card step"><span class="n">3</span><h3>Curva = aberta</h3><p>d) <b class='g'>Verdadeiro</b>.</p></div>
@@ -1710,10 +1888,10 @@
     <header><b>T27</b> ZN pela curva de reação</header>
     <p>No teste ao degrau em malha aberta você leu $L = 0{,}5$ s e $T = 4$ s. Ache Kp, Ti e Td de um PID.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p9">ver receita</a></h3><ol><li>Qual método? Aberta (L, T) ou fechada (K<sub>u</sub>, P<sub>u</sub>)</li><li>Pegue a linha da tabela (P, PI ou PID)</li><li>Substitua os números</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rg">ver receita</a></h3><ol><li>Qual método? Aberta (L, T) ou fechada (K<sub>u</sub>, P<sub>u</sub>)</li><li>Pegue a linha da tabela (P, PI ou PID)</li><li>Substitua os números</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Qual método?</h3><p>Aberta + degrau + L e T → curva de reação.</p></div>
       <div class="card step"><span class="n">2</span><h3>Linha PID</h3><p>$K_p = 1{,}2\,T/L$<br>$T_i = 2L$<br>$T_d = 0{,}5L$.</p></div>
-      <div class="card step"><span class="n">3</span><h3>Substitua</h3><p>$K_p = 1{,}2\cdot8 = 9{,}6$<br>$T_i = 1$ s · $T_d = 0{,}25$ s.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Substitua</h3><p>$K_p = 1{,}2\cdot\frac{4}{0{,}5} = 1{,}2\cdot8 = 9{,}6$<br>$T_i = 2\cdot0{,}5 = 1$ s<br>$T_d = 0{,}5\cdot0{,}5 = 0{,}25$ s.</p></div>
       <div class="card answer"><p><b>Resposta:</b> Kp = 9,6 · Ti = 1 s · Td = 0,25 s</p></div>
     </details>
   </article>
@@ -1721,10 +1899,10 @@
     <header><b>T28</b> ZN pela oscilação</header>
     <p>No teste em malha fechada o sistema oscilou com $K_u = 10$ e $P_u = 2$ s. Ache os ganhos de um PI e de um PID.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p9">ver receita</a></h3><ol><li>Qual método? Aberta (L, T) ou fechada (K<sub>u</sub>, P<sub>u</sub>)</li><li>Pegue a linha da tabela (P, PI ou PID)</li><li>Substitua os números</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rg">ver receita</a></h3><ol><li>Qual método? Aberta (L, T) ou fechada (K<sub>u</sub>, P<sub>u</sub>)</li><li>Pegue a linha da tabela (P, PI ou PID)</li><li>Substitua os números</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Qual método?</h3><p>Fechada + K<sub>u</sub> e P<sub>u</sub> → oscilação.</p></div>
-      <div class="card step"><span class="n">2</span><h3>Linhas PI e PID</h3><p>PI: $0{,}45K_u$, $P_u/1{,}2$ · PID: $0{,}6K_u$, $P_u/2$, $P_u/8$.</p></div>
-      <div class="card step"><span class="n">3</span><h3>Substitua</h3><p>PI: $K_p = 4{,}5$, $T_i \approx 1{,}67$ s · PID: $K_p = 6$, $T_i = 1$ s, $T_d = 0{,}25$ s.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Linhas PI e PID</h3><p>PI: $K_p = 0{,}45K_u$, $T_i = P_u/1{,}2$<br>PID: $K_p = 0{,}6K_u$, $T_i = P_u/2$, $T_d = P_u/8$.</p></div>
+      <div class="card step"><span class="n">3</span><h3>Substitua</h3><p>PI: $K_p = 0{,}45\cdot10 = 4{,}5$, $T_i = \frac{2}{1{,}2} \approx 1{,}67$ s<br>PID: $K_p = 0{,}6\cdot10 = 6$, $T_i = \frac22 = 1$ s, $T_d = \frac28 = 0{,}25$ s.</p></div>
       <div class="card answer"><p><b>Resposta:</b> PI: Kp = 4,5, Ti ≈ 1,67 s · PID: Kp = 6, Ti = 1 s, Td = 0,25 s</p></div>
     </details>
   </article>

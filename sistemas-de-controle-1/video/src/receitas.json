@@ -1,0 +1,1152 @@
+{
+"A": {
+"title": "FTMF e estabilidade",
+"steps": [
+"Separe N e D",
+"N em cima, D + N embaixo",
+"Ache os polos",
+"Olhe o sinal da parte real"
+],
+"scenes": [
+{
+"kick": "Como cai na prova",
+"rail": -1,
+"items": [
+[
+"Na prova, essa questão vem assim.",
+null,
+{
+"t": "q",
+"tag": "P1 · Q9 · 1,5 ponto",
+"html": "$G(s)=\\dfrac{1}{s-0{,}5}$, realimentação unitária. Determine: a) a FTMF · b) o diagrama de polos e zeros · c) a estabilidade."
+}
+],
+[
+"O professor dá a gê da malha aberta e pede a malha fechada, os polos e se o sistema é estável.",
+"O professor dá a G da malha aberta e pede a malha fechada, os polos e se o sistema é estável.",
+null
+],
+[
+"E esse é o primeiro passo de quase todas as outras contas da matéria.",
+null,
+null
+],
+[
+"A receita tem quatro passos. Vamos fazer com um exemplo.",
+null,
+{
+"t": "f",
+"tex": "G(s)=\\dfrac{4}{(s+1)(s+3)}",
+"hl": false
+}
+]
+]
+},
+{
+"kick": "Passo 1 · Separe N e D",
+"rail": 0,
+"items": [
+[
+"Passo um: separe o de cima, que chamamos de ene, e o de baixo, que chamamos de dê.",
+"Passo 1: separe o de cima, que chamamos de N, e o de baixo, que chamamos de D.",
+{
+"t": "f",
+"tex": "N = 4 \\qquad D = (s+1)(s+3)",
+"hl": false
+}
+],
+[
+"A fórmula da malha fechada só usa esses dois pedaços.",
+null,
+null
+]
+]
+},
+{
+"kick": "Passo 2 · N em cima, D + N embaixo",
+"rail": 1,
+"items": [
+[
+"Passo dois: a malha fechada é sempre o ene em cima, e dê mais ene embaixo.",
+"Passo 2: a malha fechada é sempre o N em cima, e D + N embaixo.",
+{
+"t": "f",
+"tex": "T(s)=\\dfrac{N}{D+N}",
+"hl": true
+}
+],
+[
+"Primeiro abra o dê, multiplicando tudo por tudo.",
+"Primeiro abra o D, multiplicando tudo por tudo.",
+{
+"t": "f",
+"tex": "(s+1)(s+3) = s^2 + 3s + s + 3 = s^2+4s+3",
+"hl": false
+}
+],
+[
+"Agora some o ene. O quatro não tem esse, então soma no cê, que é o três.",
+"Agora some o N. O 4 não tem s, então soma no c (o 3).",
+{
+"t": "f",
+"tex": "s^2+4s+3+\\mathbf{4} = s^2+4s+7",
+"hl": false
+}
+],
+[
+"Pronto. A malha fechada é quatro sobre esse polinômio.",
+"Pronto. A malha fechada é 4 sobre esse polinômio.",
+{
+"t": "f",
+"tex": "T(s)=\\dfrac{4}{s^2+4s+7}",
+"hl": true
+}
+]
+]
+},
+{
+"kick": "Passo 3 · Ache os polos",
+"rail": 2,
+"items": [
+[
+"Passo três: os polos são os valores de esse que zeram o de baixo.",
+"Passo 3: os polos são os valores de s que zeram o de baixo.",
+{
+"t": "f",
+"tex": "s^2+4s+7=0",
+"hl": false
+}
+],
+[
+"Como é segundo grau, use Bhaskara. Delta dá dezesseis menos vinte e oito, que é menos doze.",
+"Como é 2º grau, use Bhaskara. Delta dá 16 − 28 = −12.",
+{
+"t": "f",
+"tex": "\\Delta = 4^2 - 4\\cdot 1\\cdot 7 = -12",
+"hl": false
+}
+],
+[
+"Delta negativo vira jota. Os polos ficam em menos dois, mais ou menos um vírgula setenta e três jota.",
+"Delta negativo vira j. Os polos ficam em −2 ± 1,73j.",
+{
+"t": "f",
+"tex": "s=\\dfrac{-4\\pm j\\,3{,}46}{2} = \\textcolor{#ff6b6b}{-2 \\pm 1{,}73j}",
+"hl": false
+}
+]
+]
+},
+{
+"kick": "Passo 4 · Olhe o sinal",
+"rail": 3,
+"items": [
+[
+"Passo quatro: olhe só a parte real dos polos. Aqui é menos dois.",
+"Passo 4: olhe só a parte real dos polos. Aqui é −2.",
+{
+"t": "plano",
+"p": [
+[
+-2,
+1.73
+],
+[
+-2,
+-1.73
+]
+],
+"z": [],
+"zones": true
+}
+],
+[
+"Negativa quer dizer lado esquerdo. Todos os polos à esquerda: o sistema é estável.",
+null,
+{
+"t": "box",
+"html": "Parte real negativa → lado esquerdo → <b class=\"g\">estável</b>"
+}
+]
+]
+},
+{
+"kick": "Agora a questão da prova",
+"rail": -1,
+"items": [
+[
+"Voltando à prova: gê era um sobre esse menos zero vírgula cinco.",
+"Voltando à prova: G era 1/(s − 0,5).",
+{
+"t": "f",
+"tex": "N = 1 \\qquad D = s - 0{,}5",
+"hl": false
+}
+],
+[
+"Dê mais ene dá esse mais zero vírgula cinco.",
+"D + N dá s + 0,5.",
+{
+"t": "f",
+"tex": "T(s)=\\dfrac{1}{s-0{,}5+1}=\\dfrac{1}{s+0{,}5}",
+"hl": true
+}
+],
+[
+"O polo fica em menos zero vírgula cinco, e não tem zeros. Então é estável.",
+"O polo fica em −0,5, e não tem zeros. Então é estável.",
+{
+"t": "plano",
+"p": [
+[
+-0.5,
+0
+]
+],
+"z": [],
+"zones": false
+}
+],
+[
+"Repare: a malha aberta tinha polo positivo e era instável. A realimentação estabilizou.",
+null,
+null
+]
+]
+},
+{
+"kick": "Atalhos e resumo",
+"rail": -1,
+"items": [
+[
+"Atalho um: segundo grau com todos os números positivos já é estável.",
+null,
+{
+"t": "box",
+"html": "2º grau, todos positivos → já é <b class=\"g\">estável</b>"
+}
+],
+[
+"Atalho dois: se for terceiro grau, ou tiver ká, vá para a receita cê, do Routh.",
+"Atalho 2: se for 3º grau, ou tiver K, vá para a receita C, do Routh.",
+{
+"t": "box",
+"html": "3º grau ou tem K → <b>Receita C</b> (Routh)"
+}
+],
+[
+"Resumindo: separe, some, ache o polo e olhe o sinal.",
+null,
+{
+"t": "check"
+}
+]
+]
+}
+]
+},
+"B": {
+"title": "Especificações de 2ª ordem",
+"steps": [
+"a, b, c e ωn",
+"ζ",
+"ωd",
+"Tp",
+"%UP",
+"Ts",
+"Tr pela tabela",
+"Esboço"
+],
+"scenes": [
+{
+"kick": "Como cai na prova",
+"rail": -1,
+"items": [
+[
+"Na prova, essa questão vem assim.",
+null,
+{
+"t": "q",
+"tag": "P1 · Q10 · 1,5 ponto",
+"html": "$G(s)=\\dfrac{361}{s^2+16s+361}$. Determine $\\zeta$, $\\omega_n$, $T_p$, $\\%UP$, $T_s$ e $T_r$ e esboce a resposta."
+}
+],
+[
+"Foi a discursiva de um ponto e meio da primeira prova, e é a aposta mais forte para a final.",
+"Foi a discursiva de 1,5 ponto da 1ª prova, e é a aposta mais forte para a final.",
+null
+],
+[
+"Tudo sai de dois números, ômega ene e zeta. A receita tem oito passos, sempre na mesma ordem.",
+"Tudo sai de dois números, ωn e ζ. A receita tem oito passos, sempre na mesma ordem.",
+{
+"t": "f",
+"tex": "G(s)=\\dfrac{64}{s^2+6{,}4s+64}",
+"hl": false
+}
+]
+]
+},
+{
+"kick": "Passo 1 · a, b, c e ωn",
+"rail": 0,
+"items": [
+[
+"Passo um: leia o de baixo como na Bhaskara, á esse ao quadrado, mais bê esse, mais cê.",
+"Passo 1: leia o de baixo como na Bhaskara: as² + bs + c.",
+{
+"t": "f",
+"tex": "as^2+bs+c",
+"hl": false
+}
+],
+[
+"Aqui, á é um, bê é seis vírgula quatro, e cê é sessenta e quatro. O á tem que ser um.",
+"Aqui a = 1, b = 6,4 e c = 64. O a tem que ser 1.",
+{
+"t": "f",
+"tex": "a=1,\\quad b=6{,}4,\\quad c=64",
+"hl": false
+}
+],
+[
+"Se o á fosse dois, você dividiria tudo por dois antes.",
+"Se a = 2, você dividiria tudo por 2 antes.",
+{
+"t": "f",
+"tex": "2s^2+8s+50 \\;\\to\\; s^2+4s+25",
+"hl": false
+}
+],
+[
+"Ômega ene é a raiz do cê. Raiz de sessenta e quatro: oito.",
+"ωn é a raiz do c. Raiz de 64: 8.",
+{
+"t": "f",
+"tex": "\\omega_n=\\sqrt{c}=\\sqrt{64}=8\\ \\text{rad/s}",
+"hl": true
+}
+]
+]
+},
+{
+"kick": "Passo 2 · ζ",
+"rail": 1,
+"items": [
+[
+"Passo dois: zeta é o bê dividido por duas vezes ômega ene.",
+"Passo 2: ζ é o b dividido por 2ωn.",
+{
+"t": "f",
+"tex": "\\zeta=\\dfrac{b}{2\\omega_n}=\\dfrac{6{,}4}{2\\cdot 8}=\\dfrac{6{,}4}{16}=0{,}4",
+"hl": true
+}
+],
+[
+"Zeta entre zero e um: subamortecido. Se der maior que um, a conta está errada.",
+"ζ entre 0 e 1: subamortecido. Se der maior que 1, a conta está errada.",
+{
+"t": "box",
+"html": "0 &lt; ζ &lt; 1 → subamortecido"
+}
+]
+]
+},
+{
+"kick": "Passo 3 · ωd, a frequência amortecida",
+"rail": 2,
+"items": [
+[
+"Passo três: calcule ômega dê, a frequência amortecida. É ômega ene vezes a raiz de um menos zeta ao quadrado.",
+"Passo 3: calcule ωd, a frequência amortecida: ωd = ωn·√(1 − ζ²).",
+{
+"t": "f",
+"tex": "\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}",
+"hl": false
+}
+],
+[
+"Substitua: oito vezes a raiz de um menos zero vírgula quatro ao quadrado. Dá oito vezes zero vírgula nove um sete, sete vírgula trinta e três.",
+"Substitua: 8·√(1 − 0,4²) = 8 · 0,917 ≈ 7,33 rad/s.",
+{
+"t": "f",
+"tex": "\\omega_d=8\\cdot\\sqrt{1-0{,}4^2}=8\\cdot 0{,}917\\approx 7{,}33\\ \\text{rad/s}",
+"hl": true
+}
+],
+[
+"Anote também a raiz, zero vírgula nove um sete. Ela volta no sobressinal.",
+"Anote também √(1 − ζ²) ≈ 0,917. Ela volta no %UP.",
+null
+]
+]
+},
+{
+"kick": "Passo 4 · Tp",
+"rail": 3,
+"items": [
+[
+"Passo quatro: tê pê, o instante de pico, é pi dividido por ômega dê.",
+"Passo 4: Tp, o instante de pico, é π dividido por ωd.",
+{
+"t": "f",
+"tex": "T_p=\\dfrac{\\pi}{\\omega_d}=\\dfrac{3{,}1416}{7{,}33}\\approx 0{,}429\\ \\text{s}",
+"hl": true
+}
+]
+]
+},
+{
+"kick": "Passo 5 · %UP",
+"rail": 4,
+"items": [
+[
+"Passo cinco: o sobressinal sai em duas contas.",
+"Passo 5: o sobressinal sai em duas contas.",
+{
+"t": "f",
+"tex": "\\%UP = 100\\,e^{-\\zeta\\pi/\\sqrt{1-\\zeta^2}}",
+"hl": false
+}
+],
+[
+"Primeiro o expoente: zeta vezes pi, dividido pela raiz de um menos zeta ao quadrado. Dá um vírgula trinta e sete.",
+"Primeiro o expoente: ζ·π ÷ √(1 − ζ²). Dá 1,371.",
+{
+"t": "f",
+"tex": "\\dfrac{\\zeta\\,\\pi}{\\sqrt{1-\\zeta^2}}=\\dfrac{0{,}4\\cdot\\pi}{0{,}917}\\approx 1{,}371",
+"hl": false
+}
+],
+[
+"Depois, na calculadora, e elevado a menos um vírgula trinta e sete, vezes cem. Vinte e cinco vírgula quatro por cento.",
+"Depois, na calculadora, e^(−1,371) × 100 = 25,4%.",
+{
+"t": "f",
+"tex": "100\\,e^{-1{,}371}\\approx 25{,}4\\%",
+"hl": true
+}
+],
+[
+"Cuidado para não esquecer o sinal de menos no expoente.",
+null,
+null
+]
+]
+},
+{
+"kick": "Passo 6 · Ts",
+"rail": 5,
+"items": [
+[
+"Passo seis: tê esse é quatro dividido por zeta vezes ômega ene.",
+"Passo 6: Ts é 4 dividido por ζ·ωn.",
+{
+"t": "f",
+"tex": "T_s=\\dfrac{4}{\\zeta\\,\\omega_n}=\\dfrac{4}{0{,}4\\cdot 8}=\\dfrac{4}{3{,}2}=1{,}25\\ \\text{s}",
+"hl": true
+}
+],
+[
+"Atalho: zeta vezes ômega ene é sempre a metade do bê. Seis vírgula quatro dividido por dois, três vírgula dois.",
+"Atalho: ζ·ωn é sempre b ÷ 2. 6,4 ÷ 2 = 3,2.",
+null
+]
+]
+},
+{
+"kick": "Passo 7 · Tr pela tabela",
+"rail": 6,
+"items": [
+[
+"Passo sete: tê érre sai da tabela que o professor dá na prova.",
+"Passo 7: Tr sai da tabela que o professor dá na prova.",
+{
+"t": "table",
+"rows": [
+[
+"ζ",
+"0,3",
+"0,4",
+"0,5"
+],
+[
+"ωn·Tr",
+"1,321",
+"1,463",
+"1,638"
+]
+],
+"hl": 2
+}
+],
+[
+"Para zeta zero vírgula quatro, a tabela dá um vírgula quatrocentos e sessenta e três. Divida por ômega ene.",
+"Para ζ = 0,4 a tabela dá 1,463. Divida por ωn.",
+{
+"t": "f",
+"tex": "T_r=\\dfrac{\\text{tabela}(\\zeta)}{\\omega_n}=\\dfrac{1{,}463}{8}\\approx 0{,}183\\ \\text{s}",
+"hl": true
+}
+],
+[
+"Se o zeta cair no meio de duas colunas, faça uma regra de três.",
+"Se o ζ cair no meio de duas colunas, faça uma regra de três.",
+null
+]
+]
+},
+{
+"kick": "Passo 8 · Esboço",
+"rail": 7,
+"items": [
+[
+"Passo oito: para o esboço, marque o valor final, que aqui é um.",
+"Passo 8: para o esboço, marque o valor final, que aqui é 1.",
+{
+"t": "curva",
+"W": 760,
+"H": 330,
+"d": "M50.0 290.0 L51.7 289.9 L53.5 289.4 L55.2 288.7 L56.9 287.7 L58.6 286.5 L60.4 285.0 L62.1 283.3 L63.8 281.3 L65.5 279.1 L67.2 276.7 L69.0 274.2 L70.7 271.4 L72.4 268.5 L74.2 265.3 L75.9 262.1 L77.6 258.7 L79.3 255.1 L81.0 251.4 L82.8 247.7 L84.5 243.8 L86.2 239.8 L88.0 235.7 L89.7 231.5 L91.4 227.3 L93.1 223.0 L94.8 218.6 L96.6 214.2 L98.3 209.8 L100.0 205.4 L101.8 200.9 L103.5 196.4 L105.2 191.9 L106.9 187.4 L108.7 182.9 L110.4 178.5 L112.1 174.0 L113.8 169.6 L115.5 165.3 L117.3 160.9 L119.0 156.6 L120.7 152.4 L122.5 148.2 L124.2 144.1 L125.9 140.1 L127.6 136.1 L129.4 132.2 L131.1 128.3 L132.8 124.6 L134.5 120.9 L136.2 117.4 L138.0 113.9 L139.7 110.5 L141.4 107.2 L143.2 104.0 L144.9 100.9 L146.6 97.9 L148.3 95.0 L150.1 92.3 L151.8 89.6 L153.5 87.0 L155.2 84.6 L156.9 82.2 L158.7 80.0 L160.4 77.8 L162.1 75.8 L163.9 73.9 L165.6 72.1 L167.3 70.3 L169.0 68.7 L170.8 67.2 L172.5 65.9 L174.2 64.6 L175.9 63.4 L177.6 62.3 L179.4 61.3 L181.1 60.4 L182.8 59.6 L184.6 58.9 L186.3 58.3 L188.0 57.8 L189.7 57.4 L191.4 57.1 L193.2 56.8 L194.9 56.6 L196.6 56.5 L198.3 56.5 L200.1 56.6 L201.8 56.7 L203.5 56.9 L205.2 57.2 L207.0 57.5 L208.7 57.9 L210.4 58.4 L212.1 58.9 L213.9 59.5 L215.6 60.1 L217.3 60.8 L219.0 61.5 L220.8 62.2 L222.5 63.0 L224.2 63.9 L226.0 64.8 L227.7 65.7 L229.4 66.6 L231.1 67.6 L232.9 68.6 L234.6 69.6 L236.3 70.6 L238.0 71.7 L239.8 72.8 L241.5 73.9 L243.2 75.0 L244.9 76.1 L246.6 77.2 L248.4 78.4 L250.1 79.5 L251.8 80.6 L253.5 81.8 L255.3 82.9 L257.0 84.0 L258.7 85.2 L260.4 86.3 L262.2 87.4 L263.9 88.5 L265.6 89.6 L267.4 90.7 L269.1 91.8 L270.8 92.8 L272.5 93.9 L274.2 94.9 L276.0 95.9 L277.7 96.9 L279.4 97.9 L281.1 98.8 L282.9 99.7 L284.6 100.6 L286.3 101.5 L288.0 102.3 L289.8 103.2 L291.5 104.0 L293.2 104.8 L294.9 105.5 L296.7 106.2 L298.4 106.9 L300.1 107.6 L301.9 108.2 L303.6 108.9 L305.3 109.5 L307.0 110.0 L308.8 110.5 L310.5 111.1 L312.2 111.5 L313.9 112.0 L315.7 112.4 L317.4 112.8 L319.1 113.2 L320.8 113.5 L322.6 113.8 L324.3 114.1 L326.0 114.4 L327.7 114.6 L329.5 114.9 L331.2 115.1 L332.9 115.2 L334.6 115.4 L336.3 115.5 L338.1 115.6 L339.8 115.7 L341.5 115.7 L343.2 115.8 L345.0 115.8 L346.7 115.8 L348.4 115.8 L350.1 115.7 L351.9 115.7 L353.6 115.6 L355.3 115.5 L357.1 115.4 L358.8 115.3 L360.5 115.1 L362.2 115.0 L363.9 114.8 L365.7 114.7 L367.4 114.5 L369.1 114.3 L370.9 114.1 L372.6 113.9 L374.3 113.6 L376.0 113.4 L377.8 113.2 L379.5 112.9 L381.2 112.7 L382.9 112.4 L384.6 112.1 L386.4 111.9 L388.1 111.6 L389.8 111.3 L391.6 111.0 L393.3 110.7 L395.0 110.4 L396.7 110.2 L398.4 109.9 L400.2 109.6 L401.9 109.3 L403.6 109.0 L405.4 108.7 L407.1 108.4 L408.8 108.1 L410.5 107.9 L412.2 107.6 L414.0 107.3 L415.7 107.0 L417.4 106.8 L419.2 106.5 L420.9 106.2 L422.6 106.0 L424.3 105.7 L426.1 105.5 L427.8 105.2 L429.5 105.0 L431.2 104.8 L433.0 104.5 L434.7 104.3 L436.4 104.1 L438.1 103.9 L439.8 103.7 L441.6 103.5 L443.3 103.3 L445.0 103.1 L446.7 102.9 L448.5 102.8 L450.2 102.6 L451.9 102.5 L453.6 102.3 L455.4 102.2 L457.1 102.0 L458.8 101.9 L460.5 101.8 L462.3 101.7 L464.0 101.6 L465.7 101.5 L467.4 101.4 L469.2 101.3 L470.9 101.2 L472.6 101.1 L474.3 101.1 L476.1 101.0 L477.8 101.0 L479.5 100.9 L481.2 100.9 L483.0 100.8 L484.7 100.8 L486.4 100.8 L488.2 100.8 L489.9 100.8 L491.6 100.8 L493.3 100.7 L495.1 100.7 L496.8 100.8 L498.5 100.8 L500.2 100.8 L502.0 100.8 L503.7 100.8 L505.4 100.9 L507.1 100.9 L508.9 100.9 L510.6 101.0 L512.3 101.0 L514.0 101.0 L515.8 101.1 L517.5 101.1 L519.2 101.2 L520.9 101.3 L522.7 101.3 L524.4 101.4 L526.1 101.4 L527.8 101.5 L529.5 101.6 L531.3 101.6 L533.0 101.7 L534.7 101.8 L536.5 101.8 L538.2 101.9 L539.9 102.0 L541.6 102.1 L543.3 102.1 L545.1 102.2 L546.8 102.3 L548.5 102.3 L550.2 102.4 L552.0 102.5 L553.7 102.6 L555.4 102.6 L557.1 102.7 L558.9 102.8 L560.6 102.9 L562.3 102.9 L564.0 103.0 L565.8 103.1 L567.5 103.1 L569.2 103.2 L571.0 103.3 L572.7 103.3 L574.4 103.4 L576.1 103.4 L577.9 103.5 L579.6 103.6 L581.3 103.6 L583.0 103.7 L584.8 103.7 L586.5 103.8 L588.2 103.8 L589.9 103.9 L591.6 103.9 L593.4 104.0 L595.1 104.0 L596.8 104.1 L598.6 104.1 L600.3 104.1 L602.0 104.2 L603.7 104.2 L605.5 104.2 L607.2 104.3 L608.9 104.3 L610.6 104.3 L612.3 104.4 L614.1 104.4 L615.8 104.4 L617.5 104.4 L619.2 104.5 L621.0 104.5 L622.7 104.5 L624.4 104.5 L626.1 104.5 L627.9 104.5 L629.6 104.5 L631.3 104.5 L633.0 104.6 L634.8 104.6 L636.5 104.6 L638.2 104.6 L639.9 104.6 L641.7 104.6 L643.4 104.6 L645.1 104.6 L646.9 104.6 L648.6 104.6 L650.3 104.6 L652.0 104.5 L653.8 104.5 L655.5 104.5 L657.2 104.5 L658.9 104.5 L660.6 104.5 L662.4 104.5 L664.1 104.5 L665.8 104.5 L667.6 104.4 L669.3 104.4 L671.0 104.4 L672.7 104.4 L674.5 104.4 L676.2 104.4 L677.9 104.4 L679.6 104.3 L681.4 104.3 L683.1 104.3 L684.8 104.3 L686.5 104.3 L688.2 104.2 L690.0 104.2 L691.7 104.2 L693.4 104.2 L695.2 104.2 L696.9 104.2 L698.6 104.1 L700.3 104.1 L702.0 104.1 L703.8 104.1 L705.5 104.1 L707.2 104.0 L708.9 104.0 L710.7 104.0 L712.4 104.0 L714.1 104.0 L715.9 104.0 L717.6 103.9 L719.3 103.9 L721.0 103.9 L722.8 103.9 L724.5 103.9 L726.2 103.9 L727.9 103.8 L729.6 103.8 L731.4 103.8 L733.1 103.8 L734.8 103.8 L736.5 103.8 L738.3 103.8 L740.0 103.8",
+"y0": 290.0,
+"y1": 103.79310344827584,
+"yb": [
+100.06896551724138,
+107.51724137931033
+],
+"tp": [
+197.8220898076899,
+56.52881728646251
+],
+"ts": 481.25,
+"l": 50,
+"r": 740,
+"ltp": "Tp = 0,428 s",
+"lup": "pico 1,254",
+"lts": "Ts = 1,25 s"
+}
+],
+[
+"Marque o pico em tê pê, com altura um mais o sobressinal.",
+"Marque o pico em Tp, com altura 1 + %UP.",
+null
+],
+[
+"E a faixa de dois por cento, onde a curva entra em tê esse e não sai mais.",
+"E a faixa de ±2%, onde a curva entra em Ts e não sai mais.",
+null
+]
+]
+},
+{
+"kick": "Agora a questão da prova",
+"rail": -1,
+"items": [
+[
+"Na prova: ômega ene é raiz de trezentos e sessenta e um, dezenove. Zeta é dezesseis sobre trinta e oito, zero vírgula quatrocentos e vinte e um.",
+"Na prova: ωn = √361 = 19. ζ = 16/38 ≈ 0,421.",
+{
+"t": "f",
+"tex": "\\omega_n=\\sqrt{c}=\\sqrt{361}=19 \\qquad \\zeta=\\dfrac{b}{2\\,\\omega_n}=\\dfrac{16}{2\\cdot19}\\approx 0{,}421",
+"hl": false
+}
+],
+[
+"Seguindo os mesmos passos: tê pê zero vírgula cento e oitenta e dois, sobressinal vinte e três por cento, tê esse meio segundo.",
+"Seguindo os mesmos passos: Tp ≈ 0,182 s, %UP ≈ 23,3%, Ts = 0,5 s, Tr ≈ 0,079 s.",
+{
+"t": "f",
+"tex": "\\begin{gathered}T_p\\approx0{,}182\\ \\text{s}\\qquad \\%UP\\approx23{,}3\\%\\\\ T_s=0{,}5\\ \\text{s}\\qquad T_r\\approx0{,}079\\ \\text{s}\\end{gathered}",
+"hl": true
+}
+],
+[
+"O erro que mais tirou ponto foi dividir dezesseis só por ômega ene, em vez de duas vezes ômega ene.",
+"O erro que mais tirou ponto foi dividir 16 só por ωn, em vez de 2ωn.",
+{
+"t": "box",
+"html": "ζ = b ÷ <b>2</b>ω<sub>n</sub>"
+}
+],
+[
+"Resumindo os oito passos.",
+null,
+{
+"t": "check"
+}
+]
+]
+}
+]
+},
+"C": {
+"title": "Routh com K",
+"steps": [
+"Abra o de baixo",
+"Some o N: D + N = 0",
+"Tabela em zigue-zague",
+"Linha s¹ com a cruz",
+"1ª coluna toda > 0",
+"Junte (e ache Ku)"
+],
+"scenes": [
+{
+"kick": "Como cai na prova",
+"rail": -1,
+"items": [
+[
+"Na prova, essa questão vem assim.",
+null,
+{
+"t": "q",
+"tag": "P2 · Q9 · 1,5 ponto",
+"html": "$G(s)=\\dfrac{K(s+20)}{s(s+2)(s+3)}$, realimentação unitária. Determine o intervalo de $K$ que torna o sistema estável, aplicando Routh-Hurwitz."
+}
+],
+[
+"Foi a discursiva de um ponto e meio da segunda prova. A pergunta é: para quais valores de ká o sistema fica estável?",
+"Foi a discursiva de 1,5 ponto da 2ª prova. A pergunta é: para quais valores de K o sistema fica estável?",
+null
+],
+[
+"A ideia é montar a tabela com o ká dentro, como se fosse um número qualquer. São seis passos.",
+"A ideia é montar a tabela com o K dentro, como se fosse um número qualquer. São seis passos.",
+{
+"t": "f",
+"tex": "G(s)=\\dfrac{K}{(s+1)(s+2)(s+3)}",
+"hl": false
+}
+]
+]
+},
+{
+"kick": "Passo 1 · Abra o de baixo",
+"rail": 0,
+"items": [
+[
+"Passo um: abra o de baixo, dois parênteses por vez.",
+"Passo 1: abra o de baixo, dois parênteses por vez.",
+{
+"t": "f",
+"tex": "(s+1)(s+2)=s^2+3s+2",
+"hl": false
+}
+],
+[
+"Depois multiplique o resultado pelo terceiro.",
+null,
+{
+"t": "f",
+"tex": "(s^2+3s+2)(s+3)=s^3+6s^2+11s+6",
+"hl": false
+}
+],
+[
+"Abrir os três de uma vez é onde mais se erra conta.",
+null,
+null
+]
+]
+},
+{
+"kick": "Passo 2 · D + N = 0",
+"rail": 1,
+"items": [
+[
+"Passo dois: some o ene e iguale a zero. O ká não tem esse, então junta com o seis.",
+"Passo 2: some o N e iguale a zero. O K não tem s, então junta com o 6.",
+{
+"t": "f",
+"tex": "s^3+6s^2+11s+(6+K)=0",
+"hl": true
+}
+]
+]
+},
+{
+"kick": "Passo 3 · Zigue-zague",
+"rail": 2,
+"items": [
+[
+"Passo três: pegue os coeficientes em ordem. Um, seis, onze e seis mais ká.",
+"Passo 3: pegue os coeficientes em ordem: 1, 6, 11 e 6 + K.",
+{
+"t": "p",
+"html": "Coeficientes: <b>1</b>, <b>6</b>, <b>11</b>, <b>6 + K</b>"
+}
+],
+[
+"O primeiro e o terceiro vão em cima. O segundo e o quarto, embaixo.",
+null,
+{
+"t": "table",
+"rows": [
+[
+"s³",
+"1",
+"11"
+],
+[
+"s²",
+"6",
+"6 + K"
+]
+],
+"hl": null
+}
+]
+]
+},
+{
+"kick": "Passo 4 · A cruz",
+"rail": 3,
+"items": [
+[
+"Passo quatro: a linha de esse um sai da cruz.",
+"Passo 4: a linha s¹ sai da cruz.",
+{
+"t": "f",
+"tex": "\\dfrac{6\\cdot 11 - 1\\cdot(6+K)}{6}=\\dfrac{60-K}{6}",
+"hl": true
+}
+],
+[
+"De baixo vezes o da direita de cima, menos o de cima vezes o da direita de baixo, dividido pelo de baixo.",
+null,
+null
+],
+[
+"A última linha só repete o número sozinho, seis mais ká.",
+"A última linha só repete o número sozinho, 6 + K.",
+{
+"t": "table",
+"rows": [
+[
+"s³",
+"1",
+"11"
+],
+[
+"s²",
+"6",
+"6 + K"
+],
+[
+"s¹",
+"(60 − K)/6",
+"0"
+],
+[
+"s⁰",
+"6 + K",
+""
+]
+],
+"hl": null
+}
+]
+]
+},
+{
+"kick": "Passo 5 · Tudo positivo",
+"rail": 4,
+"items": [
+[
+"Passo cinco: cada elemento da primeira coluna tem que ser positivo.",
+"Passo 5: cada elemento da 1ª coluna tem que ser positivo.",
+null
+],
+[
+"Sessenta menos ká maior que zero dá ká menor que sessenta.",
+"60 − K > 0 dá K < 60.",
+{
+"t": "f",
+"tex": "60-K>0 \\Rightarrow K<60",
+"hl": false
+}
+],
+[
+"Seis mais ká maior que zero dá ká maior que menos seis.",
+"6 + K > 0 dá K > −6.",
+{
+"t": "f",
+"tex": "6+K>0 \\Rightarrow K>-6",
+"hl": false
+}
+]
+]
+},
+{
+"kick": "Passo 6 · Junte",
+"rail": 5,
+"items": [
+[
+"Passo seis: junte as condições. Como ká é um ganho, fica entre zero e sessenta.",
+"Passo 6: junte as condições. Como K é um ganho, fica entre 0 e 60.",
+{
+"t": "f",
+"tex": "0<K<60",
+"hl": true
+}
+],
+[
+"Se pedir o ganho crítico, é o limite de cima: ká u igual a sessenta.",
+"Se pedir o ganho crítico, é o limite de cima: Ku = 60.",
+{
+"t": "f",
+"tex": "6s^2+66=0 \\Rightarrow \\omega=\\sqrt{11}\\approx 3{,}32",
+"hl": false
+}
+],
+[
+"O período é dois pi sobre ômega, um vírgula oitenta e nove segundos. É isso que vai na tabela de Ziegler e Nichols.",
+"O período é 2π/ω ≈ 1,89 s. É isso que vai na tabela de Ziegler-Nichols.",
+{
+"t": "f",
+"tex": "P_u=\\dfrac{2\\pi}{\\omega}\\approx 1{,}89\\ \\text{s}",
+"hl": false
+}
+]
+]
+},
+{
+"kick": "Agora a questão da prova",
+"rail": -1,
+"items": [
+[
+"Na prova, a equação ficava assim.",
+null,
+{
+"t": "f",
+"tex": "s^3+5s^2+(6+K)s+20K=0",
+"hl": false
+}
+],
+[
+"A cruz dava seis menos três ká, e a última linha vinte ká.",
+"A cruz dava 6 − 3K, e a última linha 20K.",
+{
+"t": "table",
+"rows": [
+[
+"s³",
+"1",
+"6 + K"
+],
+[
+"s²",
+"5",
+"20K"
+],
+[
+"s¹",
+"6 − 3K",
+"0"
+],
+[
+"s⁰",
+"20K",
+""
+]
+],
+"hl": null
+}
+],
+[
+"Então ká menor que dois e ká maior que zero. Resposta: entre zero e dois.",
+"Então K < 2 e K > 0. Resposta: 0 < K < 2.",
+{
+"t": "f",
+"tex": "0<K<2",
+"hl": true
+}
+]
+]
+},
+{
+"kick": "Confira em 10 segundos",
+"rail": -1,
+"items": [
+[
+"Para conferir em terceiro grau: o produto dos dois do meio tem que ser maior que o último.",
+"Para conferir em 3º grau: o produto dos dois do meio tem que ser maior que o último.",
+{
+"t": "f",
+"tex": "s^3+a_2\\,s^2+a_1\\,s+a_0:\\quad a_2\\cdot a_1>a_0",
+"hl": false
+}
+],
+[
+"No exemplo: seis vezes onze maior que seis mais ká, que dá ká menor que sessenta. Bate.",
+"No exemplo: 6·11 > 6 + K, que dá K < 60. Bate.",
+null
+],
+[
+"Resumindo os seis passos.",
+null,
+{
+"t": "check"
+}
+]
+]
+}
+]
+},
+"D": {
+"title": "Erro de regime permanente",
+"steps": [
+"Deu G ou T?",
+"Confira se é estável",
+"Conte os s sozinhos (tipo)",
+"Tabela de ouro",
+"Kv ou Kp: troque s por 0",
+"Com controlador P: × Kp antes"
+],
+"scenes": [
+{
+"kick": "Como cai na prova",
+"rail": -1,
+"items": [
+[
+"Erro de regime caiu em três questões da segunda prova.",
+"Erro de regime caiu em três questões da 2ª prova.",
+{
+"t": "q",
+"tag": "P2 · Q3, Q4 e Q10",
+"html": "Erro para rampa dada a FTMF · função erro E(s) · erro com controlador proporcional."
+}
+],
+[
+"A ideia é contar quantos esses sozinhos tem embaixo da gê. Isso já diz se o erro é zero, um número ou infinito.",
+"A ideia é contar quantos s sozinhos tem embaixo da G. Isso já diz se o erro é zero, um número ou infinito.",
+{
+"t": "f",
+"tex": "G(s)=\\dfrac{50(s+2)}{s(s+5)(s+10)}",
+"hl": false
+}
+]
+]
+},
+{
+"kick": "Passo 1 · Deu G ou T?",
+"rail": 0,
+"items": [
+[
+"Passo um: veja se a questão deu a gê, da malha aberta, ou a tê, da malha fechada.",
+"Passo 1: veja se a questão deu a G, da malha aberta, ou a T, da malha fechada.",
+null
+],
+[
+"Se deu a tê, volte para a gê: ene sobre dê menos ene.",
+"Se deu a T, volte para a G: N sobre D − N.",
+{
+"t": "f",
+"tex": "G=\\dfrac{N}{D-N}",
+"hl": true
+}
+],
+[
+"Aqui já deu a gê. Segue.",
+"Aqui já deu a G. Segue.",
+null
+]
+]
+},
+{
+"kick": "Passo 2 · É estável?",
+"rail": 1,
+"items": [
+[
+"Passo dois: confira se a malha fechada é estável. Se não for, não existe erro final.",
+"Passo 2: confira se a malha fechada é estável. Se não for, não existe erro final.",
+{
+"t": "f",
+"tex": "s^3+15s^2+100s+100",
+"hl": false
+}
+],
+[
+"Teste rápido de terceiro grau: quinze vezes cem é maior que cem. Estável.",
+"Teste rápido de 3º grau: 15·100 > 100. Estável.",
+{
+"t": "box",
+"html": "15 · 100 &gt; 100 → <b class=\"g\">estável</b>"
+}
+]
+]
+},
+{
+"kick": "Passo 3 · O tipo",
+"rail": 2,
+"items": [
+[
+"Passo três: conte os esses sozinhos embaixo. Aqui tem um.",
+"Passo 3: conte os s sozinhos embaixo. Aqui tem um.",
+{
+"t": "f",
+"tex": "\\dfrac{50(s+2)}{\\textcolor{#ff6b6b}{s}\\,(s+5)(s+10)} \\Rightarrow \\text{tipo 1}",
+"hl": true
+}
+],
+[
+"Cada esse sozinho é um polo na origem, um integrador. Quanto mais deles, mais tipos de entrada o sistema segue sem erro.",
+"Cada s sozinho é um polo na origem, um integrador. Quanto mais deles, mais tipos de entrada o sistema segue sem erro.",
+null
+]
+]
+},
+{
+"kick": "Passo 4 · Tabela de ouro",
+"rail": 3,
+"items": [
+[
+"Passo quatro: olhe a tabela de ouro.",
+"Passo 4: olhe a tabela de ouro.",
+{
+"t": "table",
+"rows": [
+[
+"",
+"Degrau",
+"Rampa"
+],
+[
+"Tipo 0",
+"1/(1+Kp)",
+"∞"
+],
+[
+"Tipo 1",
+"0",
+"1/Kv"
+],
+[
+"Tipo 2",
+"0",
+"0"
+]
+],
+"hl": "r2"
+}
+],
+[
+"Tipo um com degrau: erro zero, sem conta nenhuma. Com rampa, precisa do ká vê.",
+"Tipo 1 com degrau: erro zero, sem conta nenhuma. Com rampa, precisa do Kv.",
+null
+]
+]
+},
+{
+"kick": "Passo 5 · Kv",
+"rail": 4,
+"items": [
+[
+"Passo cinco: para o ká vê, cancele o esse sozinho e troque os outros esses por zero.",
+"Passo 5: para o Kv, cancele o s sozinho e troque os outros s por zero.",
+{
+"t": "f",
+"tex": "K_v=\\lim_{s\\to0}s\\,G=\\dfrac{50(0+2)}{(0+5)(0+10)}=\\dfrac{100}{50}=2",
+"hl": false
+}
+],
+[
+"O erro à rampa é um sobre ká vê: zero vírgula cinco.",
+"O erro à rampa é 1/Kv: 0,5.",
+{
+"t": "f",
+"tex": "e_{rampa}=\\dfrac{1}{K_v}=0{,}5",
+"hl": true
+}
+]
+]
+},
+{
+"kick": "Passo 6 · Com controlador P",
+"rail": 5,
+"items": [
+[
+"Passo seis: com controlador proporcional, multiplique a gê pelo ká pê antes de tudo.",
+"Passo 6: com controlador proporcional, multiplique a G pelo Kp antes de tudo.",
+{
+"t": "f",
+"tex": "K_p=4 \\Rightarrow K_v = 4\\cdot 2 = 8",
+"hl": false
+}
+],
+[
+"O erro cai para zero vírgula cento e vinte e cinco.",
+"O erro cai para 0,125.",
+{
+"t": "f",
+"tex": "e=\\dfrac18=0{,}125",
+"hl": true
+}
+],
+[
+"O proporcional diminui o erro, mas não zera. Só a ação integral zera.",
+null,
+{
+"t": "box",
+"html": "P diminui o erro. Só o <b>I</b> zera."
+}
+]
+]
+},
+{
+"kick": "Se pedirem a função erro E(s)",
+"rail": -1,
+"items": [
+[
+"Se pedirem a função erro, use: é igual a erre vezes dê sobre dê mais ene.",
+"Se pedirem a função erro, use: E = R · D/(D + N).",
+{
+"t": "f",
+"tex": "E(s)=R(s)\\cdot\\dfrac{D}{D+N}",
+"hl": true
+}
+],
+[
+"Na prova, com gê igual a dez sobre esse vezes esse mais dois, e degrau, o esse cancela.",
+"Na prova, com G = 10/(s(s+2)) e degrau, o s cancela.",
+{
+"t": "f",
+"tex": "E(s)=\\dfrac1s\\cdot\\dfrac{s(s+2)}{s^2+2s+10}=\\dfrac{s+2}{s^2+2s+10}",
+"hl": false
+}
+]
+]
+},
+{
+"kick": "A pegadinha da prova",
+"rail": -1,
+"items": [
+[
+"Na questão três, o ká vê dava três vírgula setenta e cinco, e esse número estava nas alternativas.",
+"Na Q3, o Kv dava 3,75, e esse número estava nas alternativas.",
+{
+"t": "f",
+"tex": "K_v=3{,}75",
+"hl": false
+}
+],
+[
+"Mas o erro é o inverso: um sobre três vírgula setenta e cinco, zero vírgula vinte e sete.",
+"Mas o erro é o inverso: 1/3,75 ≈ 0,27.",
+{
+"t": "f",
+"tex": "e=\\dfrac{1}{3{,}75}\\approx 0{,}27",
+"hl": true
+}
+],
+[
+"Resumindo os seis passos.",
+null,
+{
+"t": "check"
+}
+]
+]
+}
+]
+}
+}
