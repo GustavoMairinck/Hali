@@ -4,7 +4,7 @@
   document.querySelectorAll('.plano').forEach(function(el){
     var P=parse(el.dataset.p), Z=parse(el.dataset.z), all=P.concat(Z);
     var mx=2,my=2; P.forEach(function(v){mx=Math.max(mx,Math.abs(v[0])*1.3);my=Math.max(my,Math.abs(v[1])*1.3);});
-    Z.forEach(function(v){my=Math.max(my,Math.abs(v[1])*1.3);});
+    Z.forEach(function(v){my=Math.max(my,Math.abs(v[1])*1.3);if(Math.abs(v[0])<=5)mx=Math.max(mx,Math.abs(v[0])*1.3);});
     var W=400,H=240,cx=W/2,cy=H/2,k=(cx*0.9)/mx,ky=(cy*0.85)/my;
     function X(x){return cx+x*k;} function Y(y){return cy-y*ky;}
     var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="plano s">';
