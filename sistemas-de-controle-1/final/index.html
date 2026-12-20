@@ -1091,13 +1091,15 @@
     </div>
     <div class="card step"><span class="n">5</span>
       <h3>Ache os polos (raízes do de baixo)</h3>
-      <p>2º grau → Bhaskara: $\Delta = 4^2 - 4\cdot1\cdot7 = 16 - 28 = -12$.</p>
-      $$s = \frac{-4 \pm \sqrt{-12}}{2} = \frac{-4 \pm j\,3{,}46}{2} = \pr{-2 \pm j\,1{,}73}$$
+      <p>2º grau → Bhaskara com $a = 1$, $b = 4$, $c = 7$:</p>
+      $$\Delta = b^2 - 4ac = 4^2 - 4\cdot1\cdot7 = 16 - 28 = -12$$
+      $$s = \frac{-b \pm \sqrt{\Delta}}{2a} = \frac{-4 \pm \sqrt{-12}}{2} = \frac{-4 \pm j\,3{,}46}{2} = \pr{-2 \pm j\,1{,}73}$$
       <p class="why">Δ negativo vira "j" (número imaginário). Não tem problema: o que importa é a parte real, −2.</p>
     </div>
     <div class="card step"><span class="n">6</span>
       <h3>Decida</h3>
       <p>Parte real dos polos = −2, <b>negativa</b> → todos à esquerda → <b class="g">estável</b>.</p>
+      <p class="why">A regra: polo com parte real negativa faz a resposta morrer com o tempo ($e^{-2t}$), então é estável. Positiva faz explodir ($e^{+2t}$), instável. Zero (em cima do eixo) oscila sem parar, marginal.</p>
       <div class="plano" data-p="-2,1.73;-2,-1.73" data-z="" data-cap="Polos em −2 ± 1,73j: lado esquerdo"></div>
     </div>
     <div class="card tip">
@@ -1154,7 +1156,12 @@
     </div>
     <div class="card step"><span class="n">7</span>
       <h3>T<sub>r</sub> (subida) pela tabela</h3>
-      <p>Na tabela da <a href="#p4">parada 4</a>, ζ = 0,4 dá <b>1,463</b>. Divida por ω<sub>n</sub>:</p>
+      <p>O professor dá esta tabela na prova. Procure o seu ζ na linha de cima e pegue o número de baixo:</p>
+      <table class="t">
+        <tr><th>ζ</th><td>0,1</td><td>0,2</td><td>0,3</td><td>0,4</td><td>0,5</td><td>0,6</td><td>0,7</td><td>0,8</td><td>0,9</td></tr>
+        <tr><th>$\omega_n T_r$</th><td>1,104</td><td>1,203</td><td>1,321</td><td><b>1,463</b></td><td>1,638</td><td>1,854</td><td>2,126</td><td>2,467</td><td>2,883</td></tr>
+      </table>
+      <p>ζ = 0,4 dá <b>1,463</b>. A tabela dá $\omega_n T_r$, então divida por ω<sub>n</sub>:</p>
       $$T_r = \frac{\text{tabela}(\zeta)}{\omega_n} = \frac{1{,}463}{8} \approx 0{,}183\ \text{s}$$
     </div>
     <div class="card step"><span class="n">8</span>
@@ -1189,23 +1196,38 @@
     <div class="card step"><span class="n">2</span>
       <h3>Equação característica: D + N = 0</h3>
       $$s^3 + 6s^2 + 11s + 6 + K = 0 \;\Rightarrow\; s^3 + 6s^2 + 11s + (6+K) = 0$$
-      <p class="why">O K não tem s, então junta com o número sozinho (6).</p>
+      <p class="why">O K não tem s, então soma no termo sem s (o 6). Agora dê nome a cada coeficiente, do maior expoente para o menor:</p>
+      $$\underbrace{1}_{a_3}\,s^3 + \underbrace{6}_{a_2}\,s^2 + \underbrace{11}_{a_1}\,s + \underbrace{(6+K)}_{a_0}$$
     </div>
     <div class="card step"><span class="n">3</span>
-      <h3>Linhas de cima: zigue-zague</h3>
-      <p>Coeficientes em ordem: <b>1, 6, 11, (6+K)</b>. 1º e 3º em cima, 2º e 4º embaixo.</p>
+      <h3>O esqueleto da tabela (decore este desenho)</h3>
+      <p>Uma linha para cada potência, de $s^3$ até $s^0$ (grau 3 → 4 linhas). As duas de cima são os coeficientes em zigue-zague: 1º e 3º em cima, 2º e 4º embaixo. As de baixo são calculadas.</p>
+      <table class="t routh">
+        <tr><th>$s^3$</th><td>$a_3$</td><td>$a_1$</td></tr>
+        <tr><th>$s^2$</th><td>$a_2$</td><td>$a_0$</td></tr>
+        <tr><th>$s^1$</th><td>$b_1 = \dfrac{a_2 a_1 - a_3 a_0}{a_2}$</td><td>0</td></tr>
+        <tr><th>$s^0$</th><td>$c_1 = a_0$</td><td></td></tr>
+      </table>
+      <p class="why"><b>De onde vem o 0?</b> Os coeficientes acabaram. À direita de $a_1$ e de $a_0$ não tem mais nada, então essas casas valem 0. Quando a conta da cruz precisar de uma casa vazia, use 0. O 0 da linha $s^1$ é a cruz feita com esses zeros: $\frac{a_2\cdot 0 - a_3\cdot 0}{a_2} = 0$.</p>
+    </div>
+    <div class="card step"><span class="n">4</span>
+      <h3>Preencha as duas de cima com os números</h3>
       <table class="t routh">
         <tr><th>$s^3$</th><td>1</td><td>11</td></tr>
         <tr><th>$s^2$</th><td>6</td><td>6+K</td></tr>
       </table>
     </div>
-    <div class="card step"><span class="n">4</span>
-      <h3>Linha s¹ com a "cruz"</h3>
-      $$\frac{(6)(11) - (1)(6+K)}{6} = \frac{66 - 6 - K}{6} = \frac{60 - K}{6}$$
-      <p class="why">Decore assim: <b>"de baixo vezes o da direita de cima, menos o de cima vezes o da direita de baixo, dividido pelo de baixo"</b>.</p>
-    </div>
     <div class="card step"><span class="n">5</span>
-      <h3>Linha s⁰: repete o número sozinho</h3>
+      <h3>Linha s¹: a cruz</h3>
+      $$b_1 = \frac{a_2\,a_1 - a_3\,a_0}{a_2} = \frac{6\cdot 11 - 1\cdot(6+K)}{6} = \frac{66 - 6 - K}{6} = \frac{60 - K}{6}$$
+      <p class="why">Em palavras: o primeiro da linha de cima ($s^2$) vezes o segundo da linha de duas acima ($s^3$), menos o primeiro de $s^3$ vezes o segundo de $s^2$. Divida tudo pelo primeiro de $s^2$.</p>
+    </div>
+    <div class="card step"><span class="n">6</span>
+      <h3>Linha s⁰: a mesma cruz, que sempre dá a<sub>0</sub></h3>
+      <p>Agora as duas linhas de cima são $s^2$ e $s^1$:</p>
+      $$c_1 = \frac{b_1\,a_0 - a_2\cdot 0}{b_1} = \frac{b_1\,a_0}{b_1} = a_0$$
+      $$c_1 = \frac{\frac{60-K}{6}\cdot(6+K) - 6\cdot 0}{\frac{60-K}{6}} = 6+K$$
+      <p class="why">O $b_1$ aparece em cima e embaixo e cancela. Por isso a última linha <b>sempre repete o último número da linha $s^2$</b>. Na prova, pode copiar direto.</p>
       <table class="t routh">
         <tr><th>$s^3$</th><td>1</td><td>11</td></tr>
         <tr><th>$s^2$</th><td>6</td><td>6+K</td></tr>
@@ -1213,28 +1235,37 @@
         <tr><th>$s^0$</th><td>6+K</td><td></td></tr>
       </table>
     </div>
-    <div class="card step"><span class="n">6</span>
-      <h3>Cada elemento da 1ª coluna &gt; 0</h3>
-      <ul class="clean">
-        <li>1 e 6: já são positivos, não dão condição.</li>
-        <li>$\frac{60-K}{6} > 0 \Rightarrow 60 - K > 0 \Rightarrow K < 60$</li>
-        <li>$6 + K > 0 \Rightarrow K > -6$</li>
-      </ul>
-    </div>
     <div class="card step"><span class="n">7</span>
-      <h3>Junte (o que vale para as duas ao mesmo tempo)</h3>
+      <h3>Leia só a 1ª coluna</h3>
+      <p>A 1ª coluna é: $1,\ 6,\ \frac{60-K}{6},\ 6+K$. A regra de Routh é:</p>
+      <ul class="clean">
+        <li>Todos positivos (nenhuma troca de sinal) → <b class="g">estável</b>.</li>
+        <li>Cada troca de sinal (+ para − ou − para +) é um <span class="red">polo</span> do lado direito → <b class="r">instável</b>.</li>
+      </ul>
+      <p>Então, para ser estável, exija que <b>cada termo seja &gt; 0</b>. Os que não têm K (1 e 6) já são positivos e não dão condição.</p>
+    </div>
+    <div class="card step"><span class="n">8</span>
+      <h3>Resolva cada desigualdade em K</h3>
+      $$\frac{60-K}{6} > 0 \;\xrightarrow{\times 6}\; 60 - K > 0 \;\Rightarrow\; 60 > K \;\Rightarrow\; K < 60$$
+      $$6 + K > 0 \;\Rightarrow\; K > -6$$
+      <p class="why">Multiplicar por 6 não vira o sinal, porque 6 é positivo. Só vira se multiplicar ou dividir por número negativo.</p>
+    </div>
+    <div class="card step"><span class="n">9</span>
+      <h3>Junte: o K tem que obedecer às duas ao mesmo tempo</h3>
+      <p>$K > -6$ é tudo à direita do −6. $K < 60$ é tudo à esquerda do 60. O que vale para as duas é o pedaço do meio:</p>
+      <div class="kline"><span>−6</span><i></i><span>60</span></div>
       $$\boxed{-6 < K < 60}$$
-      <p class="why">Como K é um ganho de controlador, normalmente se escreve <b>0 &lt; K &lt; 60</b>. Na prova, escreva as duas condições e o resultado final.</p>
+      <p class="why">Teste para ter certeza. Com $K = 10$, a coluna fica $1,\ 6,\ 8{,}3,\ 16$: tudo positivo, estável ✔. Com $K = 100$, fica $1,\ 6,\ -6{,}7,\ 106$: duas trocas de sinal, então são 2 polos à direita e o sistema é instável ✘. Como K é ganho de controlador, normalmente se escreve <b>0 &lt; K &lt; 60</b>. Na prova, escreva as duas condições e o resultado.</p>
     </div>
     <div class="card step"><span class="n">+</span>
-      <h3>Se pedir ganho crítico (Ku) e período (Pu)</h3>
-      <p>Ku é o limite de cima: <b>Ku = 60</b>. Coloque K = 60 na linha s² e iguale a zero:</p>
-      $$6s^2 + (6+K_u) = 0 \Rightarrow 6s^2 + 66 = 0 \Rightarrow s^2 = -11 \Rightarrow \omega = \sqrt{11} \approx 3{,}32\ \text{rad/s}$$
+      <h3>Se pedir ganho crítico (K<sub>u</sub>) e período (P<sub>u</sub>)</h3>
+      <p>K<sub>u</sub> é o limite de cima, onde a linha $s^1$ zera: <b>K<sub>u</sub> = 60</b>. Nesse ponto o sistema oscila. A frequência sai da linha de cima ($s^2$), a <b>equação auxiliar</b>:</p>
+      $$a_2\,s^2 + a_0 = 0 \;\Rightarrow\; 6s^2 + (6+K_u) = 0 \Rightarrow 6s^2 + 66 = 0 \Rightarrow s^2 = -11 \Rightarrow \omega = \sqrt{11} \approx 3{,}32\ \text{rad/s}$$
       $$P_u = \frac{2\pi}{\omega} = \frac{6{,}283}{3{,}32} \approx 1{,}89\ \text{s}$$
     </div>
     <div class="card tip">
       <h3>Confira em 10 segundos (só 3ª ordem)</h3>
-      <p>$s^3 + a s^2 + b s + c$: estável se $a\cdot b > c$. Aqui: $6\cdot11 > 6+K \Rightarrow 66 > 6 + K \Rightarrow K < 60$. Bate.</p>
+      <p>$a_3 s^3 + a_2 s^2 + a_1 s + a_0$ com todos positivos: estável se $a_2\cdot a_1 > a_3\cdot a_0$. Aqui: $6\cdot11 > 1\cdot(6+K) \Rightarrow 66 > 6 + K \Rightarrow K < 60$. Bate.</p>
     </div>
   </article>
 
@@ -1247,15 +1278,19 @@
 
     <div class="card step"><span class="n">1</span>
       <h3>A questão deu G (aberta) ou T (fechada)?</h3>
-      <p>Aqui deu G. Se der T (a FTMF), volte para G: $G = \dfrac{N}{D - N}$ (veja a <a href="#b3">P2·Q3</a>).</p>
+      <p>Aqui deu G. Se der T (a FTMF), volte para G: $G = \dfrac{N}{D - N}$, com N e D sendo o de cima e o de baixo da T.</p>
+      <p class="small">Exemplo: $T = \dfrac{6}{s^2 + 5s + 6}$ → $D - N = s^2 + 5s + 6 - 6 = s^2 + 5s$ → $G = \dfrac{6}{s(s+5)}$.</p>
+      <p class="why">Por quê: fechar a malha somou o N no D. Para voltar, tire o N.</p>
     </div>
     <div class="card step"><span class="n">2</span>
       <h3>Confira que a malha fechada é estável</h3>
-      <p>$s(s+5)(s+10) + 50(s+2) = s^3 + 15s^2 + 100s + 100$. Teste rápido: $15\cdot100 = 1500 > 100$ → <b class="g">estável</b>. Pode seguir.</p>
+      <p>Faça D + N: $s(s+5)(s+10) + 50(s+2) = s^3 + 15s^2 + 100s + 100$.</p>
+      <p>Teste de 3ª ordem ($a_3 s^3 + a_2 s^2 + a_1 s + a_0$, todos positivos): estável se $a_2\cdot a_1 > a_3\cdot a_0$. Aqui: $15\cdot100 = 1500 > 1\cdot100$ → <b class="g">estável</b>. Pode seguir. (2ª ordem com tudo positivo já é estável; 4ª ou mais, use Routh da <a href="#rc">Receita C</a>.)</p>
       <p class="why">Por quê: se for instável, a saída explode e "erro final" não existe.</p>
     </div>
     <div class="card step"><span class="n">3</span>
       <h3>Conte os s sozinhos embaixo: o tipo</h3>
+      <p class="small">"s sozinho" é um s multiplicando todo o resto, sem nada somado: $s(s+5)$ tem um; $s^2(s+1)$ tem dois; $(s+5)$ não tem nenhum.</p>
       <p>Embaixo: $\pr{s}\cdot(s+5)(s+10)$ → <b>um</b> s sozinho → <b>tipo 1</b>.</p>
     </div>
     <div class="card step"><span class="n">4</span>
@@ -1266,6 +1301,7 @@
         <tr class="hlrow"><th>Tipo 1</th><td>0</td><td>$\frac{1}{K_v}$</td></tr>
         <tr><th>Tipo 2</th><td>0</td><td>0</td></tr>
       </table>
+      <p class="small">As constantes: $K_p = \lim_{s\to0} G(s)$ (troque s por 0 na G) e $K_v = \lim_{s\to0} s\,G(s)$ (cancele um s sozinho e troque o resto por 0).</p>
       <p>Tipo 1 com degrau → <b>erro = 0</b> (sem conta!). Com rampa → precisa do K<sub>v</sub>.</p>
     </div>
     <div class="card step"><span class="n">5</span>

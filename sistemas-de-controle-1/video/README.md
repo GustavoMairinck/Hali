@@ -32,3 +32,4 @@ Se um roteiro mudar, gere de novo o áudio e o `audio-sync.js`, rode `mkjson.js`
 2. Narração (Kokoro via sherpa-onnx 1.12.40, voz 42, pt-br): `python receitas/tts.py /tmp/tts/sB.json /tmp/tts/rB` (entrada e saída com nomes diferentes). Copie `rB.wav` para `public/rB/voz.wav` e o `{dur, times}` de `rB.json` para `src/receitas-sync.json` (confira: nº de tempos = nº de frases).
 3. `node rrender.mjs rB` → `out/rB.mp4`; copie para `../videos/receita-b.mp4`.
 Regras do texto: 2ª ordem sempre com os termos da Bhaskara (as² + bs + c, ωn = √c, ζ = b ÷ 2ωn); toda conta como fórmula com variáveis → substituição → resultado; letras soletradas na fala ("ômega ene", "tê pê").
+Cada receita é autocontida: explica ali mesmo o que precisa (tabelas, regras), sem mandar o aluno ler a parada.
