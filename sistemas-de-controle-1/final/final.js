@@ -69,3 +69,87 @@
     el.innerHTML=s;
   });
 })();
+
+/* ===== Páginas em vez de scroll infinito =====
+   Cada seção é uma página. Provas, receitas, reforço e treino viram subpáginas
+   (uma questão / receita / grupo por vez). O endereço (#id) diz a página. */
+(function(){
+  const main=document.getElementById('main'); if(!main) return;
+  const secs=[...main.querySelectorAll(':scope > section')];
+  if(!secs[0].id) secs[0].id='inicio';
+  const navName={inicio:'Início'};
+  document.querySelectorAll('#nav a').forEach(a=>{const id=a.getAttribute('href').slice(1);navName[id]=/^\d$/.test(a.textContent)?'Parada '+a.textContent:a.textContent;});
+  const nav=document.getElementById('nav');
+  if(nav && !nav.querySelector('a[href="#inicio"]')){const a=document.createElement('a');a.href='#inicio';a.textContent='Início';nav.prepend(a);}
+
+  const pages=[];  // {sec, unit, idx, n, label}
+  secs.forEach(sec=>{
+    let items=[];
+    if(sec.id==='treino'){
+      [...sec.querySelectorAll(':scope > h3.tgroup')].forEach(h=>{
+        const w=document.createElement('div'); w.className='pgunit'; w.id='pg-'+h.id; w.title=h.childNodes[0].textContent.trim();
+        const list=[]; let n=h;
+        while(n && (n===h || !n.matches('h3.tgroup'))){list.push(n); n=n.nextElementSibling;}
+        h.before(w); list.forEach(x=>w.appendChild(x)); items.push(w);
+      });
+    } else if(['prova1','prova','receitas','reforco'].includes(sec.id)){
+      items=[...sec.querySelectorAll(':scope > article')];
+    }
+    if(!items.length){pages.push({sec,unit:null,idx:0,n:1,label:''});return;}
+    sec._items=items;
+    items.forEach((u,i)=>{
+      let lab;
+      if(sec.id==='treino') lab=String(i+1);
+      else {const b=u.querySelector('header b'); lab=b?b.textContent.replace(/^P\d\s*·\s*/,'').trim():String(i+1);}
+      u.classList.add('pgitem'); u.dataset.lab=lab;
+      pages.push({sec,unit:u,idx:i,n:items.length,label:lab});
+    });
+    // barra de subpáginas no topo da seção
+    const bar=document.createElement('div'); bar.className='subnav';
+    items.forEach((u,i)=>{const a=document.createElement('a'); a.href='#'+u.id; a.textContent=u.dataset.lab; if(u.title) a.title=u.title; bar.appendChild(a);});
+    const h2=sec.querySelector(':scope > h2'); (h2||sec.firstElementChild).after(bar);
+  });
+
+  const pager=document.createElement('nav'); pager.className='pager'; pager.setAttribute('aria-label','Página anterior e próxima');
+  main.appendChild(pager);
+  const title=p=>(navName[p.sec.id]||p.sec.id)+(p.unit?' · '+(p.sec.id==='treino'?'grupo '+p.label:p.label):'');
+
+  function find(el){
+    const sec=el.closest('#main > section'); if(!sec) return null;
+    const unit=sec._items?sec._items.find(u=>u.contains(el)):null;
+    return pages.find(p=>p.sec===sec && (p.unit===unit || (!unit && p.idx===0)));
+  }
+  let cur=null;
+  function show(p,target){
+    secs.forEach(s=>s.classList.toggle('pg-off',s!==p.sec));
+    if(p.sec._items){
+      p.sec._items.forEach(u=>u.classList.toggle('pg-off',u!==p.unit));
+      // introdução da seção só na primeira subpágina
+      [...p.sec.children].forEach(c=>{if(!c.classList.contains('pgitem') && !c.classList.contains('subnav') && c.tagName!=='H2' && !c.classList.contains('kicker')) c.classList.toggle('pg-off',p.idx!==0);});
+      p.sec.querySelectorAll('.subnav a').forEach((a,i)=>a.classList.toggle('on',i===p.idx));
+    }
+    document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p.sec.id));
+    const k=pages.indexOf(p), prev=pages[k-1], next=pages[k+1];
+    const link=(q,cls,txt)=>q?`<a class="${cls}" href="#${(q.unit||q.sec).id}"><small>${txt}</small>${title(q)}</a>`:'<span></span>';
+    pager.innerHTML=link(prev,'prev','← Anterior')+`<span class="where">${k+1} / ${pages.length}</span>`+link(next,'next','Próxima →');
+    const on=nav&&nav.querySelector('a.on'); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
+    if(target && target!==p.sec && target!==p.unit) target.scrollIntoView();
+    else window.scrollTo(0,0);
+    cur=p;
+  }
+  function route(){
+    const id=decodeURIComponent(location.hash.slice(1));
+    const el=id?document.getElementById(id):null;
+    const p=(el&&find(el))||pages[0];
+    if(el && el.tagName==='DETAILS') el.open=true;
+    show(p,el);
+  }
+  window.addEventListener('hashchange',route);
+  document.addEventListener('keydown',e=>{
+    if(e.target.closest('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey) return;
+    const k=pages.indexOf(cur);
+    if(e.key==='ArrowRight'&&pages[k+1]) location.hash=(pages[k+1].unit||pages[k+1].sec).id;
+    if(e.key==='ArrowLeft'&&pages[k-1]) location.hash=(pages[k-1].unit||pages[k-1].sec).id;
+  });
+  route();
+})();
