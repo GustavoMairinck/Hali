@@ -65,20 +65,43 @@
       var col=marks?'#f5c518':cols[i%4];s+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>';
     });
     s+='</svg>';
-    if(L.length){s+='<div class="cleg">'+L.map(function(x,i){return '<span style="color:'+cols[i%4]+'">━ '+x+'</span>';}).join('')+'</div>';}
+    if(L.length){s+='<div class="cleg">'+L.map(function(x,i){return '<span style="color:'+cols[i%4]+'">━ '+x.replace('.',',')+'</span>';}).join('')+'</div>';}
     el.innerHTML=s;
   });
 })();
 
+/* Selo do Treino: quantas vezes aquele tipo de questão já caiu.
+   data-provas = questões das Provas 1 e 2; data-outras = diagnóstica, processual e lista. */
+(function(){
+  document.querySelectorAll('.q[data-provas]').forEach(q=>{
+    const pv=q.dataset.provas.split(' '),ou=(q.dataset.outras||'').split('|').filter(Boolean),n=pv.length;
+    const link=x=>`<a href="#${x[1]==='1'?'a':'b'}${x.split('Q')[1]}">${x}</a>`;
+    const d=document.createElement('div');d.className='caiu';
+    d.innerHTML=`<b>${q.hasAttribute('data-mista')?'Junta temas que caíram':'Esse tipo caiu'} ${n} ${n>1?'vezes':'vez'} nas provas</b><span>${pv.map(link).join(' ')}</span>`+(ou.length?`<small>e ${ou.length} ${ou.length>1?'vezes':'vez'} em outras avaliações: ${ou.join(', ')}</small>`:'');
+    q.querySelector('header').after(d);
+  });
+  // Tabela larga rola dentro do cartão, sem empurrar a página
+  document.querySelectorAll('.card table.t').forEach(t=>{
+    if(t.closest('.rolar')) return;
+    const d=document.createElement('div');d.className='rolar';t.before(d);d.appendChild(t);
+  });
+  // Passos seguidos ficam numa grade: duas colunas em tela larga
+  document.querySelectorAll('.card.step').forEach(c=>{
+    if(c.parentElement.classList.contains('steps')) return;
+    const g=document.createElement('div');g.className='steps';c.before(g);
+    let n=c;while(n&&n.matches('.card.step')){const p=n.nextElementSibling;g.appendChild(n);n=p;}
+  });
+})();
+
 /* ===== Páginas em vez de scroll infinito =====
-   Cada seção é uma página. Provas, receitas, reforço e treino viram subpáginas
-   (uma questão / receita / grupo por vez). O endereço (#id) diz a página. */
+   Cada seção é uma página. Paradas, provas, receitas e treino viram subpáginas
+   (uma parada / questão / receita / grupo por vez). O endereço (#id) diz a página. */
 (function(){
   const main=document.getElementById('main'); if(!main) return;
   const secs=[...main.querySelectorAll(':scope > section')];
   if(!secs[0].id) secs[0].id='inicio';
   const navName={inicio:'Início'};
-  document.querySelectorAll('#nav a').forEach(a=>{const id=a.getAttribute('href').slice(1);navName[id]=/^\d$/.test(a.textContent)?'Parada '+a.textContent:a.textContent;});
+  document.querySelectorAll('#nav a').forEach(a=>{const id=a.getAttribute('href').slice(1);navName[id]=a.textContent;});
   const nav=document.getElementById('nav');
   if(nav && !nav.querySelector('a[href="#inicio"]')){const a=document.createElement('a');a.href='#inicio';a.textContent='Início';nav.prepend(a);}
 
@@ -92,27 +115,31 @@
         while(n && (n===h || !n.matches('h3.tgroup'))){list.push(n); n=n.nextElementSibling;}
         h.before(w); list.forEach(x=>w.appendChild(x)); items.push(w);
       });
-    } else if(['prova1','prova','receitas','reforco'].includes(sec.id)){
+    } else if(['paradas','prova1','prova','receitas'].includes(sec.id)){
       items=[...sec.querySelectorAll(':scope > article')];
     }
     if(!items.length){pages.push({sec,unit:null,idx:0,n:1,label:''});return;}
     sec._items=items;
     items.forEach((u,i)=>{
       let lab;
-      if(sec.id==='treino') lab=String(i+1);
+      if(sec.id==='treino'||sec.id==='paradas') lab=String(i+1);
       else {const b=u.querySelector('header b'); lab=b?b.textContent.replace(/^P\d\s*·\s*/,'').trim():String(i+1);}
       u.classList.add('pgitem'); u.dataset.lab=lab;
       pages.push({sec,unit:u,idx:i,n:items.length,label:lab});
     });
     // barra de subpáginas no topo da seção
     const bar=document.createElement('div'); bar.className='subnav';
-    items.forEach((u,i)=>{const a=document.createElement('a'); a.href='#'+u.id; a.textContent=u.dataset.lab; if(u.title) a.title=u.title; bar.appendChild(a);});
+    let bloco='',onde=bar;
+    items.forEach(u=>{
+      if(u.dataset.bloco&&u.dataset.bloco!==bloco){bloco=u.dataset.bloco;onde=document.createElement('div');onde.className='bloco';const s=document.createElement('span');s.textContent=bloco;onde.appendChild(s);bar.appendChild(onde);}
+      const a=document.createElement('a'); a.href='#'+u.id; a.textContent=u.dataset.lab; const t=u.title||u.dataset.nome; if(t) a.title=t; onde.appendChild(a);
+    });
     const h2=sec.querySelector(':scope > h2'); (h2||sec.firstElementChild).after(bar);
   });
 
   const pager=document.createElement('nav'); pager.className='pager'; pager.setAttribute('aria-label','Página anterior e próxima');
   main.appendChild(pager);
-  const title=p=>(navName[p.sec.id]||p.sec.id)+(p.unit?' · '+(p.sec.id==='treino'?'grupo '+p.label:p.label):'');
+  const title=p=>p.sec.id==='paradas'?p.label+' · '+p.unit.dataset.nome:(navName[p.sec.id]||p.sec.id)+(p.unit?' · '+(p.sec.id==='treino'?'grupo '+p.label:p.label):'');
 
   function find(el){
     const sec=el.closest('#main > section'); if(!sec) return null;
@@ -133,12 +160,14 @@
     const link=(q,cls,txt)=>q?`<a class="${cls}" href="#${(q.unit||q.sec).id}"><small>${txt}</small>${title(q)}</a>`:'<span></span>';
     pager.innerHTML=link(prev,'prev','← Anterior')+`<span class="where">${k+1} / ${pages.length}</span>`+link(next,'next','Próxima →');
     const on=nav&&nav.querySelector('a.on'); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
-    if(target && target!==p.sec && target!==p.unit) target.scrollIntoView();
+    if(target && target!==p.sec && target!==p.unit && !(p.unit && target===p.unit.firstElementChild)) target.scrollIntoView();
     else window.scrollTo(0,0);
     cur=p;
   }
+  // Endereços antigos do Reforço, que agora mora no Treino
+  const antigo={reforco:'treino',r1:'t16',r2:'t33',r3:'t34',r4:'t24',r5:'t12',r6:'t6'};
   function route(){
-    const id=decodeURIComponent(location.hash.slice(1));
+    let id=decodeURIComponent(location.hash.slice(1)); id=antigo[id]||id;
     const el=id?document.getElementById(id):null;
     const p=(el&&find(el))||pages[0];
     if(el && el.tagName==='DETAILS') el.open=true;
