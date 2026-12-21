@@ -18,7 +18,6 @@ O progresso (tópicos concluídos, histórico de questões, onde parou) fica sal
 | `roteiros/` | roteiro escrito de cada áudio |
 | `exercicios/` | banco de questões e simulado (gabarito separado) |
 | `final/` | trilha "do zero para a final": 23 paradas (uma por assunto), Provas 1 e 2 resolvidas, painel do que cai, receitas e treino |
-| `folha-a4/` | folha de consulta em PDF e HTML + justificativa |
 | `referencias/` | bibliografia |
 | `relatorio.md` | relatório de conclusão e sequência de estudos |
 

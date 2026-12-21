@@ -85,7 +85,7 @@ Calcular as **4 especificações** da resposta subamortecida: **T_p, %UP, T_s, T
 
 ## 7. O que preciso memorizar?
 
-**Memorizar (vão na folha A4):** T_p = π/ω_d, T_s = 4/ζωₙ, %UP e a fórmula inversa do ζ.
+**Memorizar:** T_p = π/ω_d, T_s = 4/ζωₙ, %UP e a fórmula inversa do ζ.
 
 **Entender:** parte real ↔ T_s; parte imaginária ↔ T_p; ângulo ↔ %UP.
 

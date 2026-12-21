@@ -86,7 +86,7 @@ Calcular K_p, T_i e T_d pelos **dois métodos de Ziegler-Nichols** (ZN), e expli
 
 ## 7. O que preciso memorizar?
 
-**Memorizar:** as duas tabelas (vão na folha A4) e "PID: 0,6 / Pu/2 / Pu/8".
+**Memorizar:** as duas tabelas e "PID: 0,6 / Pu/2 / Pu/8".
 
 **Entender:** ZN 2 usa o limite de estabilidade; ZN 1 usa a curva em S de malha aberta.
 
