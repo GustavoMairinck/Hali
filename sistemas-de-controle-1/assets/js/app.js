@@ -156,7 +156,7 @@
     var lastT = st.last && byId[st.last];
     var hist = Object.keys(st.hist).length;
     var html = '<h1>' + esc(D.disciplina) + '</h1><p class="lead">' + esc(D.professor) + '</p>';
-    html += '<div class="card"><div class="row" style="justify-content:space-between;margin:0"><b>Progresso geral</b><span>' + pct + '%</span></div><div class="progress" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div style="width:' + pct + '%"></div></div>';
+    html += '<div class="card prog"><div class="progress" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso geral">' + window.HaliOlho.progresso(d / n) + '</div><div><b>Progresso geral</b><span class="pct">' + pct + '%</span></div>';
     html += '<div class="stat"><div><b>' + n + '</b><span>tópicos</span></div><div><b>' + d + '</b><span>concluídos</span></div><div><b>' + hist + '</b><span>questões tentadas</span></div></div></div>';
     if (nx) html += '<div class="card"><p class="muted" style="margin:0">Próximo tópico recomendado</p><h2 style="margin:4px 0 6px">' + esc(tt(nx)) + '</h2><p class="muted">' + impChip(nx) + ' <span class="chip">⏱ ' + nx.tempo + '</span> <span class="chip">' + nx.dificuldade + '</span></p><div class="row"><a class="btn primary" href="#topico-' + nx.id + '">Começar agora</a>' + (lastT && lastT.id !== nx.id ? '<a class="btn" href="#topico-' + lastT.id + '">Voltar ao tópico ' + lastT.id + ' (onde parei)</a>' : '') + '</div></div>';
     else html += '<div class="card"><h2 style="margin-top:0">Todos os tópicos concluídos ✓</h2><p>Próximo passo: fazer o <a href="#simulado">simulado</a>.</p></div>';
@@ -222,7 +222,7 @@
     var c = '<div class="q" id="q-' + q.id + '"><div class="head"><span class="chip y">Tópico ' + q.topico + '</span><span class="chip">' + LV[q.nivel] + '</span><span class="chip">' + esc(q.formato) + '</span>' + (st.hist[q.id] ? '<span class="chip">' + (st.hist[q.id].ok ? 'último: acertou' : 'último: errou') + '</span>' : '') + '</div>';
     c += '<div>' + q.enunciado + '</div>';
     if (q.imagem) c += '<p><img src="' + q.imagem + '" alt="Gráfico da questão ' + q.id + '"></p>';
-    if (q.tipo === 'mc') c += '<div class="opts">' + q.alternativas.map(function (a, j) { return '<label><input type="radio" name="' + mode + q.id + '" value="' + j + '"><span><b>' + L[j] + ')</b> ' + a + '</span></label>'; }).join('') + '</div>';
+    if (q.tipo === 'mc') c += '<div class="opts">' + q.alternativas.map(function (a, j) { return '<label><input type="radio" name="' + mode + q.id + '" value="' + j + '"><b class="og">' + L[j] + '</b><span class="tx">' + a + '</span><i class="ey">' + window.HaliOlho.resposta() + '</i></label>'; }).join('') + '</div>';
     if (q.tipo === 'num') c += '<div class="row"><label>Resposta: <input type="text" inputmode="decimal" id="' + mode + 'n-' + q.id + '" size="10" placeholder="ex.: 0,5"></label></div>';
     if (q.tipo === 'open') c += '<textarea id="' + mode + 't-' + q.id + '" placeholder="Rascunho da sua resposta (não é corrigido automaticamente)"></textarea>';
     if (mode === 'ex') c += '<div class="row"><button class="btn primary" data-check="' + q.id + '">' + (q.tipo === 'open' ? 'Ver gabarito' : 'Verificar') + '</button></div><div class="out"></div>';

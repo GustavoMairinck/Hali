@@ -73,7 +73,7 @@
     var names = ['impulso', 'degrau', 'rampa', 'parábola'];
     return names.map(function (nm, i) {
       var o = { w: 150, h: 110, t: 1.2, y: [0, 1.2], xl: '', label: nm };
-      if (i === 0) o.arrowsUp = [[0.12, 1.1]]; else o.c = [{ f: fs[i], col: k === i ? C.y : '#888' }];
+      if (i === 0) o.arrowsUp = [[0.12, 1.1]]; else o.c = [{ f: fs[i], col: k === i ? C.y : 'var(--cinza)' }];
       if (i === 0 && k !== 0) o.arrowsUp = [[0.12, 1.1]];
       return '<div class="vmini' + (k === i ? ' on' : '') + '">' + plot(o) + '<span>' + nm + '</span></div>';
     }).join('');
@@ -182,16 +182,16 @@
     [7, 'Ts = 4/a: entra na faixa de 2%', plot({ t: 6, y: [0, 1.15], band: [0.98, 1.02], v1: [[4, 'Ts = 4/a', C.bl]], c: [{ f: fo(1) }] }) ],
     [8, 'Exemplo: 50/(s + 50)', tbl(['', 'Valor'], [['τ = 1/50', '0,02 s'], ['Tr = 2,2/50', '0,044 s'], ['Ts = 4/50', '0,08 s'], ['final', '1']]) ],
     [9, 'Motor CC: ler no gráfico', plot({ t: 10, y: [0, 115], yl: 'rpm', xl: 't (ms)', h1: [[100, '100'], [63, '63', C.bl]], v1: [[2, '2 ms', C.bl]], c: [{ f: function (t) { return 100 * (1 - e(-t / 2)); } }] }) + F('k = 100 · τ = 2 ms') ],
-    [10, 'Três sistemas da processual', row(sp({ poles: [[-1, 0], [-5, 0], [10, 0, C.bad]], x: [-7, 12], y: [-3, 3], labels: [[-1, 1, '−1'], [-5, 1, '−5'], [10, 1, '+10', C.bad]] }), plot({ t: 3, y: [0, 1.2], c: [{ f: fo(1), col: '#888', lab: '1/(s+1)', lp: [2.2, 0.85] }, { f: function (t) { return 0.2 * (1 - e(-5 * t)) * 5; }, lab: '−5: mais rápido', lp: [1.3, 1.02] }, { f: function (t) { return 0.02 * (e(10 * t) - 1); }, col: C.bad }] })) ],
+    [10, 'Três sistemas da processual', row(sp({ poles: [[-1, 0], [-5, 0], [10, 0, C.bad]], x: [-7, 12], y: [-3, 3], labels: [[-1, 1, '−1'], [-5, 1, '−5'], [10, 1, '+10', C.bad]] }), plot({ t: 3, y: [0, 1.2], c: [{ f: fo(1), col: 'var(--cinza)', lab: '1/(s+1)', lp: [2.2, 0.85] }, { f: function (t) { return 0.2 * (1 - e(-5 * t)) * 5; }, lab: '−5: mais rápido', lp: [1.3, 1.02] }, { f: function (t) { return 0.02 * (e(10 * t) - 1); }, col: C.bad }] })) ],
     [11, 'Erros comuns', warn(['τ vem do polo, não do numerador', 'normalize: 2/(4s + 1) tem τ = 4', 'ganho muda o final, não a velocidade']) ],
-    [12, 'Variando K e τ', row(plot({ t: 5, y: [0, 2.2], c: [{ f: fo(1.2), col: '#888', lab: 'K = 1', lp: [4, 1] }, { f: function (t) { return 2 * fo(1.2)(t); }, lab: 'K = 2', lp: [4, 2] }], label: 'K muda o final' }), plot({ t: 5, y: [0, 1.2], c: [{ f: fo(2.5), lab: 'τ pequeno', lp: [1.3, 1.05] }, { f: fo(0.6), col: C.bl, lab: 'τ grande', lp: [3.6, 0.7] }], label: 'τ muda a velocidade' })) ],
+    [12, 'Variando K e τ', row(plot({ t: 5, y: [0, 2.2], c: [{ f: fo(1.2), col: 'var(--cinza)', lab: 'K = 1', lp: [4, 1] }, { f: function (t) { return 2 * fo(1.2)(t); }, lab: 'K = 2', lp: [4, 2] }], label: 'K muda o final' }), plot({ t: 5, y: [0, 1.2], c: [{ f: fo(2.5), lab: 'τ pequeno', lp: [1.3, 1.05] }, { f: fo(0.6), col: C.bl, lab: 'τ grande', lp: [3.6, 0.7] }], label: 'τ muda a velocidade' })) ],
     [13, 'Resumo', tbl(['Grandeza', 'Fórmula'], [['τ', '1/a (63%)'], ['Tr', '2,2/a'], ['Ts', '4/a']]) ],
     [14, 'Sua vez', q('4/(s + 2): valor final ao degrau e tempo de acomodação?', 'Final 4/2 = 2. Ts = 4/2 = 2 s.') ]
   ];
 
   /* ===== 10 ===== */
   var types = function (hl) {
-    var cs = [{ z: 0, lab: 'ζ = 0' }, { z: 0.3, lab: '0 < ζ < 1' }, { z: 1, lab: 'ζ = 1' }, { z: 2.2, lab: 'ζ > 1' }], cols = ['#c792ea', C.y, C.bl, '#9ccc65'];
+    var cs = [{ z: 0, lab: 'ζ = 0' }, { z: 0.3, lab: '0 < ζ < 1' }, { z: 1, lab: 'ζ = 1' }, { z: 2.2, lab: 'ζ > 1' }], cols = ['var(--roxo)', C.y, C.bl, 'var(--certo)'];
     return plot({ t: 10, y: [0, 2.1], h1: [[1, '1']], c: cs.map(function (c, i) { return { f: so(c.z, 1.3), col: cols[i], wd: hl == null || hl === i ? 2.4 : 1, dash: hl == null || hl === i ? null : '3 3', lab: hl == null || hl === i ? c.lab : '', lp: [[1.6, 2.02], [3.4, 1.42], [5.2, 0.92], [8.4, 0.6]][i] }; }) });
   };
   var tp = function (z, pl) { return row(sp({ poles: pl, x: [-5, 2], y: [-4, 4] }), types(z)); };
@@ -205,7 +205,7 @@
     [7, 'ζ = 1: criticamente amortecido', tp(2, [[-2, 0.25], [-2, -0.25]]) ],
     [8, 'ζ > 1: superamortecido', tp(3, [[-0.6, 0], [-3.8, 0]]) ],
     [9, 'Exemplo: 36/(s² + 4,2s + 36)', row(F('ωₙ = √36 = 6', 'ζ = 4,2/12 = 0,35', '<b>subamortecido</b>'), plot({ t: 3, y: [0, 1.5], h1: [[1, '1']], c: [{ f: so(0.35, 6) }] })) ],
-    [10, 'Mesmo termo do meio (8s)', row(tbl(['Final', 'ζ', 'Tipo'], [['12', '≈ 1,15', 'super'], ['16', '1', 'crítico'], ['20', '≈ 0,89', 'sub']]), plot({ t: 2.5, y: [0, 1.15], c: [{ f: so(8 / (2 * Math.sqrt(12)), Math.sqrt(12)), col: '#9ccc65' }, { f: so(1, 4), col: C.bl }, { f: so(8 / (2 * Math.sqrt(20)), Math.sqrt(20)) }] })) ],
+    [10, 'Mesmo termo do meio (8s)', row(tbl(['Final', 'ζ', 'Tipo'], [['12', '≈ 1,15', 'super'], ['16', '1', 'crítico'], ['20', '≈ 0,89', 'sub']]), plot({ t: 2.5, y: [0, 1.15], c: [{ f: so(8 / (2 * Math.sqrt(12)), Math.sqrt(12)), col: 'var(--certo)' }, { f: so(1, 4), col: C.bl }, { f: so(8 / (2 * Math.sqrt(20)), Math.sqrt(20)) }] })) ],
     [11, 'Erros comuns', warn(['ζ = a/2 esquece o ωₙ', 'ωₙ vem do termo independente', 'divida tudo se s² tiver coeficiente', '10/(s² + 2s + 4): ωₙ = 2, final = 10/4']) ],
     [12, 'Caracterizar as curvas A, B, C, D', types(null) + list(['Passa do valor final? → sub (ou não amortecida)', 'Não passa: rápida → crítica · lenta → super']) ],
     [13, 'Resumo', tbl(['ζ', 'Resposta'], [['0', 'não amortecida'], ['0 a 1', 'subamortecida'], ['1', 'crítica'], ['> 1', 'superamortecida']]) ],
@@ -236,17 +236,17 @@
     [19, 'Polos −3 ± j7', row(sp({ poles: [[-3, 7], [-3, -7]], angle: [-3, 7], x: [-6, 2] }), F('ζ = 0,394 · %UP ≈ 26%', 'Tp = π/7 ≈ 0,45 s', 'Ts = 4/3 ≈ 1,33 s')) ],
     [20, 'Erros comuns', warn(['Tp usa ωd, não ωₙ', 'sinal de menos no logaritmo', '%UP não depende de ωₙ', 'só vale para 2ª ordem pura']) ],
     [21, 'Resumo', tbl(['Parte do polo', 'Define'], [['real', 'acomodação'], ['imaginária', 'pico'], ['ângulo', 'ultrapassagem']]) ],
-    [22, 'Sua vez', row(q('Polos para a esquerda, mesma parte imaginária: o que muda?', 'Acomodação diminui. Tempo de pico não muda.'), sp({ poles: [[-1, 3], [-1, -3], [-3, 3, '#888'], [-3, -3, '#888']], arrows: [[-1.2, 3, -2.7, 3], [-1.2, -3, -2.7, -3]], x: [-5, 2], y: [-5, 5] })) ]
+    [22, 'Sua vez', row(q('Polos para a esquerda, mesma parte imaginária: o que muda?', 'Acomodação diminui. Tempo de pico não muda.'), sp({ poles: [[-1, 3], [-1, -3], [-3, 3, 'var(--cinza)'], [-3, -3, 'var(--cinza)']], arrows: [[-1.2, 3, -2.7, 3], [-1.2, -3, -2.7, -3]], x: [-5, 2], y: [-5, 5] })) ]
   ];
 
   /* ===== 12 ===== */
   var d3 = tf([500], [1, 24, 105, 500], 4), d2 = tf([25], [1, 4, 25], 4);
   VIS['12'] = [
     [0, 'Polos adicionais e zeros', sp({ poles: [[-2, 4.58], [-2, -4.58], [-20, 0]], x: [-22, 3], y: [-7, 7] }) ],
-    [2, 'Polos dominantes', row(sp({ poles: [[-2, 4.58], [-2, -4.58], [-20, 0, '#888']], x: [-22, 3], y: [-7, 7], labels: [[-2, 6, 'dominam'], [-20, 1.6, 'some rápido', C.mu]] }), plot({ t: 4, y: [0, 1.4], c: [{ d: d2, col: C.bl, lab: '2ª ordem', lp: [2.6, 1.22] }, { d: d3, dash: '5 4', lab: '3ª ordem', lp: [3.2, 0.72] }] })) ],
+    [2, 'Polos dominantes', row(sp({ poles: [[-2, 4.58], [-2, -4.58], [-20, 0, 'var(--cinza)']], x: [-22, 3], y: [-7, 7], labels: [[-2, 6, 'dominam'], [-20, 1.6, 'some rápido', C.mu]] }), plot({ t: 4, y: [0, 1.4], c: [{ d: d2, col: C.bl, lab: '2ª ordem', lp: [2.6, 1.22] }, { d: d3, dash: '5 4', lab: '3ª ordem', lp: [3.2, 0.72] }] })) ],
     [3, 'Regra dos cinco vezes', F('|polo extra| ≥ 5 × |parte real dominante|') ],
     [4, 'Exemplo', row(F('polos: −2 ± j4,58 · extra: −20', '20 > 5 × 2 = 10 ✓', 'ωₙ = 5 · ζ = 0,4', '%UP ≈ 25% · Ts ≈ 2 s'), sp({ poles: [[-2, 4.58], [-2, -4.58], [-20, 0]], x: [-22, 3], y: [-7, 7] })) ],
-    [5, 'Zero perto: mais rápido e com mais pico', plot({ t: 4, y: [0, 1.8], h1: [[1, '1']], c: [{ d: d2, col: '#888', lab: 'sem zero', lp: [2.8, 0.82] }, { d: tf([25 / 4, 25], [1, 4, 25], 4), lab: 'zero em −4', lp: [1.5, 1.55] }] }) ],
+    [5, 'Zero perto: mais rápido e com mais pico', plot({ t: 4, y: [0, 1.8], h1: [[1, '1']], c: [{ d: d2, col: 'var(--cinza)', lab: 'sem zero', lp: [2.8, 0.82] }, { d: tf([25 / 4, 25], [1, 4, 25], 4), lab: 'zero em −4', lp: [1.5, 1.55] }] }) ],
     [6, 'Zero à direita: fase não mínima', plot({ t: 4, y: [-0.9, 1.7], h1: [[1, '1']], c: [{ d: tf([-25 / 5, 25], [1, 4, 25], 4), col: C.bad }], ann: [[1.6, -0.6, 'começa ao contrário', C.bad, 'start']] }) ],
     [7, 'Zero quase em cima do polo', sp({ poles: [[-6.5, 0], [-2, 3], [-2, -3]], zeros: [[-7, 0]], x: [-9, 2], y: [-5, 5], labels: [[-6.75, 1.4, 'quase se cancelam', C.bl]] }) ],
     [8, 'Erros comuns', warn(['compare com a parte real, não com ωₙ', 'o ganho muda ao cortar um polo distante', 'zero à direita não causa instabilidade']) ],
@@ -333,7 +333,7 @@
   VIS['16'] = [
     [0, 'Erro em regime permanente', plot({ t: 5, y: [0, 1.2], h1: [[1, 'R']], c: [{ f: function (t) { return 0.8 * (1 - e(-1.5 * t)); } }], seg: [[4.4, 0.8, 4.4, 1]], ann: [[4.1, 0.9, 'e(∞)', C.bl, 'end']] }) ],
     [2, 'Depois que tudo se acalmou', F('e(∞) = lim<sub>t→∞</sub> [r(t) − c(t)]') + plot({ t: 5, y: [0, 1.2], h1: [[1, 'R']], c: [{ f: function (t) { return 0.8 * (1 - e(-1.5 * t)); } }], seg: [[4.4, 0.8, 4.4, 1]] }) ],
-    [3, 'Seguindo outro carro', row(plot({ t: 5, y: [0, 1.2], h1: [[1, 'parado']], c: [{ f: function (t) { return 1 - e(-1.5 * t); } }], label: 'degrau' }), plot({ t: 5, y: [0, 5.5], c: [{ f: ramp, col: '#888', lab: 'carro da frente', lp: [3, 3.3] }, { f: function (t) { return Math.max(0, t - 0.8 + 0.8 * e(-t / 0.8)); }, lab: 'fica atrás', lp: [4.3, 3.1] }], label: 'rampa' })) ],
+    [3, 'Seguindo outro carro', row(plot({ t: 5, y: [0, 1.2], h1: [[1, 'parado']], c: [{ f: function (t) { return 1 - e(-1.5 * t); } }], label: 'degrau' }), plot({ t: 5, y: [0, 5.5], c: [{ f: ramp, col: 'var(--cinza)', lab: 'carro da frente', lp: [3, 3.3] }, { f: function (t) { return Math.max(0, t - 0.8 + 0.8 * e(-t / 0.8)); }, lab: 'fica atrás', lp: [4.3, 3.1] }], label: 'rampa' })) ],
     [4, 'Tipo = polos na origem da malha aberta', row(sp({ poles: [[0, 0], [-3, 0]], x: [-5, 2], y: [-3, 3], labels: [[0, 1.2, '1/s']] }), F('cada 1/s é um integrador', 'tipo ≠ ordem')) ],
     [5, 'Duas fórmulas', F('dada T: E = R(1 − T), e(∞) = lim<sub>s→0</sub> sE(s)', 'dada G: e(∞) = lim<sub>s→0</sub> ' + fr('sR(s)', '1 + G(s)')) ],
     [6, 'Normalizar G', F('cada fator na forma (1 + s/a)', 'o número que sobra na frente é G<sub>N</sub>') ],
@@ -361,7 +361,7 @@
     [6, 'Liga-desliga', plot({ t: 10, y: [0, 1.4], h1: [[1, 'ref']], c: [{ f: function (t) { return t < 2 ? t / 2 : 1 + 0.12 * Math.sin(2.2 * (t - 2)); }, col: C.bl }] }) + '<p class="vnote">oscila em torno da referência (geladeira)</p>' ],
     [7, 'P: sobra um off-set', plot({ t: 6, y: [0, 1.2], h1: [[1, 'ref']], c: [{ d: fx }], seg: [[5.5, 0.5, 5.5, 1]], ann: [[5.3, 0.75, 'off-set', C.bl, 'end']] }) ],
     [8, 'I: elimina o off-set', plot({ t: 6, y: [0, 1.4], h1: [[1, 'ref']], c: [{ d: tf([2, 2], [1, 2, 4, 2], 6) }] }) + '<p class="vnote">mas não reduz o pico; K<sub>i</sub> alto oscila</p>' ],
-    [9, 'D: antecipa e reduz o pico', plot({ t: 4, y: [0, 1.5], h1: [[1, '']], c: [{ d: tf([9], [1, 1, 10], 4), col: '#888', lab: 'sem D', lp: [0.8, 1.42] }, { d: tf([3, 9], [1, 4, 10], 4), lab: 'com D', lp: [2.4, 0.98] }] }) + '<p class="vnote">amplifica ruído</p>' ],
+    [9, 'D: antecipa e reduz o pico', plot({ t: 4, y: [0, 1.5], h1: [[1, '']], c: [{ d: tf([9], [1, 1, 10], 4), col: 'var(--cinza)', lab: 'sem D', lp: [0.8, 1.42] }, { d: tf([3, 9], [1, 4, 10], 4), lab: 'com D', lp: [2.4, 0.98] }] }) + '<p class="vnote">amplifica ruído</p>' ],
     [10, 'Tabela de efeitos', eff(null) ],
     [11, 'Aumentar K<sub>p</sub>', eff(0) ],
     [12, 'Aumentar K<sub>i</sub>', eff(1) ],

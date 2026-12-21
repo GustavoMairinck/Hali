@@ -2,9 +2,9 @@
    Tudo gera HTML/SVG em texto, sem dependências. */
 (function () {
   'use strict';
-  var Y = '#f5c518', TX = '#ececec', MU = '#a9a9a9', LN = '#3a3a3a', BAD = '#ff8a65', BL = '#7cc4ff';
+  var Y = 'var(--curva)', TX = 'var(--texto)', MU = 'var(--apoio)', LN = 'var(--traco-leve)', BAD = 'var(--errado)', BL = 'var(--azul)';
   var V = {};
-  V.C = { y: Y, tx: TX, mu: MU, bad: BAD, bl: BL };
+  V.C = { y: Y, tx: TX, mu: MU, bad: BAD, bl: BL, ok: 'var(--certo)' };
 
   function n(v) { return Math.round(v * 10) / 10; }
   function txt(x, y, s, o) {
@@ -47,18 +47,18 @@
     var reg = o.region;
     if (reg) {
       var la = reg === 'all' || reg === 'left' ? .16 : .05, ra = reg === 'all' || reg === 'right' ? .16 : .05;
-      b += '<rect x="' + P + '" y="' + P + '" width="' + n(x0 - P) + '" height="' + (H - 2 * P) + '" fill="' + Y + '" opacity="' + la + '"/>';
+      b += '<rect x="' + P + '" y="' + P + '" width="' + n(x0 - P) + '" height="' + (H - 2 * P) + '" fill="' + V.C.ok + '" opacity="' + la + '"/>';
       b += '<rect x="' + n(x0) + '" y="' + P + '" width="' + n(W - P - x0) + '" height="' + (H - 2 * P) + '" fill="' + BAD + '" opacity="' + ra + '"/>';
-      if (reg === 'all' || reg === 'left') b += txt((P + x0) / 2, P + 14, 'estável', { c: Y, a: 'middle', fs: 11 });
+      if (reg === 'all' || reg === 'left') b += txt((P + x0) / 2, P + 14, 'estável', { c: V.C.ok, a: 'middle', fs: 11 });
       if (reg === 'all' || reg === 'right') b += txt((x0 + W - P) / 2, P + 14, 'instável', { c: BAD, a: 'middle', fs: 11 });
       if (reg === 'all' || reg === 'axis') b += txt(x0 + 4, H - P - 6, reg === 'axis' ? 'oscila' : 'oscila', { c: TX, fs: 10 });
     }
     (o.grid !== false) && (function () {
-      for (var gx = Math.ceil(xr[0]); gx <= xr[1]; gx++) if (gx) b += line(X(gx), y0 - 2.5, X(gx), y0 + 2.5, '#555');
-      for (var gy = Math.ceil(yr[0]); gy <= yr[1]; gy++) if (gy) b += line(x0 - 2.5, Yv(gy), x0 + 2.5, Yv(gy), '#555');
+      for (var gx = Math.ceil(xr[0]); gx <= xr[1]; gx++) if (gx) b += line(X(gx), y0 - 2.5, X(gx), y0 + 2.5, 'var(--cinza)');
+      for (var gy = Math.ceil(yr[0]); gy <= yr[1]; gy++) if (gy) b += line(x0 - 2.5, Yv(gy), x0 + 2.5, Yv(gy), 'var(--cinza)');
     })();
-    b += line(P - 6, y0, W - P + 8, y0, reg === 'axis' ? Y : '#777', reg === 'axis' ? 1.2 : 1, null);
-    b += line(x0, H - P + 6, x0, P - 8, reg === 'axis' ? Y : '#777', reg === 'axis' ? 3 : 1);
+    b += line(P - 6, y0, W - P + 8, y0, reg === 'axis' ? Y : 'var(--cinza)', reg === 'axis' ? 1.2 : 1, null);
+    b += line(x0, H - P + 6, x0, P - 8, reg === 'axis' ? Y : 'var(--cinza)', reg === 'axis' ? 3 : 1);
     b += txt(W - P + 6, y0 - 6, 'σ', { c: TX, fs: 13 }) + txt(x0 + 6, P - 6, 'jω', { c: TX, fs: 13 });
     if (o.vec) {
       var vx = X(o.vec[0]), vy = Yv(o.vec[1]);
@@ -133,8 +133,8 @@
     var b = '';
     if (o.band) b += '<rect x="' + L + '" y="' + n(Yv(o.band[1])) + '" width="' + (W - L - R) + '" height="' + n(Yv(o.band[0]) - Yv(o.band[1])) + '" fill="' + Y + '" opacity=".1"/>';
     (o.vb || []).forEach(function (v) { b += '<rect x="' + n(X(v[0])) + '" y="' + T + '" width="' + n(X(v[1]) - X(v[0])) + '" height="' + (H - T - B) + '" fill="' + BL + '" opacity=".12"/>'; });
-    b += line(L, Yv(ymn < 0 && ymx > 0 ? 0 : ymn), W - R + 4, Yv(ymn < 0 && ymx > 0 ? 0 : ymn), '#777', 1);
-    b += line(L, H - B + 2, L, T - 4, '#777', 1);
+    b += line(L, Yv(ymn < 0 && ymx > 0 ? 0 : ymn), W - R + 4, Yv(ymn < 0 && ymx > 0 ? 0 : ymn), 'var(--cinza)', 1);
+    b += line(L, H - B + 2, L, T - 4, 'var(--cinza)', 1);
     b += txt(W - R, H - 8, o.xl || 't', { c: MU, a: 'end', fs: 11 });
     if (o.yl) b += txt(L - 4, T + 2, o.yl, { c: MU, a: 'end', fs: 11 });
     (o.h1 || []).forEach(function (g) { b += line(L, Yv(g[0]), W - R, Yv(g[0]), g[2] || MU, 1, '4 3') + (g[1] ? txt(L - 4, Yv(g[0]) + 4, g[1], { c: g[2] || MU, a: 'end', fs: 10.5 }) : ''); });
@@ -178,19 +178,19 @@
     bl.forEach(function (name, i) {
       var h = on(i);
       if (o.plant && i >= o.plant[0] && i <= o.plant[1]) { if (px0 === null) px0 = x; px1 = x + bw; }
-      b += '<g class="an-pop"><rect x="' + n(x) + '" y="' + (y - 17) + '" width="' + n(bw) + '" height="34" rx="6" fill="' + (h ? 'rgba(245,197,24,.18)' : '#1b1b1b') + '" stroke="' + (h ? Y : '#666') + '" stroke-width="' + (h ? 2.2 : 1.2) + '"/>';
+      b += '<g class="an-pop"><rect x="' + n(x) + '" y="' + (y - 17) + '" width="' + n(bw) + '" height="34" rx="6" fill="' + (h ? 'var(--realce)' : 'var(--faixa)') + '" stroke="' + (h ? Y : 'var(--cinza)') + '" stroke-width="' + (h ? 2.2 : 1.2) + '"/>';
       b += txt(x + bw / 2, y + 4, name, { c: h ? Y : TX, a: 'middle', fs: bw < 60 ? 10.5 : 12, w: h ? 700 : 400 }) + '</g>';
       x += bw;
       if (i < nb - 1) { b += '<line x1="' + n(x) + '" y1="' + y + '" x2="' + n(x + gap - 1) + '" y2="' + y + '" stroke="' + MU + '" stroke-width="1.4" marker-end="url(#ah)"/>'; x += gap; }
     });
     if (o.plant && px0 !== null) {
       var ph = on('plant');
-      b += '<rect x="' + n(px0 - 5) + '" y="' + (y - 25) + '" width="' + n(px1 - px0 + 10) + '" height="50" rx="9" fill="none" stroke="' + (ph ? Y : '#555') + '" stroke-dasharray="5 4" stroke-width="' + (ph ? 2 : 1) + '"/>';
+      b += '<rect x="' + n(px0 - 5) + '" y="' + (y - 25) + '" width="' + n(px1 - px0 + 10) + '" height="50" rx="9" fill="none" stroke="' + (ph ? Y : 'var(--cinza)') + '" stroke-dasharray="5 4" stroke-width="' + (ph ? 2 : 1) + '"/>';
       b += txt((px0 + px1) / 2, y + 37, 'planta', { c: ph ? Y : MU, a: 'middle', fs: 11, w: ph ? 700 : 400 });
     }
     if (o.dist) {
       var dx = o.distX || (x - bw / 2);
-      b += '<line x1="' + n(dx) + '" y1="2" x2="' + n(dx) + '" y2="' + (y - 18) + '" stroke="' + (on('dist') ? BAD : '#777') + '" stroke-width="' + (on('dist') ? 2.2 : 1.2) + '" marker-end="url(#ah)"/>';
+      b += '<line x1="' + n(dx) + '" y1="2" x2="' + n(dx) + '" y2="' + (y - 18) + '" stroke="' + (on('dist') ? BAD : 'var(--cinza)') + '" stroke-width="' + (on('dist') ? 2.2 : 1.2) + '" marker-end="url(#ah)"/>';
       b += txt(dx + 6, 12, o.dist, { c: on('dist') ? BAD : MU, fs: 11, w: on('dist') ? 700 : 400 });
     }
     var ox = x, end = W - 8;
@@ -200,7 +200,7 @@
       var fx = ox + (end - ox) / 2 - 6, yb = y + 72, hw = 76, hx = (sx + fx) / 2 - hw / 2, hh = on('H');
       b += '<circle cx="' + n(fx) + '" cy="' + y + '" r="3" fill="' + MU + '"/>';
       b += '<polyline class="an-draw" pathLength="1" points="' + n(fx) + ',' + y + ' ' + n(fx) + ',' + yb + ' ' + n(hx + hw + 1) + ',' + yb + '" fill="none" stroke="' + (hh ? Y : MU) + '" stroke-width="1.4" marker-end="url(#ah)"/>';
-      b += '<g class="an-pop"><rect x="' + n(hx) + '" y="' + (yb - 16) + '" width="' + hw + '" height="32" rx="6" fill="' + (hh ? 'rgba(245,197,24,.18)' : '#1b1b1b') + '" stroke="' + (hh ? Y : '#666') + '" stroke-width="' + (hh ? 2.2 : 1.2) + '"/>';
+      b += '<g class="an-pop"><rect x="' + n(hx) + '" y="' + (yb - 16) + '" width="' + hw + '" height="32" rx="6" fill="' + (hh ? 'var(--realce)' : 'var(--faixa)') + '" stroke="' + (hh ? Y : 'var(--cinza)') + '" stroke-width="' + (hh ? 2.2 : 1.2) + '"/>';
       b += txt(hx + hw / 2, yb + 4, o.H, { c: hh ? Y : TX, a: 'middle', fs: 12, w: hh ? 700 : 400 }) + '</g>';
       b += '<polyline class="an-draw" pathLength="1" points="' + n(hx) + ',' + yb + ' ' + sx + ',' + yb + ' ' + sx + ',' + (y + 11) + '" fill="none" stroke="' + (hh ? Y : MU) + '" stroke-width="1.4" marker-end="url(#ah)"/>';
     }
@@ -213,7 +213,7 @@
     b += txt(6, 52, 'R', { c: TX }) + line(6, 60, 60, 60, MU, 1.4) + '<circle cx="60" cy="60" r="3" fill="' + MU + '"/>';
     b += '<polyline points="60,60 60,28 103,28" fill="none" stroke="' + MU + '" stroke-width="1.4" marker-end="url(#ah)"/>';
     b += '<polyline points="60,60 60,92 103,92" fill="none" stroke="' + MU + '" stroke-width="1.4" marker-end="url(#ah)"/>';
-    [[28, a], [92, b2]].forEach(function (q) { b += '<rect x="104" y="' + (q[0] - 15) + '" width="70" height="30" rx="6" fill="#1b1b1b" stroke="#666"/>' + txt(139, q[0] + 4, q[1], { c: TX, a: 'middle' }); });
+    [[28, a], [92, b2]].forEach(function (q) { b += '<rect x="104" y="' + (q[0] - 15) + '" width="70" height="30" rx="6" fill="var(--faixa)" stroke="var(--cinza)"/>' + txt(139, q[0] + 4, q[1], { c: TX, a: 'middle' }); });
     b += '<polyline points="174,28 220,28 220,49" fill="none" stroke="' + MU + '" stroke-width="1.4" marker-end="url(#ah)"/>';
     b += '<polyline points="174,92 220,92 220,71" fill="none" stroke="' + MU + '" stroke-width="1.4" marker-end="url(#ah)"/>';
     b += '<circle cx="220" cy="60" r="10" fill="none" stroke="' + MU + '" stroke-width="1.4"/>' + txt(226, 46, '+', { c: TX, fs: 11 }) + txt(226, 84, sign || '+', { c: TX, fs: 12 });

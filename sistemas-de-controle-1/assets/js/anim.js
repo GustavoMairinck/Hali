@@ -8,7 +8,7 @@
 
   function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
   function svgSig(sv) {
-    return sv.outerHTML.replace(/#[0-9a-fA-F]{3,6}|rgba\([^)]*\)|font-weight="\d+"|stroke-width="[\d.]+"|stroke-dasharray="[\d ]+"|opacity="[\d.]+"|style="[^"]*"/g, '');
+    return sv.outerHTML.replace(/var\(--[\w-]+\)|#[0-9a-fA-F]{3,6}|rgba\([^)]*\)|font-weight="\d+"|stroke-width="[\d.]+"|stroke-dasharray="[\d ]+"|opacity="[\d.]+"|style="[^"]*"/g, '');
   }
   function seqItems(el) {
     var out = [];
@@ -40,7 +40,7 @@
       for (var i = starts.length - 1; i >= 0; i--) { if (starts[i] <= abs + 0.05) { if (abs - starts[i] < 1.4) abs = starts[i] + 0.1; break; } }
       var at = Math.max(last + 0.35, abs - t0); last = at;
       tl.fromTo(e, { autoAlpha: 0, y: 14, filter: 'blur(4px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.5, ease: 'power2.out', clearProps: 'filter' }, at);
-      tl.fromTo(e, { textShadow: '0 0 0px rgba(245,197,24,0)' }, { textShadow: '0 0 18px rgba(245,197,24,.7)', duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut' }, at + 0.2);
+      tl.fromTo(e, { textShadow: '0 0 0px rgba(247,198,0,0)' }, { textShadow: '0 0 18px rgba(247,198,0,.7)', duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut' }, at + 0.2);
     });
     /* 2) gráficos: eixos já presentes; polos e blocos surgem, curvas se desenham com um ponto guia */
     var svgs = Array.prototype.slice.call(el.querySelectorAll('.vsvg')).filter(function (sv) { return !prev.sigs[svgSig(sv)]; });
@@ -56,7 +56,7 @@
         if (e.classList.contains('an-curve') && e.getTotalLength) {
           var len = 0; try { len = e.getTotalLength(); } catch (x) { len = 0; }
           if (!len) return;
-          var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'), col = e.getAttribute('stroke') || '#f5c518';
+          var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'), col = e.getAttribute('stroke') || 'var(--curva)';
           dot.setAttribute('r', '4.5'); dot.setAttribute('fill', col); dot.setAttribute('class', 'an-tracer'); dot.style.opacity = '0';
           e.parentNode.appendChild(dot);
           var pr = { p: 0 };
@@ -70,7 +70,7 @@
     });
     /* 3) tabela de Routh nova: linhas novas acendem */
     el.querySelectorAll('.routh tr.on').forEach(function (r) {
-      tl.fromTo(r, { backgroundColor: 'rgba(245,197,24,.35)' }, { backgroundColor: 'rgba(245,197,24,0)', duration: 1.2, clearProps: 'backgroundColor' }, 0.2);
+      tl.fromTo(r, { backgroundColor: 'rgba(247,198,0,.35)' }, { backgroundColor: 'rgba(247,198,0,0)', duration: 1.2, clearProps: 'backgroundColor' }, 0.2);
     });
     tl.set({}, {}, Math.max(W, 0.1)); /* garante duração mínima */
     return tl;

@@ -1,7 +1,7 @@
 /* ===== Gráficos das paradas =====
    .graf[data-g]  = gráfico fixo    .lab[data-lab] = gráfico com controles deslizantes */
 (function(){
-  const C={y:'#f5c518',r:'#ff6b6b',g:'#5fd38d',b:'#5aa9ff',m:'#8a8a8a'};
+  const C={y:'var(--curva)',r:'var(--errado)',g:'var(--certo)',b:'var(--azul)',m:'var(--cinza)'};
   const fmt=(x,d=2)=>{if(!isFinite(x))return '∞';return (+x.toFixed(d)).toString().replace('-','−').replace('.',',');};
   const amostra=(f,T,n=400)=>Array.from({length:n+1},(_,i)=>[i/n*T,f(i/n*T)]);
 
@@ -12,13 +12,13 @@
     const passo=v=>{const p=Math.pow(10,Math.floor(Math.log10(v)));return [0.2,0.5,1,2].map(k=>k*p).find(k=>v/k<=6.01);};
     let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt||'gráfico no tempo'}">`;
     const py=passo(y1-y0),px=passo(T);
-    for(let v=Math.ceil(y0/py)*py;v<=y1+1e-9;v+=py) s+=`<line x1="${l}" y1="${Y(v)}" x2="${W-r}" y2="${Y(v)}" stroke="${Math.abs(v)<1e-9?'#666':'#292929'}"/><text x="${l-6}" y="${Y(v)+4}" fill="#8a8a8a" font-size="12" text-anchor="end">${fmt(v)}</text>`;
-    for(let v=0;v<=T*0.93;v+=px) s+=`<text x="${X(v)}" y="${H-14}" fill="#8a8a8a" font-size="12" text-anchor="middle">${fmt(v)}</text>`;
-    s+=`<text x="${W-r}" y="${H-14}" fill="#8a8a8a" font-size="12" text-anchor="end">${o.xl||'t (s)'}</text>`;
+    for(let v=Math.ceil(y0/py)*py;v<=y1+1e-9;v+=py) s+=`<line x1="${l}" y1="${Y(v)}" x2="${W-r}" y2="${Y(v)}" stroke="${Math.abs(v)<1e-9?'var(--cinza)':'var(--traco-leve)'}"/><text x="${l-6}" y="${Y(v)+4}" fill="var(--apoio)" font-size="12" text-anchor="end">${fmt(v)}</text>`;
+    for(let v=0;v<=T*0.93;v+=px) s+=`<text x="${X(v)}" y="${H-14}" fill="var(--apoio)" font-size="12" text-anchor="middle">${fmt(v)}</text>`;
+    s+=`<text x="${W-r}" y="${H-14}" fill="var(--apoio)" font-size="12" text-anchor="end">${o.xl||'t (s)'}</text>`;
     const id='c'+Math.random().toString(36).slice(2);
     s+=`<clipPath id="${id}"><rect x="${l}" y="${t-4}" width="${W-l-r}" height="${H-t-b+8}"/></clipPath><g clip-path="url(#${id})">`;
-    o.linhas.forEach(L=>{L.p=L.p||amostra(L.f,T);s+=`<path d="${L.p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(Math.max(y0-9,Math.min(y1+9,q[1]))).toFixed(1)).join('')}" fill="none" stroke="${L.c}" stroke-width="2.5"${L.dash?' stroke-dasharray="6 5"':''}/>`;});
-    s+='</g>'+(o.extra?o.extra(X,Y):'')+`<line class="mira" x1="0" x2="0" y1="${t}" y2="${H-b}" stroke="#aaa" stroke-dasharray="3 3" visibility="hidden"/></svg>`;
+    o.linhas.forEach(L=>{L.p=L.p||amostra(L.f,T);s+=`<path d="${L.p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(Math.max(y0-9,Math.min(y1+9,q[1]))).toFixed(1)).join('')}" fill="none" stroke="${L.c}" stroke-width="3"${L.dash?' stroke-dasharray="6 5"':''}/>`;});
+    s+='</g>'+(o.extra?o.extra(X,Y):'')+`<line class="mira" x1="0" x2="0" y1="${t}" y2="${H-b}" stroke="var(--apoio)" stroke-dasharray="3 3" visibility="hidden"/></svg>`;
     const leg=o.linhas.length>1||o.legenda?`<div class="cleg">${o.linhas.map(L=>`<span><i style="background:${L.c}"></i>${L.nome}</span>`).join('')}</div>`:'';
     return s+leg+'<div class="gtip" aria-hidden="true"></div>';
   }
@@ -37,7 +37,7 @@
     svg.addEventListener('pointermove',mostra);svg.addEventListener('pointerdown',mostra);svg.addEventListener('pointerleave',some);
   }
   const poe=(el,o)=>{el.innerHTML=plot(o);mira(el,o);};
-  const txt=(x,y,s,c,a)=>`<text x="${x}" y="${y}" fill="${c||'#ececec'}" font-size="12" text-anchor="${a||'start'}" paint-order="stroke" stroke="#161616" stroke-width="4">${s}</text>`;
+  const txt=(x,y,s,c,a)=>`<text x="${x}" y="${y}" fill="${c||'var(--texto)'}" font-size="12" text-anchor="${a||'start'}" paint-order="stroke" stroke="var(--cartao)" stroke-width="4">${s}</text>`;
 
   // 2ª ordem padrão: resposta ao degrau e a derivada dela
   function deg2(z,w){
@@ -67,7 +67,7 @@
   const G={
     subida(){ // carro numa subida: simulação simples, massa com atrito
       const sim=fechada=>{let v=100,I=0,p=[],h=0.1;for(let t=0;t<=80;t+=h){p.push([t,v]);const e=100-v,u=100+(fechada?4*e+0.6*I:0);if(fechada)I+=e*h;v+=h*(u-v-(t>=20?15:0))/10;}return p;};
-      return {T:80,y:[80,105],linhas:[{p:sim(false),c:C.r,nome:'malha aberta'},{p:sim(true),c:C.g,nome:'malha fechada'}],extra:(X,Y)=>`<line x1="${X(20)}" x2="${X(20)}" y1="${Y(105)}" y2="${Y(80)}" stroke="#666" stroke-dasharray="4 4"/>`+txt(X(20)+6,Y(81.5),'começa a subida','#a9a9a9'),alt:'velocidade do carro numa subida'};
+      return {T:80,y:[80,105],linhas:[{p:sim(false),c:C.r,nome:'malha aberta'},{p:sim(true),c:C.g,nome:'malha fechada'}],extra:(X,Y)=>`<line x1="${X(20)}" x2="${X(20)}" y1="${Y(105)}" y2="${Y(80)}" stroke="var(--cinza)" stroke-dasharray="4 4"/>`+txt(X(20)+6,Y(81.5),'começa a subida','var(--apoio)'),alt:'velocidade do carro numa subida'};
     },
     fracoes(){return {T:1.4,y:[0,1.1],linhas:[{f:t=>0.4+0.6*Math.exp(-5*t),c:C.y,nome:'c(t) = soma'},{f:()=>0.4,c:C.b,nome:'forçada: 0,4',dash:1},{f:t=>0.6*Math.exp(-5*t),c:C.r,nome:'natural: 0,6·e⁻⁵ᵗ',dash:1}]};},
     sinais(){return {T:3,y:[0,3],linhas:[{f:()=>1,c:C.y,nome:'degrau: 1'},{f:t=>t,c:C.g,nome:'rampa: t'},{f:t=>t*t/2,c:C.b,nome:'parábola: t²/2'}]};},
@@ -79,13 +79,13 @@
     reacao(){ // (1−e⁻ᵗ)³ com a tangente no ponto de inflexão
       const m=4/9,ti=Math.log(3),yi=8/27,L=ti-yi/m,Tt=1/m;
       return {T:7,y:[0,1.1],linhas:[{f:t=>Math.pow(1-Math.exp(-t),3),c:C.y,nome:'saída em malha aberta'},{p:[[L,0],[L+Tt,1]],c:C.b,nome:'tangente',dash:1}],semMira:1,
-        extra:(X,Y)=>`<circle cx="${X(ti)}" cy="${Y(yi)}" r="5" fill="${C.b}" stroke="#161616" stroke-width="2"/>`+txt(X(ti)+10,Y(yi)+12,'inflexão')+
-        `<line x1="${X(L+Tt)}" x2="${X(L+Tt)}" y1="${Y(1)}" y2="${Y(0)}" stroke="#666" stroke-dasharray="4 4"/><line x1="${X(0)}" x2="${X(L)}" y1="${Y(0.05)}" y2="${Y(0.05)}" stroke="${C.r}" stroke-width="4"/><line x1="${X(L)}" x2="${X(L+Tt)}" y1="${Y(0.05)}" y2="${Y(0.05)}" stroke="${C.g}" stroke-width="4"/>`+
+        extra:(X,Y)=>`<circle cx="${X(ti)}" cy="${Y(yi)}" r="5" fill="${C.b}" stroke="var(--cartao)" stroke-width="2"/>`+txt(X(ti)+10,Y(yi)+12,'inflexão')+
+        `<line x1="${X(L+Tt)}" x2="${X(L+Tt)}" y1="${Y(1)}" y2="${Y(0)}" stroke="var(--cinza)" stroke-dasharray="4 4"/><line x1="${X(0)}" x2="${X(L)}" y1="${Y(0.05)}" y2="${Y(0.05)}" stroke="${C.r}" stroke-width="4"/><line x1="${X(L)}" x2="${X(L+Tt)}" y1="${Y(0.05)}" y2="${Y(0.05)}" stroke="${C.g}" stroke-width="4"/>`+
         txt(X(L/2),Y(0.09),'L',null,'middle')+txt(X(L+Tt/2+0.5),Y(0.09),'T',null,'middle')};
     },
     critico(){return {T:10,y:[-0.5,2.5],linhas:[{p:malha(5,0,0,10),c:C.g,nome:'Kp = 5: morre'},{p:malha(10,0,0,10),c:C.y,nome:'Kp = 10: não para (Ku)'},{p:malha(11.5,0,0,10),c:C.r,nome:'Kp = 11,5: cresce'}]};},
-    acoes(){return {T:10,y:[0,1.8],linhas:[{p:malha(4,0,0,10),c:C.b,nome:'P'},{p:malha(4,2.5,0,10),c:C.r,nome:'PI'},{p:malha(4,2.5,2,10),c:C.g,nome:'PID'}],extra:(X,Y)=>`<line x1="${X(0)}" x2="${X(10)}" y1="${Y(1)}" y2="${Y(1)}" stroke="#888" stroke-dasharray="4 4"/>`};},
-    ajuste(){return {T:8,y:[0,1.8],linhas:[{p:malha(6,6/0.947,6*0.237,8),c:C.r,nome:'ZN puro'},{p:malha(4,3,2,8),c:C.g,nome:'depois do ajuste fino'}],extra:(X,Y)=>`<line x1="${X(0)}" x2="${X(8)}" y1="${Y(1)}" y2="${Y(1)}" stroke="#888" stroke-dasharray="4 4"/>`};},
+    acoes(){return {T:10,y:[0,1.8],linhas:[{p:malha(4,0,0,10),c:C.b,nome:'P'},{p:malha(4,2.5,0,10),c:C.r,nome:'PI'},{p:malha(4,2.5,2,10),c:C.g,nome:'PID'}],extra:(X,Y)=>`<line x1="${X(0)}" x2="${X(10)}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--cinza)" stroke-dasharray="4 4"/>`};},
+    ajuste(){return {T:8,y:[0,1.8],linhas:[{p:malha(6,6/0.947,6*0.237,8),c:C.r,nome:'ZN puro'},{p:malha(4,3,2,8),c:C.g,nome:'depois do ajuste fino'}],extra:(X,Y)=>`<line x1="${X(0)}" x2="${X(8)}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--cinza)" stroke-dasharray="4 4"/>`};},
     satelite(){return {T:8,y:[0,2.1],linhas:[{f:t=>1-Math.cos(2*t),c:C.r,nome:'só P'},{f:t=>{const c=deg2(0.5,2),d=imp2(0.5,2);return c(t)+d(t)*0.5;},c:C.g,nome:'PD'}]};}
   };
   document.querySelectorAll('.graf').forEach(el=>{const o=G[el.dataset.g]();if(o.semMira)el.innerHTML=plot(o);else poe(el,o);});
@@ -95,7 +95,7 @@
   const labPid=(quais)=>({c:quais.map(k=>PID[k]),d(v){
     const kp=v.kp||0,ki=v.ki||0,kd=v.kd||0,T=12,p=malha(kp,ki,kd,T),f=folga(kp,ki,kd),est=f>1e-6,marg=Math.abs(f)<=1e-6;
     const fim=ki>0?1:kp/(1+kp),pico=Math.max(...p.map(q=>q[1])),up=fim>0?Math.max(0,(pico/fim-1)*100):0;
-    return {o:{T,y:[0,2],linhas:[{p,c:est?C.y:C.r,nome:'saída'}],extra:(X,Y)=>`<line x1="${X(0)}" x2="${X(T)}" y1="${Y(1)}" y2="${Y(1)}" stroke="#888" stroke-dasharray="4 4"/>`+txt(X(T)-4,Y(1)-6,'referência = 1','#a9a9a9','end')},
+    return {o:{T,y:[0,2],linhas:[{p,c:est?C.y:C.r,nome:'saída'}],extra:(X,Y)=>`<line x1="${X(0)}" x2="${X(T)}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--cinza)" stroke-dasharray="4 4"/>`+txt(X(T)-4,Y(1)-6,'referência = 1','var(--apoio)','end')},
       l:[['Situação',est?'estável':marg?'no limite: oscila sem parar':'instável',est?'g':marg?'y':'r'],['Valor final',est?fmt(fim):'não existe'],['Erro que sobra',est?fmt(1-fim):'não existe'],['Sobressinal',est?fmt(up,0)+'%':'não existe']]};
   }});
   const LAB={

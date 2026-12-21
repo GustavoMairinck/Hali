@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hali · Controle do zero para a final</title>
 <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="final.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/arte/icone.svg">
+<link rel="stylesheet" href="../../assets/hali.css?v=1">
+<script src="../../assets/hali.js?v=1"></script>
+<link rel="stylesheet" href="final.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 <header class="top">
-  <a class="brand" href="../../" title="Hali — todas as disciplinas">Hali</a>
+  <a class="brand" href="../../" title="Hali — todas as disciplinas"><img src="../../assets/arte/logo.svg" alt="Hali"></a>
   <a class="back" href="../">Sistemas de Controle I</a>
+  <div class="seg" role="group" aria-label="Tema"><button type="button" data-tema="light">Claro</button><button type="button" data-tema="dark">Escuro</button></div>
   <nav id="nav" aria-label="Seções">
     <a href="#paradas">Paradas</a><a href="#prova1">Prova 1</a><a href="#prova">Prova 2</a><a href="#cai">O que cai</a><a href="#receitas">Receitas</a><a href="#treino">Treino</a><a href="#cola">Resumo</a>
   </nav>
@@ -20,9 +24,14 @@
 <main id="main" tabindex="-1">
 
 <section class="hero">
-  <p class="tag">Prova final · Sistemas de Controle I</p>
-  <h1>Controle do zero, seguindo as Provas 1 e 2</h1>
-  <p class="lead">São 23 paradas, uma para cada assunto: analogia, passo a passo, exemplo com números, uso na vida real e uma parte para aprofundar. Depois: as duas provas resolvidas, o painel do que cai, as receitas e o treino.</p>
+  <div class="capa">
+    <div>
+      <p class="tag">Prova final · Sistemas de Controle I</p>
+      <h1>Controle do zero, seguindo as Provas 1 e 2</h1>
+      <p class="lead">São 23 paradas, uma para cada assunto: analogia, passo a passo, exemplo com números, uso na vida real e uma parte para aprofundar. Depois: as duas provas resolvidas, o painel do que cai, as receitas e o treino.</p>
+    </div>
+    <img src="../../assets/arte/janela.svg" alt="">
+  </div>
   <div class="legend">
     <span><i class="dot red"></i> polo (raiz de baixo), desenhado como ✕</span>
     <span><i class="dot blue"></i> zero (raiz de cima), desenhado como ○</span>
@@ -2107,7 +2116,7 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
 
 <script src="../assets/vendor/katex/katex.min.js"></script>
 <script src="../assets/vendor/katex/auto-render.min.js"></script>
-<script src="graficos.js"></script>
-<script src="final.js"></script>
+<script src="graficos.js?v=2"></script>
+<script src="final.js?v=2"></script>
 </body>
 </html>
