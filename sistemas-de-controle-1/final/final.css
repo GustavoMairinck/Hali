@@ -124,6 +124,8 @@ table.t.routh{width:auto;min-width:260px}
 .alts li{display:flex;gap:14px;align-items:center;min-width:0}
 
 .q>.alts li{background:var(--cartao);border:2px solid var(--traco);border-radius:var(--raio-p);padding:9px 14px 9px 10px}
+/* contas dentro das alternativas */
+.alts .katex{font-size:1.35em}
 /* selo "quantas vezes caiu" */
 .caiu{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 12px;font-size:14px}
 .caiu>b{background:var(--vermelhao);color:var(--osso);border-radius:99px;padding:3px 13px}
