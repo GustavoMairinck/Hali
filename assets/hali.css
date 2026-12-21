@@ -1,0 +1,85 @@
+/* Design system do Hali: tokens, letras, topo, títulos, botões e capa.
+   Todas as páginas carregam este arquivo antes do CSS próprio. */
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fontes/atkinson.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fontes/atkinson-negrito.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fontes/atkinson-italico.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Grenze Gotisch";src:url(fontes/grenze-gotisch.woff2) format("woff2");font-weight:500 800;font-display:swap}
+@font-face{font-family:"Jacquard 24";src:url(fontes/jacquard-24.woff2) format("woff2");font-display:swap}
+:root{
+  color-scheme:light dark;
+  /* pigmentos: fixos nos dois temas */
+  --amarelo:#F7C600;--nanquim:#14100B;--vermelhao:#C4121F;--osso:#FFF6DF;--azinhavre:#0E5E58;
+  /* papéis: mudam com o tema */
+  --campo:light-dark(#E6BA35,#CDA01C);
+  --campo-hover:light-dark(#D3A620,#33291C);
+  --lateral:light-dark(#E6BA35,#1C1712);
+  --lateral-texto:light-dark(#14100B,#F5ECD6);
+  --pagina:light-dark(#F1E7CF,#100D0A);
+  --cartao:light-dark(#F9F2E1,#1C1712);
+  --faixa:light-dark(#E7D9B2,#2B2319);
+  --texto:light-dark(#14100B,#F5ECD6);
+  --apoio:light-dark(#51462F,#C2B499);
+  --traco:light-dark(#14100B,#8C7A58);
+  --traco-leve:light-dark(#CBB98C,#43382A);
+  --acao:light-dark(#14100B,#F7C600);
+  --acao-texto:light-dark(#F7C600,#14100B);
+  --certo:light-dark(#0E5E58,#74D3C6);
+  --errado:light-dark(#B00F1C,#FF8175);
+  /* só para o conteúdo: zeros em azul, e "a curva amarela" dos gráficos */
+  --azul:light-dark(#1D5FB4,#7DB7FF);
+  --ouro:light-dark(#7D5500,#F7C600);
+  --curva:light-dark(#B57F00,#F7C600);
+  --cinza:light-dark(#857650,#8C7A58);
+  --roxo:light-dark(#7A3E9D,#C79BE6);
+  --ogiva-fundo:light-dark(#14100B,#3A2E1C);
+  --realce:light-dark(rgb(247 198 0/.28),rgb(247 198 0/.14));
+  /* cantos */
+  --raio:18px;--raio-p:12px;--folha:26px 10px 26px 10px;
+  --ogiva:path("M15 1Q18 -1 21 1C30 7 36 13 36 21V32Q36 40 28 40H8Q0 40 0 32V21C0 13 6 7 15 1Z");
+  /* letra */
+  --gotica:"Grenze Gotisch","Pirata One",serif;
+  --numeral:"Jacquard 24","Grenze Gotisch",serif;
+  --leitura:"Atkinson Hyperlegible",Verdana,sans-serif;
+  --g:max(16px,2.5vw);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pagina);color:var(--texto);font:17px/1.6 var(--leitura);overflow-x:clip}
+h1,h2{font-family:var(--gotica);font-weight:700;line-height:1.05;text-wrap:balance}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--errado)}
+button{font:inherit;color:inherit;cursor:pointer}
+code,pre{font-family:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+:focus-visible{outline:3px solid var(--errado);outline-offset:3px;border-radius:var(--raio-p)}
+main:focus,main:focus-visible{outline:0}
+::selection{background:var(--amarelo);color:var(--nanquim)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:var(--amarelo);color:var(--nanquim);padding:6px 10px;z-index:9}
+
+/* topo: barra de nanquim e, embaixo, as abas */
+.top{position:sticky;top:-60px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;padding:0 var(--g);background:var(--nanquim);color:var(--osso)}
+.brand{display:flex;align-items:center;height:60px;margin-right:auto}
+.brand img{height:44px;width:95px;display:block}
+.top :focus-visible{outline-color:var(--osso);outline-offset:-3px}
+.back{color:var(--osso);font-size:15px}
+.back:hover{color:var(--amarelo)}
+.seg{display:flex;border:2px solid #6B5C3F;border-radius:var(--raio-p);overflow:hidden}
+.seg button{min-height:40px;padding:0 13px;background:none;border:0;color:var(--osso);font-size:15px}
+.seg button:not([aria-pressed=true]):hover{background:var(--vermelhao)}
+.seg [aria-pressed=true]{background:var(--amarelo);color:var(--nanquim);font-weight:700}
+#nav{order:9;flex:0 0 calc(100% + 2*var(--g));margin:0 calc(-1*var(--g));padding:4px var(--g) 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--lateral);color:var(--lateral-texto);border-bottom:3px solid var(--nanquim)}
+#nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 16px;text-decoration:none;font-weight:700;font-size:16px;border-radius:var(--raio-p) var(--raio-p) 0 0;color:inherit}
+#nav a:hover{background:var(--campo-hover)}
+#nav a.on{background:var(--acao);color:var(--acao-texto)}
+
+/* capa: campo amarelo com ilustração */
+.capa{position:relative;overflow:hidden;background:var(--campo);color:var(--nanquim)}
+.capa a:hover{color:inherit}
+
+/* selo em ogiva para letras e números */
+.og,.card .n,.trail b,.alts li>b{flex:none;display:inline-block;width:36px;height:40px;clip-path:var(--ogiva);background:var(--ogiva-fundo);color:var(--amarelo);font:400 30px/45px var(--numeral);text-align:center;letter-spacing:-.5px}
+
+.foot{color:var(--apoio);font-size:14px;border-top:1px solid var(--traco-leve)}
+@media (max-width:560px){.top{column-gap:10px}.back{font-size:14px;line-height:1.2;max-width:110px}.brand img{height:36px;width:78px}.seg button{padding:0 9px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{:root{color-scheme:light!important}.top{display:none}}

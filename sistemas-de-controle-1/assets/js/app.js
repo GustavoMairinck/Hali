@@ -156,7 +156,7 @@
     var lastT = st.last && byId[st.last];
     var hist = Object.keys(st.hist).length;
     var html = '<h1>' + esc(D.disciplina) + '</h1><p class="lead">' + esc(D.professor) + '</p>';
-    html += '<div class="card"><div class="row" style="justify-content:space-between;margin:0"><b>Progresso geral</b><span>' + pct + '%</span></div><div class="progress" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div style="width:' + pct + '%"></div></div>';
+    html += '<div class="card prog"><div class="progress" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso geral">' + window.HaliOlho.progresso(d / n) + '</div><div><b>Progresso geral</b><span class="pct">' + pct + '%</span></div>';
     html += '<div class="stat"><div><b>' + n + '</b><span>tópicos</span></div><div><b>' + d + '</b><span>concluídos</span></div><div><b>' + hist + '</b><span>questões tentadas</span></div></div></div>';
     if (nx) html += '<div class="card"><p class="muted" style="margin:0">Próximo tópico recomendado</p><h2 style="margin:4px 0 6px">' + esc(tt(nx)) + '</h2><p class="muted">' + impChip(nx) + ' <span class="chip">⏱ ' + nx.tempo + '</span> <span class="chip">' + nx.dificuldade + '</span></p><div class="row"><a class="btn primary" href="#topico-' + nx.id + '">Começar agora</a>' + (lastT && lastT.id !== nx.id ? '<a class="btn" href="#topico-' + lastT.id + '">Voltar ao tópico ' + lastT.id + ' (onde parei)</a>' : '') + '</div></div>';
     else html += '<div class="card"><h2 style="margin-top:0">Todos os tópicos concluídos ✓</h2><p>Próximo passo: fazer o <a href="#simulado">simulado</a>.</p></div>';
@@ -164,7 +164,6 @@
       '<a class="tile" href="#audios"><b>Áudios</b><span>18 episódios curtos, um por tópico</span></a>' +
       '<a class="tile" href="#exercicios"><b>Banco de questões</b><span>' + D.questoes.length + ' questões com gabarito comentado</span></a>' +
       '<a class="tile" href="#simulado"><b>Simulado</b><span>10 questões, correção e diagnóstico</span></a>' +
-      '<a class="tile" href="#folha"><b>Folha A4</b><span>modelo frente e verso para copiar à mão</span></a>' +
       '<a class="tile" href="#revisao"><b>Revisão</b><span>fórmulas, flashcards, dificuldades</span></a>' +
       '<a class="tile" href="#mapa"><b>Mapa de aprendizagem</b><span>ordem e dependências</span></a></div>';
     html += '<h2>Foco provável da prova do 2º bimestre</h2><p class="muted">Hipótese baseada na lista de 20/11 (ver "Sobre").</p><div class="row">' + ['13','14','15','16','17','18'].map(function (i) { return '<a class="chip y" href="#topico-' + i + '">' + esc(tt(byId[i])) + (st.done[i] ? ' ✓' : '') + '</a>'; }).join('') + '</div>';
@@ -222,7 +221,7 @@
     var c = '<div class="q" id="q-' + q.id + '"><div class="head"><span class="chip y">Tópico ' + q.topico + '</span><span class="chip">' + LV[q.nivel] + '</span><span class="chip">' + esc(q.formato) + '</span>' + (st.hist[q.id] ? '<span class="chip">' + (st.hist[q.id].ok ? 'último: acertou' : 'último: errou') + '</span>' : '') + '</div>';
     c += '<div>' + q.enunciado + '</div>';
     if (q.imagem) c += '<p><img src="' + q.imagem + '" alt="Gráfico da questão ' + q.id + '"></p>';
-    if (q.tipo === 'mc') c += '<div class="opts">' + q.alternativas.map(function (a, j) { return '<label><input type="radio" name="' + mode + q.id + '" value="' + j + '"><span><b>' + L[j] + ')</b> ' + a + '</span></label>'; }).join('') + '</div>';
+    if (q.tipo === 'mc') c += '<div class="opts">' + q.alternativas.map(function (a, j) { return '<label><input type="radio" name="' + mode + q.id + '" value="' + j + '"><b class="og">' + L[j] + '</b><span class="tx">' + a + '</span><i class="ey">' + window.HaliOlho.resposta() + '</i></label>'; }).join('') + '</div>';
     if (q.tipo === 'num') c += '<div class="row"><label>Resposta: <input type="text" inputmode="decimal" id="' + mode + 'n-' + q.id + '" size="10" placeholder="ex.: 0,5"></label></div>';
     if (q.tipo === 'open') c += '<textarea id="' + mode + 't-' + q.id + '" placeholder="Rascunho da sua resposta (não é corrigido automaticamente)"></textarea>';
     if (mode === 'ex') c += '<div class="row"><button class="btn primary" data-check="' + q.id + '">' + (q.tipo === 'open' ? 'Ver gabarito' : 'Verificar') + '</button></div><div class="out"></div>';
@@ -359,12 +358,6 @@
     rv.innerHTML = '<p>Tópicos com questões erradas (último resultado), do mais crítico ao menos:</p>' + ks.map(function (k) { return '<div class="card"><b>' + esc(tt(byId[k])) + '</b> — ' + per[k] + ' questão(ões) para refazer<div class="row"><a class="btn primary" href="#topico-' + k + '">Rever o tópico</a><a class="btn" href="#exercicios-' + k + '">Refazer questões</a></div></div>'; }).join('');
   }
 
-  /* ---------- FOLHA ---------- */
-  function folha() {
-    var html = '<h1>Folha de consulta A4 (frente e verso)</h1><p class="lead">Modelo para copiar à mão: frente = base e resposta no tempo; verso = estabilidade, erro e PID.</p>' + (D.pdf ? '<div class="row"><a class="btn primary" href="folha-a4/consulta-prova.pdf" download>Baixar PDF modelo (2 páginas)</a><a class="btn" href="folha-a4/consulta-prova.html" target="_blank" rel="noopener">Abrir versão para imprimir</a></div><p class="note">Imprima em 100% (sem "ajustar à página").</p>' : '<p class="note">Para imprimir, use o PDF da pasta <b>folha-a4</b> do pacote .zip (imprima em 100%, sem "ajustar à página").</p>') + '<iframe class="folha-frame" src="folha-a4/consulta-prova.html" title="Folha de consulta A4"></iframe><h2>Por que este conteúdo</h2>' + D.justificativa;
-    h(html);
-  }
-
   /* ---------- SOBRE ---------- */
   function sobre() {
     h('<h1>Sobre este material</h1><div class="tabs"><a class="btn ghost" href="#rel">Relatório</a><a class="btn ghost" href="#est">Estilo do professor</a><a class="btn ghost" href="#ref">Referências</a></div><section id="rel" class="card">' + D.relatorio + '</section><section id="est" class="card">' + D.estilo + '</section><section id="ref" class="card">' + D.bibliografia + '</section>');
@@ -386,7 +379,6 @@
     if (r === 'exercicios') return exercicios(p[1]);
     if (r === 'simulado') return simulado();
     if (r === 'revisao') return revisao(p[1]);
-    if (r === 'folha') return folha();
     if (r === 'sobre') return sobre();
     return painel();
   }
