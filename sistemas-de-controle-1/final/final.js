@@ -30,6 +30,8 @@
     renderMathInElement(document.body,{
       delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
       macros:{'\\pr':'\\htmlClass{red}{#1}','\\zb':'\\htmlClass{blue}{#1}'},
+      // fração no meio do texto sai no tamanho cheio, não encolhida
+      preProcess:function(m){return '\\displaystyle '+m;},
       throwOnError:false,
       strict:false,
       trust:function(c){return c.command==='\\htmlClass';} // só as classes de cor dos polos e zeros
