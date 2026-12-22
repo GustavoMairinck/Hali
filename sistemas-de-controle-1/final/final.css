@@ -178,3 +178,51 @@ table.t.routh{width:auto;min-width:260px}
 .calor td:not(.c0):not(:first-child){font-weight:700}
 .atento{min-width:640px}
 .check{list-style:"☐  ";}
+/* uma tela por vez: um passo visível, os outros esperam */
+mark{background:var(--amarelo);color:var(--nanquim);border-radius:6px;padding:0 7px;font-weight:700}
+.umpor.um{display:block;max-width:820px}
+.umpor.um>.card:not(.on){display:none}
+.umpor.um>.card{min-height:210px;font-size:18px}
+.umctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:820px;margin:0 0 22px;padding:10px 0}
+.umctl span{font-size:15px;color:var(--apoio);margin-right:auto}
+.bt{min-height:48px;padding:8px 20px;border:2px solid var(--traco);border-radius:var(--folha);background:var(--cartao);color:var(--texto);font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.bt.vai{background:var(--acao);border-color:var(--acao);color:var(--acao-texto)}
+.bt:hover:not(:disabled){background:var(--vermelhao);border-color:var(--vermelhao);color:var(--osso)}
+.bt:disabled{opacity:.4;cursor:default}
+.umctl .todos{flex-basis:100%;text-align:left;background:none;border:0;padding:6px 0;min-height:32px;font-size:15px;color:var(--apoio);text-decoration:underline;text-underline-offset:4px}
+.usa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:16px}
+.usa>b{color:var(--apoio);font-weight:400}
+.usa>span{background:var(--faixa);border-radius:var(--raio-p);padding:4px 12px}
+.anote{border-left:4px solid var(--certo);padding:4px 0 4px 12px;margin:12px 0 0}
+/* pergunta curta com resposta na hora */
+.chk{border-top:1px solid var(--traco-leve);margin-top:14px;padding-top:12px}
+.chk>p:first-child{font-weight:700}
+.ops{display:grid;gap:8px;max-width:420px}
+.ops button{min-height:48px;text-align:left;padding:8px 16px;border:2px solid var(--traco);border-radius:var(--raio-p);background:var(--cartao);color:var(--texto)}
+.ops button:hover:not(:disabled){background:var(--campo);color:var(--nanquim)}
+.ops button:disabled{cursor:default}
+.ops .certa{border-color:var(--certo);color:var(--certo);font-weight:700}.ops .certa::after{content:" ✓"}
+.ops .errada{border-color:var(--errado);color:var(--errado)}.ops .errada::after{content:" ✕"}
+.porque{margin:12px 0 0}
+.js .chk:not(.feita)>.porque{display:none}
+/* receita G: cada parte abre sozinha */
+.rparte{scroll-margin-top:70px;border:2px solid var(--traco);border-radius:var(--raio);margin:0 0 12px;padding:0 18px}
+.rparte>summary{cursor:pointer;list-style:none;padding:14px 34px 14px 0;position:relative}
+.rparte>summary::-webkit-details-marker{display:none}
+.rparte>summary::after{content:"";position:absolute;right:6px;top:22px;width:11px;height:11px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.rparte[open]>summary::after{transform:rotate(225deg);top:28px}
+.rparte>summary span{display:block;font:700 26px/1.15 var(--gotica)}
+.rparte>summary small{display:block;color:var(--apoio);font-size:15px;margin-top:3px}
+.rparte>summary:hover span{color:var(--errado)}
+.rparte[open]>summary{border-bottom:2px solid var(--traco-leve);margin-bottom:16px}
+@media (max-width:560px){.recipe{padding:12px}.rparte{padding:0 10px}.umpor .card.step{padding:14px}.umpor .card.step>.n{position:static;float:left;margin:-4px 12px 6px 0}.umpor .card.step>h3+*{clear:left}.umpor .katex-display>.katex{font-size:1.1em}.umctl span{flex-basis:100%}.umctl .bt{flex:1;justify-content:center}}
+/* baralho das conceituais */
+.baralho{max-width:820px}
+.pilhas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pilhas button{min-height:44px;padding:5px 14px;border-radius:var(--raio-p);border:2px solid var(--traco-leve);background:var(--cartao);color:var(--texto);font-size:16px;font-weight:700}
+.pilhas button:hover,.pilhas [aria-pressed=true]{background:var(--acao);border-color:var(--acao);color:var(--acao-texto)}
+.js .baralho>.chk{display:none}
+.mesa{background:var(--cartao);border:2px solid var(--traco);border-radius:var(--raio);padding:18px 20px;min-height:300px}
+.mesa .chk{border:0;margin:0;padding:0}.mesa .chk>p:first-child{font-size:21px;line-height:1.4}
+.mesa>small{display:block;color:var(--apoio);font-size:15px;margin-bottom:8px}.mesa .bt{margin-top:14px}
+@media print{.umpor.um>.card:not(.on){display:block}.umctl,.pilhas{display:none}}

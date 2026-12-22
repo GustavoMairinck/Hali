@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="../../assets/arte/icone.svg">
 <link rel="stylesheet" href="../../assets/hali.css?v=1">
 <script src="../../assets/hali.js?v=1"></script>
-<link rel="stylesheet" href="final.css?v=3">
+<link rel="stylesheet" href="final.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -521,18 +521,18 @@
     <p class="goto">Na prova: <a href="#b3">P2·Q3</a> e <a href="#b10">P2·Q10</a>. Passo a passo: <a href="#rd">Receita D</a>.</p>
   </article>
   <!-- PARADA 18 -->
-  <article id="p18" class="parada" data-bloco="Controladores" data-nome="Ação proporcional (P): olha o presente">
+  <article id="p18" class="parada" data-umpor data-bloco="Controladores" data-nome="Ação proporcional (P): olha o presente">
     <p class="kicker">Parada 18 · cai em P2·Q6 e P2·Q10</p>
     <h3 class="ptitle">Ação proporcional (P): olha o presente</h3>
-    <div class="card analogy"><h3>Analogia: elástico</h3><p>Imagine um elástico puxando o carro para o centro da faixa. <b>Quanto mais longe, mais força.</b> Longe o dobro, puxa o dobro. No centro, a força é zero.</p></div>
+    <div class="card analogy"><h3>Analogia: elástico</h3><p>Imagine um elástico puxando o carro para o centro da faixa. <b>Quanto mais longe, mais força.</b> Longe o dobro, puxa o dobro. No centro, a força é zero.</p><p>Palavra para guardar: P é a <mark>força</mark>.</p></div>
     <h4 class="rpart">Passo a passo</h4>
     <div class="card step"><span class="n">1</span><h3>A conta</h3>$$u(t) = K_p\cdot e(t) \qquad C(s) = K_p$$<p>Ex.: $K_p = 3$ e erro de 20% dão ação de $3\cdot20 = 60\%$.</p></div>
     <div class="card step"><span class="n">2</span><h3>Aumentar K<sub>p</sub></h3><ul class="clean"><li>Resposta <b>mais rápida</b>.</li><li>Erro <b>menor</b>.</li><li><b>Mais</b> sobressinal e, no limite, instabilidade.</li></ul></div>
     <div class="card step"><span class="n">3</span><h3>Por que não zera o erro</h3><p>Se o erro fosse zero, a ação seria $K_p\cdot0 = 0$. Sem ação, o forno esfria e o erro volta. O sistema para num ponto em que <b>sobra um errinho</b> para manter a ação viva.</p><p class="why"><b>Por quê:</b> em s: $K_p$ não coloca polo na origem, então o tipo não muda.</p></div>
     <h4 class="rpart">Exemplo com números</h4>
     <div class="card step"><span class="n">1</span><h3>Planta tipo 0</h3><p>$G = \frac{6}{(s+1)(s+2)(s+3)}$, $G(0) = \frac66 = 1$.</p></div>
-    <div class="card step"><span class="n">2</span><h3>Erro com K<sub>p</sub> = 4</h3>$$e = \frac{1}{1+K_p\,G(0)} = \frac{1}{1+4\cdot1} = 0{,}2$$</div>
-    <div class="card step"><span class="n">3</span><h3>Erro com K<sub>p</sub> = 9</h3>$$e = \frac{1}{1+9\cdot1} = 0{,}1$$<p>Caiu pela metade, mas o limite de estabilidade é $K_p = 10$ (<a href="#p15">parada 15</a>). Já está quase oscilando.</p></div>
+    <div class="card step"><span class="n">2</span><h3>Erro com K<sub>p</sub> = 4</h3><p class="usa"><b>Você só usa:</b> <span>$K_p = 4$</span> <span>$G(0) = 1$</span></p>$$e = \frac{1}{1+K_p\,G(0)} = \frac{1}{1+4\cdot1} = 0{,}2$$</div>
+    <div class="card step"><span class="n">3</span><h3>Erro com K<sub>p</sub> = 9</h3><p class="usa"><b>Você só usa:</b> <span>$K_p = 9$</span> <span>$G(0) = 1$</span></p>$$e = \frac{1}{1+9\cdot1} = 0{,}1$$<p>Caiu pela metade, mas o limite de estabilidade é $K_p = 10$ (<a href="#p15">parada 15</a>). Já está quase oscilando.</p></div>
     <h4 class="rpart">Vendo funcionar</h4>
     <div class="card"><h3>Mexa e veja: só o P</h3><p>Suba o Kp: o erro diminui, o balanço aumenta. Você nunca chega em erro zero.</p><div class="lab" data-lab="p" data-v="2"></div></div>
     <h4 class="rpart">Na vida real</h4>
@@ -546,10 +546,10 @@
     <p class="goto">Na prova: <a href="#b6">P2·Q6</a>. Passo a passo: <a href="#rg1">Receita G</a>.</p>
   </article>
   <!-- PARADA 19 -->
-  <article id="p19" class="parada" data-bloco="Controladores" data-nome="Ação integral (I): olha o passado">
+  <article id="p19" class="parada" data-umpor data-bloco="Controladores" data-nome="Ação integral (I): olha o passado">
     <p class="kicker">Parada 19 · cai em P2·Q7</p>
     <h3 class="ptitle">Ação integral (I): olha o passado</h3>
-    <div class="card analogy"><h3>Analogia: a conta que vai acumulando</h3><p>O P reclama do tamanho do problema. O I reclama de <b>há quanto tempo</b> ele existe. Erro pequeno, mas teimoso, vai somando, somando, até a cobrança ficar grande e resolver.</p></div>
+    <div class="card analogy"><h3>Analogia: a conta que vai acumulando</h3><p>O P reclama do tamanho do problema. O I reclama de <b>há quanto tempo</b> ele existe. Erro pequeno, mas teimoso, vai somando, somando, até a cobrança ficar grande e resolver.</p><p>Palavra para guardar: I é a <mark>memória</mark>.</p></div>
     <h4 class="rpart">Passo a passo</h4>
     <div class="card step"><span class="n">1</span><h3>A conta</h3>$$u(t) = K_i\int e\,dt \qquad C(s) = \frac{K_i}{s}$$</div>
     <div class="card step"><span class="n">2</span><h3>Na mão</h3><p>Erro fixo de 2 durante 5 s, com $K_i = 0{,}5$:</p>$$u = K_i\cdot e\cdot t = 0{,}5\cdot2\cdot5 = 5$$<p>E continua subindo enquanto houver erro.</p></div>
@@ -572,10 +572,10 @@
     <p class="goto">Na prova: <a href="#b7">P2·Q7</a>. Passo a passo: <a href="#rg1">Receita G</a>.</p>
   </article>
   <!-- PARADA 20 -->
-  <article id="p20" class="parada" data-bloco="Controladores" data-nome="Ação derivativa (D): olha o futuro">
+  <article id="p20" class="parada" data-umpor data-bloco="Controladores" data-nome="Ação derivativa (D): olha o futuro">
     <p class="kicker">Parada 20 · cai em P2·Q5</p>
     <h3 class="ptitle">Ação derivativa (D): olha o futuro</h3>
-    <div class="card analogy"><h3>Analogia: frear antes do semáforo</h3><p>Você não espera chegar na faixa para frear. Olha a <b>velocidade</b> com que está chegando e alivia antes. O D faz isso: se o erro está caindo rápido demais, ele <b>freia</b>.</p></div>
+    <div class="card analogy"><h3>Analogia: frear antes do semáforo</h3><p>Você não espera chegar na faixa para frear. Olha a <b>velocidade</b> com que está chegando e alivia antes. O D faz isso: se o erro está caindo rápido demais, ele <b>freia</b>.</p><p>Palavra para guardar: D é a <mark>freio</mark>.</p></div>
     <h4 class="rpart">Passo a passo</h4>
     <div class="card step"><span class="n">1</span><h3>A conta</h3>$$u(t) = K_d\,\frac{de}{dt} \qquad C(s) = K_d\,s$$</div>
     <div class="card step"><span class="n">2</span><h3>Na mão</h3><p>O erro caiu de 10 para 8 em 1 s: $\frac{de}{dt} = \frac{8-10}{1} = -2$. Com $K_d = 3$:</p>$$u = K_d\cdot\frac{de}{dt} = 3\cdot(-2) = -6$$<p>Ação negativa: está segurando.</p></div>
@@ -584,7 +584,7 @@
     <h4 class="rpart">Exemplo com números</h4>
     <div class="card step"><span class="n">1</span><h3>Satélite no espaço, só com P</h3><p>Sem atrito: $G = \frac{1}{s^2}$. Com $K_p = 4$: $D+N = s^2+4$. Falta o termo $b$: ζ = 0, <b>oscila para sempre</b>.</p></div>
     <div class="card step"><span class="n">2</span><h3>Coloque o D</h3><p>$C = 4+2s$: $D+N = s^2+2s+4$. O K<sub>d</sub> entrou exatamente no lugar do $b$.</p></div>
-    <div class="card step"><span class="n">3</span><h3>Novo ζ</h3>$$\omega_n = \sqrt{4} = 2 \qquad \zeta = \frac{b}{2\omega_n} = \frac{2}{2\cdot2} = 0{,}5$$</div>
+    <div class="card step"><span class="n">3</span><h3>Novo ζ</h3><p class="usa"><b>Você só usa:</b> <span>$b = 2$</span> <span>$c = 4$</span></p>$$\omega_n = \sqrt{4} = 2 \qquad \zeta = \frac{b}{2\omega_n} = \frac{2}{2\cdot2} = 0{,}5$$</div>
     <h4 class="rpart">Vendo funcionar</h4>
     <div class="card"><h3>Satélite apontando para um alvo</h3><p>A vermelha é só P. A verde é o mesmo P com D.</p><div class="graf" data-g="satelite"></div></div>
     <div class="card"><h3>Mexa e veja: P com D</h3><p>Coloque Kp = 8 e suba o Kd: o balanço some. Repare que o erro que sobra <b>não muda</b>.</p><div class="lab" data-lab="pd" data-v="8,0"></div></div>
@@ -599,7 +599,7 @@
     <p class="goto">Na prova: <a href="#b5">P2·Q5</a>. Passo a passo: <a href="#rg1">Receita G</a>.</p>
   </article>
   <!-- PARADA 21 -->
-  <article id="p21" class="parada" data-bloco="Controladores" data-nome="Juntando tudo: PI, PD e PID">
+  <article id="p21" class="parada" data-umpor data-bloco="Controladores" data-nome="Juntando tudo: PI, PD e PID">
     <p class="kicker">Parada 21 · cai em P2·Q5, Q6 e Q7</p>
     <h3 class="ptitle">Juntando tudo: PI, PD e PID</h3>
     <div class="card analogy"><h3>Analogia: três conselheiros</h3><p>O <b>P</b> diz "estamos 10 abaixo, acelera". O <b>I</b> diz "faz tempo que estamos abaixo, acelera mais". O <b>D</b> diz "calma, já está chegando". O PID soma os três conselhos. Os ganhos dizem <b>quanto você escuta cada um</b>.</p></div>
@@ -610,8 +610,8 @@
     <div class="card step"><span class="n">4</span><h3>Como escolher</h3><ul class="clean"><li>Sobra erro? Precisa de <b>I</b>.</li><li>Passa muito do ponto? Precisa de <b>D</b>.</li><li>Medida com muito ruído? Fuja do <b>D</b>.</li><li>Planta já é tipo 1? Talvez <b>P</b> ou <b>PD</b> baste para degrau.</li></ul></div>
     <h4 class="rpart">Exemplo com números</h4>
     <div class="card step"><span class="n">1</span><h3>Dados</h3><p>$K_p = 6$, $T_i = 2$ s, $T_d = 0{,}5$ s.</p></div>
-    <div class="card step"><span class="n">2</span><h3>Ganhos</h3>$$K_i = \frac{K_p}{T_i} = \frac62 = 3 \qquad K_d = K_p\,T_d = 6\cdot0{,}5 = 3$$</div>
-    <div class="card step"><span class="n">3</span><h3>Numa fração só</h3>$$C(s) = \frac{K_ds^2+K_ps+K_i}{s} = \frac{3s^2+6s+3}{s} = \frac{3\,\zb{(s+1)^2}}{\pr{s}}$$<p>Dois zeros em −1 e um polo em 0.</p></div>
+    <div class="card step"><span class="n">2</span><h3>Ganhos</h3><p class="usa"><b>Você só usa:</b> <span>$K_p = 6$</span> <span>$T_i = 2$</span> <span>$T_d = 0{,}5$</span></p>$$K_i = \frac{K_p}{T_i} = \frac62 = 3 \qquad K_d = K_p\,T_d = 6\cdot0{,}5 = 3$$</div>
+    <div class="card step"><span class="n">3</span><h3>Numa fração só</h3><p class="usa"><b>Você só usa:</b> <span>$K_d = 3$</span> <span>$K_p = 6$</span> <span>$K_i = 3$</span></p>$$C(s) = \frac{K_ds^2+K_ps+K_i}{s} = \frac{3s^2+6s+3}{s} = \frac{3\,\zb{(s+1)^2}}{\pr{s}}$$<p>Dois zeros em −1 e um polo em 0.</p></div>
     <h4 class="rpart">Vendo funcionar</h4>
     <div class="card"><h3>A mesma planta com P, PI e PID</h3><p>O P para antes da referência. O PI chega, mas balança. O PID chega e balança bem menos.</p><div class="graf" data-g="acoes"></div></div>
     <div class="card"><h3>Mexa e veja: sintonize você mesmo</h3><p>Desafio: erro zero, sobressinal abaixo de 10%. Dica: comece pelo Kp, zere o erro com pouco Ki e segure com o Kd.</p><div class="lab" data-lab="pid" data-v="4,2.5,0"></div></div>
@@ -630,7 +630,7 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     <p class="goto">Na prova: <a href="#b5">P2·Q5</a>, <a href="#b6">Q6</a> e <a href="#b7">Q7</a>. Passo a passo: <a href="#rg1">Receita G</a>.</p>
   </article>
   <!-- PARADA 22 -->
-  <article id="p22" class="parada" data-bloco="Ziegler-Nichols" data-nome="Método 1: curva de reação">
+  <article id="p22" class="parada" data-umpor data-bloco="Ziegler-Nichols" data-nome="Método 1: curva de reação">
     <p class="kicker">Parada 22 · cai em P2·Q8</p>
     <h3 class="ptitle">Método 1: curva de reação</h3>
     <div class="card analogy"><h3>Analogia: receita de bolo</h3><p>Você não precisa saber a química do fermento. Faz <b>um teste</b>, mede <b>dois números</b> e olha numa <b>tabela pronta</b>. Sai um PID que já funciona. Depois você prova e ajusta o açúcar.</p></div>
@@ -642,8 +642,8 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     <h4 class="rpart">Exemplo com números</h4>
     <div class="card"><h3>A curva do teste</h3><p>Planta $\frac{6}{(s+1)(s+2)(s+3)}$, a mesma das paradas 15 a 21. Em vermelho o L, em verde o T.</p><div class="graf" data-g="reacao"></div></div>
     <div class="card step"><span class="n">1</span><h3>Leia</h3><p>$L \approx 0{,}43$ s e $T \approx 2{,}25$ s.</p></div>
-    <div class="card step"><span class="n">2</span><h3>K<sub>p</sub></h3>$$K_p = 1{,}2\,\frac{T}{L} = 1{,}2\cdot\frac{2{,}25}{0{,}43} \approx 6{,}3$$</div>
-    <div class="card step"><span class="n">3</span><h3>T<sub>i</sub> e T<sub>d</sub></h3>$$T_i = 2L = 0{,}86\ \text{s} \qquad T_d = 0{,}5L \approx 0{,}22\ \text{s}$$</div>
+    <div class="card step"><span class="n">2</span><h3>K<sub>p</sub></h3><p class="usa"><b>Você só usa:</b> <span>$T = 2{,}25$</span> <span>$L = 0{,}43$</span></p>$$K_p = 1{,}2\,\frac{T}{L} = 1{,}2\cdot\frac{2{,}25}{0{,}43} \approx 6{,}3$$</div>
+    <div class="card step"><span class="n">3</span><h3>T<sub>i</sub> e T<sub>d</sub></h3><p class="usa"><b>Você só usa:</b> <span>$L = 0{,}43$</span></p>$$T_i = 2L = 0{,}86\ \text{s} \qquad T_d = 0{,}5L \approx 0{,}22\ \text{s}$$</div>
     <h4 class="rpart">Na vida real</h4>
     <div class="three vida"><div><b class="y">Aquecedor de água</b><p>Abre a potência em 20%, anota a temperatura a cada 10 s, traça a tangente no papel. Em meia hora sai o PID.</p></div><div><b class="y">Tanque de mistura</b><p>Parar a produção para fazer o sistema oscilar é perigoso. Um degrau pequeno em malha aberta é bem mais seguro.</p></div><div><b class="y">Botão "autotune"</b><p>Muitos controladores de painel têm um. Vários fazem exatamente isso: um degrau, a tangente e a tabela.</p></div></div>
     <h4 class="rpart">Indo mais fundo</h4>
@@ -655,7 +655,7 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     <p class="goto">Na prova: <a href="#b8">P2·Q8</a>. Passo a passo: <a href="#rg3">Receita G</a>.</p>
   </article>
   <!-- PARADA 23 -->
-  <article id="p23" class="parada" data-bloco="Ziegler-Nichols" data-nome="Método 2: oscilação e ajuste fino">
+  <article id="p23" class="parada" data-umpor data-bloco="Ziegler-Nichols" data-nome="Método 2: oscilação e ajuste fino">
     <p class="kicker">Parada 23 · cai em P2·Q8</p>
     <h3 class="ptitle">Método 2: oscilação e ajuste fino</h3>
     <div class="card analogy"><h3>Analogia: afinar pelo limite</h3><p>Quer saber até onde dá para girar o volume? Aumente até <b>começar a apitar</b>, anote e volte para a metade. O método 2 é isso: acha o limite de propósito e recua.</p></div>
@@ -666,8 +666,8 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     <div class="card step"><span class="n">4</span><h3>Use a tabela</h3><table class="t"><tr><th></th><th>$K_p$</th><th>$T_i$</th><th>$T_d$</th></tr><tr><td>P</td><td>$0{,}5\,K_u$</td><td>∞</td><td>0</td></tr><tr><td>PI</td><td>$0{,}45\,K_u$</td><td>$\frac{P_u}{1{,}2}$</td><td>0</td></tr><tr><td>PID</td><td>$0{,}6\,K_u$</td><td>$\frac{P_u}{2}$</td><td>$\frac{P_u}{8}$</td></tr></table></div>
     <h4 class="rpart">Exemplo com números</h4>
     <div class="card step"><span class="n">1</span><h3>Limite pelo Routh</h3><p>Mesma planta: $K_u = 10$ e $P_u = 1{,}89$ s.</p></div>
-    <div class="card step"><span class="n">2</span><h3>PID</h3>$$K_p = 0{,}6\,K_u = 0{,}6\cdot10 = 6$$$$T_i = \frac{P_u}{2} \approx 0{,}95\ \text{s} \qquad T_d = \frac{P_u}{8} \approx 0{,}24\ \text{s}$$</div>
-    <div class="card step"><span class="n">3</span><h3>Ganhos para digitar</h3>$$K_i = \frac{K_p}{T_i} \approx 6{,}3 \qquad K_d = K_p\,T_d \approx 1{,}4$$</div>
+    <div class="card step"><span class="n">2</span><h3>PID</h3><p class="usa"><b>Você só usa:</b> <span>$K_u = 10$</span> <span>$P_u = 1{,}89$</span></p>$$K_p = 0{,}6\,K_u = 0{,}6\cdot10 = 6$$$$T_i = \frac{P_u}{2} \approx 0{,}95\ \text{s} \qquad T_d = \frac{P_u}{8} \approx 0{,}24\ \text{s}$$</div>
+    <div class="card step"><span class="n">3</span><h3>Ganhos para digitar</h3><p class="usa"><b>Você só usa:</b> <span>$K_p = 6$</span> <span>$T_i = 0{,}95$</span> <span>$T_d = 0{,}24$</span></p>$$K_i = \frac{K_p}{T_i} \approx 6{,}3 \qquad K_d = K_p\,T_d \approx 1{,}4$$</div>
     <div class="card step"><span class="n">4</span><h3>Compare com o método 1</h3><p>Lá deu $K_p \approx 6{,}3$, $T_i \approx 0{,}86$ e $T_d \approx 0{,}22$. Testes diferentes, <b>quase o mesmo PID</b>.</p></div>
     <h4 class="rpart">Vendo funcionar</h4>
     <div class="card"><h3>ZN é o começo, não o fim</h3><p>Com o ZN puro, o sobressinal é de cerca de 44%. Baixando K<sub>p</sub> e K<sub>i</sub> e subindo K<sub>d</sub>, cai para cerca de 6%. Isso é o <b>ajuste fino</b>.</p><div class="graf" data-g="ajuste"></div></div>
@@ -1675,140 +1675,61 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
   <!-- RECEITA G -->
   <article id="rg" class="recipe">
     <header><b>G</b> Controladores P, I, D, PID e Ziegler-Nichols</header>
-    <div class="card rvideo"><h3>Vídeo: a receita passo a passo</h3><video controls preload="metadata" playsinline src="../videos/receita-g.mp4"></video></div>
-    <div class="card analogy"><p><b>Ideia:</b> a planta é um carro e o controlador é o piloto automático, com três botões: P, I e D. A <a href="#rg1">Parte 1</a> diz o que cada botão faz. As outras dizem <b>quanto girar</b> cada um. Ziegler-Nichols é uma receita de fábrica: faça um teste, anote dois números, olhe na tabela.</p></div>
-    <p class="exq"><b>Cai assim:</b> "efeitos típicos do PD" (P2·Q5), "efeito principal do P" (P2·Q6) e "o I é adicionado para" (P2·Q7) são a <a href="#rg1">Parte 1</a>. "Os dois métodos de Ziegler-Nichols" (P2·Q8) é a <a href="#rg2">Parte 2</a>. Deu L e T? <a href="#rg3">Parte 3</a>. Deu K<sub>u</sub> e P<sub>u</sub>, ou a G(s)? <a href="#rg4">Parte 4</a>. Pediu K<sub>i</sub>, K<sub>d</sub> ou ajuste fino? <a href="#rg5">Parte 5</a>.</p>
-
-    <h3 class="rpart" id="rg1">Parte 1 · O que faz cada ação de controle</h3>
-    <div class="card step"><span class="n">1</span>
-      <h3>Descubra quais ações estão no controlador</h3>
-      <table class="t">
-        <tr><th>Se aparecer</th><th>Tem</th><th>Ela olha para</th></tr>
-        <tr><td>$K_p$</td><td><b>P</b></td><td>o erro de <b>agora</b></td></tr>
-        <tr><td>$\frac{K_i}{s}$</td><td><b>I</b></td><td>o erro <b>acumulado</b> até aqui</td></tr>
-        <tr><td>$K_d\,s$</td><td><b>D</b></td><td>a <b>velocidade</b> do erro</td></tr>
-      </table>
-      <p>Ex.: $K_p + K_d\,s$ tem P e D. É um <b>PD</b>.</p>
-      <p class="why">Erro é quanto falta: o que você pediu menos o que saiu.</p>
+    <div class="card analogy"><p><b>Ideia:</b> o controlador é o piloto automático de um carro, com três botões: P, I e D. Abra <b>só a parte que a sua questão pede</b> e vá uma tela por vez.</p></div>
+    <details class="rparte" id="rg1"><summary><span>Parte 1 · As três letras, sem conta</span><small>A questão pergunta para que serve, ou o que acontece (P2·Q5, Q6 e Q7)</small></summary>
+    <div class="steps umpor" data-fim="#conceituais|Treinar as conceituais">
+      <div class="card step"><span class="n">1</span><h3>O erro é quanto falta</h3><p>Você pediu 100 km/h. O carro está a 80. Faltam <b>20</b>. Esse 20 é o erro.</p><p>P, I e D são três jeitos de olhar para esse número.</p><div class="chk"><p>O carro chegou a 95. Qual é o erro agora?</p><div class="ops"><button type="button">95</button><button type="button" data-ok>5</button><button type="button">20</button></div><p class="porque">100 − 95 = 5.</p></div></div>
+      <div class="card step"><span class="n">2</span><h3>P é a <mark>força</mark></h3><p>Falta muito? Pisa muito. Falta pouco? Pisa pouco.</p><p><b>Efeito:</b> chega mais rápido e o erro fica menor.</p><div class="chk"><p>O erro dobrou. O que o P faz?</p><div class="ops"><button type="button" data-ok>Pisa o dobro</button><button type="button">Pisa igual</button><button type="button">Freia</button></div><p class="porque">A pisada acompanha o erro: dobrou um, dobra o outro.</p></div></div>
+      <div class="card step"><span class="n">3</span><h3>Por que o P não zera o erro</h3><p>O carro está numa subida. Se o erro fosse zero, o P pisaria <b>zero</b>, e o carro perderia velocidade.</p><p>Então ele para um pouquinho antes. <b>Sobra um errinho</b> que mantém o pé no acelerador.</p><div class="chk"><p>"O P elimina o erro." Certo?</p><div class="ops"><button type="button">Sim, elimina</button><button type="button" data-ok>Não, só reduz</button></div><p class="porque">Na prova, "P elimina" é pegadinha. O P <b>reduz</b>.</p></div></div>
+      <div class="card step"><span class="n">4</span><h3>I é a <mark>memória</mark></h3><p>O I vai <b>somando</b> o errinho que sobrou. Enquanto faltar alguma coisa, ele pisa um pouco mais.</p><p>Ele só para de somar quando falta zero.</p><p><b>Efeito:</b> zera o erro ao degrau.</p><div class="chk"><p>Quero erro zero. Qual letra eu preciso?</p><div class="ops"><button type="button">P</button><button type="button">D</button><button type="button" data-ok>I</button></div><p class="porque">Só o I insiste até o erro sumir.</p></div></div>
+      <div class="card step"><span class="n">5</span><h3>O preço do I</h3><p>Quando o carro chega nos 100, a memória ainda está cheia e continua empurrando. Ele <b>passa do ponto</b>.</p><p>Passar do ponto tem nome: <b>overshoot</b> (ou sobressinal).</p><div class="chk"><p>O I costuma fazer o quê com o overshoot?</p><div class="ops"><button type="button" data-ok>Aumentar</button><button type="button">Diminuir</button></div><p class="porque">A memória cheia empurra além do ponto.</p></div></div>
+      <div class="card step"><span class="n">6</span><h3>D é o <mark>freio</mark></h3><p>O D olha a <b>velocidade</b> com que você está chegando. Chegando rápido demais? Ele alivia antes.</p><p><b>Efeito:</b> menos overshoot.</p><div class="chk"><p>O carro passa muito do ponto. Qual letra ajuda?</p><div class="ops"><button type="button">I</button><button type="button" data-ok>D</button></div><p class="porque">Freio segura antes de passar.</p></div></div>
+      <div class="card step"><span class="n">7</span><h3>O que o freio não faz</h3><p>O erro parou em 5 e não muda mais. Velocidade do erro: <b>zero</b>. Então o D faz <b>nada</b>.</p><p>Por isso o D não tira o erro que sobrou.</p><div class="chk"><p>"O D elimina o erro." Certo?</p><div class="ops"><button type="button" data-ok>Errado</button><button type="button">Certo</button></div><p class="porque">Quem elimina é a memória (I). O freio só segura.</p></div></div>
+      <div class="card step"><span class="n">8</span><h3>Polo na origem: só se tiver I</h3><p>A prova também pergunta o que o controlador coloca no mapa. Primeira regra:</p><p><b>Tem a letra I?</b> Tem <span class="red">polo na origem</span>. Não tem I? Não tem.</p><p class="why">Por quê: o I se escreve $\frac{K_i}{\pr{s}}$. Esse s sozinho embaixo é o polo em 0.</p><div class="chk"><p>O PD coloca polo na origem?</p><div class="ops"><button type="button">Sim</button><button type="button" data-ok>Não</button></div><p class="porque">P e D. Não tem I, então não tem polo na origem.</p></div></div>
+      <div class="card step"><span class="n">9</span><h3>Zeros: conte as letras e tire 1</h3><ul class="clean"><li>PD: 2 letras, <span class="blue">1 zero</span></li><li>PI: 2 letras, <span class="blue">1 zero</span></li><li>PID: 3 letras, <span class="blue">2 zeros</span></li></ul><div class="chk"><p>O que o PID coloca no mapa?</p><div class="ops"><button type="button">2 polos e 1 zero</button><button type="button" data-ok>1 polo na origem e 2 zeros</button></div><p class="porque">Tem I: 1 polo na origem. São 3 letras: 2 zeros.</p></div></div>
+      <div class="card step"><span class="n">10</span><h3>Como responder qualquer conceitual</h3><p>Frase da prova: <b>"O PD adiciona um polo na origem."</b></p><ol class="clean"><li><b>Quais letras tem?</b> P e D.</li><li><b>Fala de quê?</b> Polo na origem.</li><li><b>De quem é isso?</b> Do I. Aqui não tem I.</li></ol><p>Então é <b class="r">falso</b>. São sempre essas três perguntas.</p></div>
     </div>
-    <div class="card step"><span class="n">2</span>
-      <h3>Veja o que cada ação adiciona</h3>
-      <table class="t">
-        <tr><th>Ação</th><th>Adiciona</th><th>Efeito principal</th><th>Efeito colateral</th></tr>
-        <tr><td>P</td><td>só ganho</td><td>mais rápido, erro menor (não zera)</td><td>mais overshoot</td></tr>
-        <tr><td>I</td><td><span class="red">polo na origem</span></td><td class="g">zera o erro ao degrau</td><td>mais overshoot, demora mais para acalmar</td></tr>
-        <tr><td>D</td><td><span class="blue">zero</span></td><td class="g">menos overshoot, mais amortecido</td><td>amplifica ruído</td></tr>
-      </table>
-      <p class="why">Overshoot, sobressinal e %UP são a mesma coisa: quanto a saída passou do ponto.</p>
-    </div>
-    <div class="card step"><span class="n">3</span>
-      <h3>Junte as ações presentes</h3>
-      <table class="t">
-        <tr><th></th><th>Polo</th><th>Zeros</th><th>Serve para</th></tr>
-        <tr><td>PD</td><td>nenhum</td><td><span class="blue">1</span></td><td>resposta mais rápida, com menos overshoot</td></tr>
-        <tr><td>PI</td><td><span class="red">1 na origem</span></td><td><span class="blue">1</span></td><td>zerar o erro</td></tr>
-        <tr><td>PID</td><td><span class="red">1 na origem</span></td><td><span class="blue">2</span></td><td>as duas coisas</td></tr>
-      </table>
-      $$K_p + \frac{K_i}{s} + K_d\,s = \frac{K_d\,s^2 + K_p\,s + K_i}{\pr{s}}$$
-      <p class="why">Os zeros vêm do de cima e os polos do de baixo. Em cima é 2º grau: 2 zeros. Embaixo tem um s sozinho: 1 polo na origem.</p>
-    </div>
-    <div class="card step"><span class="n">4</span>
-      <h3>"O que acontece se aumentar...?"</h3>
-      <table class="t">
+    <div class="card tip"><h3>Três palavras para levar para a prova</h3><div class="three vida"><div><b class="y">P · força</b><p>Melhora: mais rápido, erro menor</p><p>Cuidado: mais overshoot</p></div><div><b class="y">I · memória</b><p>Melhora: zera o erro</p><p>Cuidado: mais overshoot</p></div><div><b class="y">D · freio</b><p>Melhora: menos overshoot</p><p>Cuidado: piora com ruído</p></div></div></div>
+    <div class="card"><h3>As três letras no gráfico</h3><p><b>P</b> para antes do 1: sobrou erro. <b>PI</b> chega no 1, mas balança. <b>PID</b> chega e quase não balança.</p><div class="graf" data-g="acoes"></div></div>
+    <details class="card extra"><summary>Quero ver com números o erro que sobra no P</summary><p>Planta $G(s) = \dfrac{6}{(s+1)(s+2)(s+3)}$. Troque s por 0: $G(0) = \dfrac{6}{1\cdot2\cdot3} = 1$.</p>$$e = \frac{1}{1+K_p\,G(0)}$$<p>$K_p = 4$: $e = \dfrac{1}{1+4\cdot1} = 0{,}2$</p><p>$K_p = 9$: $e = \dfrac{1}{1+9\cdot1} = 0{,}1$</p><p>Diminui, mas nunca chega em 0. Com o I a planta vira tipo 1, e aí $e = 0$.</p></details>
+    <details class="card extra"><summary>Tabela completa: o que muda ao aumentar cada ganho</summary><table class="t">
         <tr><th>Aumentar</th><th>Subida (T<sub>r</sub>)</th><th>Overshoot</th><th>Acomodação (T<sub>s</sub>)</th><th>Erro</th></tr>
         <tr><td>K<sub>p</sub></td><td>diminui</td><td>aumenta</td><td>muda pouco</td><td>diminui</td></tr>
         <tr><td>K<sub>i</sub></td><td>diminui</td><td>aumenta</td><td>aumenta</td><td class="g">zera</td></tr>
         <tr><td>K<sub>d</sub></td><td>muda pouco</td><td class="g">diminui</td><td class="g">diminui</td><td>não muda</td></tr>
-      </table>
-      <p class="why">É uma tendência. O efeito exato depende da planta.</p>
+      </table><p class="why">É uma tendência. O efeito exato depende da planta.</p></details>
+    </details>
+    <details class="rparte" id="rg2"><summary><span>Parte 2 · Os dois métodos, sem conta</span><small>A questão fala de Ziegler-Nichols, mas não pede número (P2·Q8)</small></summary>
+    <div class="steps umpor" data-fim="#conceituais|Treinar as conceituais">
+      <div class="card step"><span class="n">1</span><h3>O problema que o Ziegler-Nichols resolve</h3><p>Você já sabe o que cada botão faz. Falta saber <b>quanto girar</b> cada um.</p><p>Ziegler-Nichols é uma receita de fábrica: faça <b>um teste</b>, anote <b>dois números</b>, olhe <b>uma tabela</b>.</p></div>
+      <div class="card step"><span class="n">2</span><h3>Método 1: uma pisada e só olhar</h3><p>Dê uma pisada (um <b>degrau</b>) e veja a velocidade subir. Ninguém corrige nada: <b>malha aberta</b>.</p><p>O gráfico sobe em forma de S. É a <b>curva de reação</b>.</p><div class="chk"><p>Na curva de reação, alguém corrige a saída?</p><div class="ops"><button type="button">Sim, malha fechada</button><button type="button" data-ok>Não, malha aberta</button></div><p class="porque">Você só pisa e olha.</p></div></div>
+      <div class="card step"><span class="n">3</span><h3>Os dois números do método 1</h3><ul class="clean"><li><b>L</b>: quanto o carro <b>demorou</b> para reagir.</li><li><b>T</b>: quanto tempo levou <b>subindo</b>, depois disso.</li></ul><div class="chk"><p>Qual deles é o atraso?</p><div class="ops"><button type="button" data-ok>L</button><button type="button">T</button></div><p class="porque">L é a demora antes de reagir.</p></div></div>
+      <div class="card step"><span class="n">4</span><h3>Método 2: aumentar até balançar sem parar</h3><p>Ligue o piloto automático <b>só com o P</b>. Agora ele corrige: <b>malha fechada</b>.</p><p>Aumente o P devagar, até o carro ficar acelerando e freando <b>para sempre</b>. É a <b>oscilação</b>.</p><div class="chk"><p>No método 2, o I e o D ficam...</p><div class="ops"><button type="button">ligados</button><button type="button" data-ok>desligados</button></div><p class="porque">O teste procura o limite só do P.</p></div></div>
+      <div class="card step"><span class="n">5</span><h3>Os dois números do método 2</h3><ul class="clean"><li><b>K<sub>u</sub></b>: o valor do P quando começou a balançar sem parar.</li><li><b>P<sub>u</sub></b>: o tempo de <b>um balanço</b> completo.</li></ul><div class="chk"><p>P<sub>u</sub> é medido em...</p><div class="ops"><button type="button" data-ok>segundos</button><button type="button">rad/s</button></div><p class="porque">É um tempo: a duração de um balanço.</p></div></div>
+      <div class="card step"><span class="n">6</span><h3>A pegadinha: trocar os dois</h3><p><b>Curva</b> = <b>aberta</b> = L e T.</p><p><b>Oscilação</b> = <b>fechada</b> = K<sub>u</sub> e P<sub>u</sub>.</p><p>Na P2·Q8, as erradas misturavam as duas linhas.</p><div class="chk"><p>"Na curva de reação, aumenta-se o ganho até oscilar."</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">Isso é o método da oscilação. Trocaram as linhas.</p></div></div>
+      <div class="card step"><span class="n">7</span><h3>Só deram a G(s): o método 1 serve?</h3><p>Olhe embaixo da fração. <b>Tem um s sozinho?</b></p><ul class="clean"><li>Tem: a saída nunca para de subir. <b class="r">Não serve</b>.</li><li>Não tem, e são dois ou mais polos reais: sai um S. <b class="g">Serve</b>.</li></ul><div class="chk"><p>$G(s) = \dfrac{1}{s(s+2)}$. Método 1 serve?</p><div class="ops"><button type="button">Sim</button><button type="button" data-ok>Não</button></div><p class="porque">Tem um s sozinho embaixo.</p></div></div>
+      <div class="card step"><span class="n">8</span><h3>Só deram a G(s): o método 2 serve?</h3><p>Sem nada com s em cima, <b>conte os polos</b> (os parênteses de baixo):</p><ul class="clean"><li>Um ou dois: nunca balança para sempre. <b class="r">Não serve</b>.</li><li>Três: existe um K<sub>u</sub>. <b class="g">Serve</b>.</li></ul><div class="chk"><p>$G(s) = \dfrac{2}{(s+1)(s+2)}$. Método 2 serve?</p><div class="ops"><button type="button" data-ok>Não</button><button type="button">Sim</button></div><p class="porque">São só dois polos: não existe K<sub>u</sub>.</p></div></div>
     </div>
-    <div class="card step"><span class="n">5</span>
-      <h3>Por que o P não zera e o I zera (com números)</h3>
-      <p>Planta $G(s) = \dfrac{6}{(s+1)(s+2)(s+3)}$. Troque s por 0: $G(0) = \dfrac{6}{1\cdot2\cdot3} = 1$. Só com P, o erro ao degrau é:</p>
-      $$e = \frac{1}{1+K_p\,G(0)}$$
-      <p>$K_p = 4$: $e = \dfrac{1}{1+4\cdot1} = 0{,}2$</p>
-      <p>$K_p = 9$: $e = \dfrac{1}{1+9\cdot1} = 0{,}1$</p>
-      <p>Diminui, mas nunca chega em 0. Com o I entra um s sozinho embaixo (tipo 1), e aí $e = 0$.</p>
-      <p class="why">Por quê: a ação do P é K<sub>p</sub> vezes o erro. Erro zero daria ação zero, então precisa sobrar um pouco. O I guarda a soma do passado e continua agindo mesmo com erro zero.</p>
+    </details>
+    <details class="rparte" id="rg3"><summary><span>Parte 3 · Conta com L e T</span><small>A questão deu L e T, ou o gráfico em S</small></summary>
+    <p class="exq"><b>Exemplo:</b> fizeram o teste do degrau. A tangente corta o eixo em <b>0,43 s</b> e chega no valor final em <b>2,68 s</b>. O valor final é 1. Ache o PID.</p>
+    <div class="card"><h3>O gráfico do teste</h3><p>A tangente é a reta encostada onde a curva sobe mais depressa. Vermelho é o L, verde é o T.</p><div class="graf" data-g="reacao"></div></div>
+    <div class="steps umpor" data-fim="#t31|Treinar com a T31">
+      <div class="card step"><span class="n">1</span><h3>Leia o L</h3><p>Do zero até a <b>tangente</b> cortar o eixo do tempo:</p>$$L = 0{,}43\ \text{s}$$</div>
+      <div class="card step"><span class="n">2</span><h3>Ache o T</h3><p class="usa"><b>Você só usa:</b> <span>$t_{final} = 2{,}68$</span> <span>$L = 0{,}43$</span></p>$$T = t_{final} - L$$$$T = 2{,}68 - 0{,}43 = 2{,}25\ \text{s}$$<p class="why">O T só começa a contar depois do L. Por isso subtrai.</p><p class="anote"><b>Anote:</b> $T = 2{,}25$</p></div>
+      <div class="card step"><span class="n">3</span><h3>Ache o K<sub>p</sub></h3><p class="usa"><b>Você só usa:</b> <span>$T = 2{,}25$</span> <span>$L = 0{,}43$</span></p><p>Na tabela, a linha do PID diz:</p>$$K_p = 1{,}2\,\frac{T}{L}$$$$K_p = 1{,}2\cdot\frac{2{,}25}{0{,}43} \approx 6{,}28$$<p class="anote"><b>Anote:</b> $K_p = 6{,}28$</p></div>
+      <div class="card step"><span class="n">4</span><h3>Ache o T<sub>i</sub></h3><p class="usa"><b>Você só usa:</b> <span>$L = 0{,}43$</span></p><p>Agora só precisa do L. Dobre:</p>$$T_i = 2L = 2\cdot0{,}43 = 0{,}86\ \text{s}$$<p class="anote"><b>Anote:</b> $T_i = 0{,}86$ s</p></div>
+      <div class="card step"><span class="n">5</span><h3>Ache o T<sub>d</sub></h3><p class="usa"><b>Você só usa:</b> <span>$L = 0{,}43$</span></p><p>De novo só o L. Metade:</p>$$T_d = 0{,}5L = 0{,}5\cdot0{,}43 \approx 0{,}22\ \text{s}$$<p class="anote"><b>Anote:</b> $T_d = 0{,}22$ s</p></div>
+      <div class="card step"><span class="n">6</span><h3>Olhe o valor final</h3><p class="usa"><b>Você só usa:</b> <span>$K_p = 6{,}28$</span> <span>$C$ = valor final</span></p><p>A curva parou em 1? <b>Acabou.</b></p><p>Parou em outro número C? Divida <b>só o K<sub>p</sub></b> por ele. Se fosse $C = 2$:</p>$$\frac{K_p}{C} = \frac{6{,}28}{2} = 3{,}14$$</div>
+      <div class="card step"><span class="n">7</span><h3>Sua vez</h3><p class="usa"><b>Você só usa:</b> <span>$T = 5$</span> <span>$L = 1$</span></p><p>Outra questão deu $L = 1$ s e $T = 5$ s, com valor final 1. Use $K_p = 1{,}2\,\frac{T}{L}$.</p><div class="chk"><p>Quanto dá o K<sub>p</sub> do PID?</p><div class="ops"><button type="button">0,24</button><button type="button" data-ok>6</button><button type="button">5</button></div><p class="porque">$1{,}2\cdot\frac51 = 6$. Se deu 0,24, você inverteu o T e o L.</p></div></div>
     </div>
-    <div class="card step"><span class="n">6</span>
-      <h3>Escolha, ou elimine as alternativas</h3>
-      <ul class="clean">
-        <li>Quer <b>zerar o erro</b>? Precisa de I (PI ou PID).</li>
-        <li>Quer <b>menos overshoot</b>? Precisa de D (PD ou PID).</li>
-        <li>Só mais rápido e erro menor? Aumente o P.</li>
-        <li>"P <b>elimina</b> o erro": falso, só reduz.</li>
-        <li>"PD adiciona <b>polo na origem</b>": falso, é zero. O polo é do I.</li>
-        <li>"D <b>reduz</b> o amortecimento": falso, aumenta.</li>
-      </ul>
-    </div>
-    <div class="card"><h3>A mesma planta com P, PI e PID</h3><p>O P para em 0,8: sobrou o erro de 0,2 do passo 5. O PI chega em 1, mas balança. O PID chega em 1 quase sem balançar.</p><div class="graf" data-g="acoes"></div></div>
-
-    <h3 class="rpart" id="rg2">Parte 2 · Ziegler-Nichols: qual dos dois métodos?</h3>
-    <div class="card step"><span class="n">1</span>
-      <h3>Olhe o teste que a questão descreve</h3>
-      <table class="t">
-        <tr><th></th><th>Método 1: curva de reação</th><th>Método 2: oscilação</th></tr>
-        <tr><td>Malha</td><td><b>aberta</b></td><td><b>fechada</b>, só com P</td></tr>
-        <tr><td>Teste</td><td>um degrau, e a saída sobe em S</td><td>sobe K<sub>p</sub> até oscilar sem parar</td></tr>
-        <tr><td>Números</td><td>L (atraso) e T (constante de tempo)</td><td>K<sub>u</sub> (ganho crítico) e P<sub>u</sub> (período)</td></tr>
-      </table>
-      <p class="why">No carro: método 1 é dar uma pisada e olhar o velocímetro. Método 2 é aumentar o P até ele ficar acelerando e freando para sempre.</p>
-    </div>
-    <div class="card step"><span class="n">2</span>
-      <h3>Só deram a G(s)? Veja qual método ela aceita</h3>
-      <ul class="clean">
-        <li>Dois ou mais polos reais e nenhum s sozinho embaixo: a curva sai em S. <b>Método 1</b> serve.</li>
-        <li>Tem s sozinho embaixo: a saída não para de subir, não existe S. Método 1 <b>não serve</b>.</li>
-        <li>Três polos, sem zeros: existe ganho crítico. <b>Método 2</b> serve.</li>
-        <li>Só um ou dois polos: nunca oscila para sempre com P. Não existe K<sub>u</sub>, método 2 <b>não serve</b>.</li>
-      </ul>
-      <p class="why">Ex.: $\frac{2}{(s+1)(s+2)}$ com ganho K dá $s^2 + 3s + 2 + 2K$. Para K positivo, todos os coeficientes são positivos: é sempre estável.</p>
-    </div>
-    <div class="card tip"><h3>Frase para não trocar os métodos</h3><p>"<b>Curva</b> = <b>aberta</b> + degrau → L e T. <b>Oscilação</b> = <b>fechada</b> + ganho crítico → K<sub>u</sub> e P<sub>u</sub>." Na P2·Q8, as alternativas erradas trocavam exatamente isso.</p></div>
-
-    <h3 class="rpart" id="rg3">Parte 3 · Método 1: curva de reação</h3>
-    <p class="exq"><b>Exemplo:</b> aplicou-se um degrau unitário na planta em malha aberta. A tangente corta o eixo do tempo em 0,43 s e chega ao valor final, que é 1, em 2,68 s. Ache o PID. (Se a questão já der L e T, pule para o passo 3.)</p>
-    <div class="card"><h3>A curva do teste</h3><p>A tangente é a reta encostada no ponto onde a curva sobe mais depressa (a inflexão). Em vermelho o L, em verde o T.</p><div class="graf" data-g="reacao"></div></div>
-    <div class="card step"><span class="n">1</span>
-      <h3>L: do zero até a tangente cortar o eixo</h3>
-      $$L = 0{,}43\ \text{s}$$
-      <p class="why">É o atraso: quanto o carro demorou para reagir. Não é onde a curva começa a subir, é onde a <b>tangente</b> corta.</p>
-    </div>
-    <div class="card step"><span class="n">2</span>
-      <h3>T: dali até a tangente chegar no valor final</h3>
-      $$T = t_{final} - L = 2{,}68 - 0{,}43 = 2{,}25\ \text{s}$$
-      <p class="why">Erro comum: usar 2,68 direto. O T começa a contar <b>depois</b> do L.</p>
-    </div>
-    <div class="card step"><span class="n">3</span>
-      <h3>Pegue a linha da tabela</h3>
-      <table class="t">
+    <div class="card answer"><p><b>Resposta (PID):</b> K<sub>p</sub> ≈ 6,28 · T<sub>i</sub> = 0,86 s · T<sub>d</sub> ≈ 0,22 s</p></div>
+    <details class="card extra"><summary>Pediram P ou PI? A tabela inteira</summary><table class="t">
         <tr><th></th><th>$K_p$</th><th>$T_i$</th><th>$T_d$</th></tr>
         <tr><td>P</td><td>$\frac{T}{L}$</td><td>∞</td><td>0</td></tr>
         <tr><td>PI</td><td>$0{,}9\,\frac{T}{L}$</td><td>$\frac{L}{0{,}3}$</td><td>0</td></tr>
         <tr class="hlrow"><td>PID</td><td>$1{,}2\,\frac{T}{L}$</td><td>$2L$</td><td>$0{,}5L$</td></tr>
-      </table>
-      <p class="why">T<sub>i</sub> é o tempo do I e T<sub>d</sub> é o tempo do D. T<sub>i</sub> = ∞ quer dizer I desligado.</p>
-    </div>
-    <div class="card step"><span class="n">4</span>
-      <h3>Substitua</h3>
-      $$K_p = 1{,}2\,\frac{T}{L} = 1{,}2\cdot\frac{2{,}25}{0{,}43} \approx 6{,}28$$
-      $$T_i = 2L = 2\cdot0{,}43 = 0{,}86\ \text{s}$$
-      $$T_d = 0{,}5L = 0{,}5\cdot0{,}43 \approx 0{,}22\ \text{s}$$
-    </div>
-    <div class="card step"><span class="n">5</span>
-      <h3>O valor final não é 1? Divida o K<sub>p</sub> por ele</h3>
-      <p>Chame o valor final de C. Se a mesma curva parasse em $C = 2$:</p>
-      $$K_p = 1{,}2\,\frac{T}{C\,L} = 1{,}2\cdot\frac{2{,}25}{2\cdot0{,}43} \approx 3{,}14$$
-      <p>T<sub>i</sub> e T<sub>d</sub> não mudam.</p>
-      <p class="why">Nos slides aparece $R = \frac{C}{T}$ e $K_p = \frac{1{,}2}{R\,L}$. É a mesma conta escrita de outro jeito.</p>
-    </div>
-    <div class="card step"><span class="n">6</span>
-      <h3>Pediram PI? Só muda a linha</h3>
-      $$K_p = 0{,}9\,\frac{T}{L} = 0{,}9\cdot\frac{2{,}25}{0{,}43} \approx 4{,}71$$
-      $$T_i = \frac{L}{0{,}3} = \frac{0{,}43}{0{,}3} \approx 1{,}43\ \text{s}$$
-    </div>
-    <div class="card answer"><p><b>Resposta (PID):</b> K<sub>p</sub> ≈ 6,28 · T<sub>i</sub> = 0,86 s · T<sub>d</sub> ≈ 0,22 s</p></div>
+      </table><p>PI com os mesmos números:</p>$$K_p = 0{,}9\,\frac{T}{L} = 0{,}9\cdot\frac{2{,}25}{0{,}43} \approx 4{,}71$$$$T_i = \frac{L}{0{,}3} = \frac{0{,}43}{0{,}3} \approx 1{,}43\ \text{s}$$<p class="why">T<sub>i</sub> = ∞ quer dizer I desligado. Nos slides aparece $R = \frac{C}{T}$ e $K_p = \frac{1{,}2}{R\,L}$: é a mesma conta.</p></details>
     <details class="card extra"><summary>E se derem a G(s), sem o gráfico? (item 1a da Processual 2)</summary>
       <p>Planta $G(s) = \dfrac{2}{(s+1)(s+2)}$. Dá para achar a tangente na conta:</p>
       <ol class="clean">
@@ -1821,124 +1742,68 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
         <li><b>Tabela do PID:</b> $K_p = 1{,}2\cdot\dfrac{2}{0{,}193} \approx 12{,}4$, $T_i = 2\cdot0{,}193 \approx 0{,}39$ s, $T_d = 0{,}5\cdot0{,}193 \approx 0{,}10$ s.</li>
       </ol>
     </details>
-
-    <h3 class="rpart" id="rg4">Parte 4 · Método 2: oscilação</h3>
-    <p class="exq"><b>Exemplo:</b> $G(s) = \dfrac{6}{(s+1)(s+2)(s+3)}$, realimentação unitária. Ache o PID pelo método da oscilação. (Se a questão já der K<sub>u</sub> e P<sub>u</sub>, pule para o passo 6.)</p>
-    <div class="card"><h3>O que o teste procura</h3><p>K<sub>p</sub> pequeno: o balanço morre. K<sub>p</sub> grande demais: cresce. No meio existe um valor exato em que ele não morre nem cresce. Esse é o <b>K<sub>u</sub></b>, e o tempo de um balanço completo é o <b>P<sub>u</sub></b>.</p><div class="graf" data-g="critico"></div></div>
-    <div class="card step"><span class="n">1</span>
-      <h3>Feche a malha só com um ganho K</h3>
-      <p>Abra o de baixo e some K vezes o de cima (D + K·N = 0):</p>
-      $$(s+1)(s+2)(s+3) = s^3 + 6s^2 + 11s + 6$$
-      $$s^3 + 6s^2 + 11s + (6 + 6K) = 0$$
-      <p class="why">Por quê só K: o I e o D ficam desligados no teste. O 6 de cima multiplica o K, e esquecer disso é o erro mais comum aqui.</p>
+    </details>
+    <details class="rparte" id="rg4"><summary><span>Parte 4 · Conta com K<sub>u</sub> e P<sub>u</sub></span><small>A questão fala de oscilação, ou deu a G(s) com três polos</small></summary>
+    <p class="exq"><b>Exemplo:</b> $G(s) = \dfrac{6}{(s+1)(s+2)(s+3)}$, realimentação unitária. Ache o PID pela oscilação.</p>
+    <div class="card"><h3>O que estamos procurando</h3><p>Verde: o balanço morre. Vermelha: cresce. Amarela: <b>não morre nem cresce</b>. O ganho da amarela é o K<sub>u</sub>.</p><div class="graf" data-g="critico"></div></div>
+    <h4 class="rpart">Primeiro: achar K<sub>u</sub> e P<sub>u</sub></h4>
+    <p class="small">A questão já deu os dois? Pule para "Depois: usar a tabela".</p>
+    <div class="steps umpor">
+      <div class="card step"><span class="n">1</span><h3>Multiplique dois parênteses</h3><p class="usa"><b>Você só usa:</b> <span>$(s+1)$</span> <span>$(s+2)$</span></p><p>Comece só pelos dois primeiros:</p>$$(s+1)(s+2) = s^2 + 3s + 2$$</div>
+      <div class="card step"><span class="n">2</span><h3>Multiplique pelo terceiro</h3><p class="usa"><b>Você só usa:</b> <span>$s^2+3s+2$</span> <span>$(s+3)$</span></p>$$(s^2+3s+2)(s+3)$$$$= s^3 + 6s^2 + 11s + 6$$<p class="anote"><b>Anote:</b> $s^3+6s^2+11s+6$</p></div>
+      <div class="card step"><span class="n">3</span><h3>Some o K</h3><p class="usa"><b>Você só usa:</b> <span>de baixo: $s^3+6s^2+11s+6$</span> <span>de cima: 6</span></p><p>Multiplique o número de cima pelo K e some no fim. Em cima tem 6, então entra <b>6K</b>:</p>$$s^3 + 6s^2 + 11s + (6 + 6K)$$<p>Só o último número mudou.</p><p class="why">Isso é fechar a malha: D + K·N. Esquecer o 6 de cima é o erro mais comum.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Comece a tabela de Routh</h3><p class="usa"><b>Você só usa:</b> <span>1</span> <span>6</span> <span>11</span> <span>6 + 6K</span></p><p>Escreva os quatro números em zigue-zague:</p><table class="t routh"><tr><th>$s^3$</th><td>1</td><td>11</td></tr><tr><th>$s^2$</th><td>6</td><td>6 + 6K</td></tr></table></div>
+      <div class="card step"><span class="n">5</span><h3>Faça a cruz</h3><p class="usa"><b>Você só usa:</b> <span>as duas linhas da tabela</span></p><p>(6 · 11 − 1 · (6 + 6K)) ÷ 6</p>$$\frac{66 - 6 - 6K}{6} = \frac{60-6K}{6}$$$$= 10 - K$$<p>Essa é a linha $s^1$.</p><p class="anote"><b>Anote:</b> linha $s^1$: $10 - K$</p></div>
+      <div class="card step"><span class="n">6</span><h3>Ache o K<sub>u</sub></h3><p class="usa"><b>Você só usa:</b> <span>$10 - K$</span></p><p>O limite é quando essa linha dá <b>zero</b>:</p>$$10 - K = 0 \Rightarrow K_u = 10$$<p class="why">Por quê: abaixo de 10 o balanço morre, acima cresce. No 10 ele fica para sempre.</p><p class="anote"><b>Anote:</b> $K_u = 10$</p></div>
+      <div class="card step"><span class="n">7</span><h3>Volte na linha s²</h3><p class="usa"><b>Você só usa:</b> <span>$K_u = 10$</span> <span>linha $s^2$: 6 e 6 + 6K</span></p><p>Ela era 6 e 6 + 6K. Coloque o 10 no lugar do K:</p>$$6 + 6\cdot10 = 66$$<p>A linha virou $6s^2 + 66$.</p></div>
+      <div class="card step"><span class="n">8</span><h3>Ache o ω</h3><p class="usa"><b>Você só usa:</b> <span>$6s^2 + 66$</span></p><p>Iguale a zero:</p>$$6s^2 + 66 = 0 \Rightarrow s^2 = -11$$$$\omega = \sqrt{11} \approx 3{,}32\ \text{rad/s}$$<p class="why">ω é a rapidez do balanço. O sinal de menos vira o j: polos em $\pr{\pm 3{,}32j}$.</p><p class="anote"><b>Anote:</b> $\omega = 3{,}32$</p></div>
+      <div class="card step"><span class="n">9</span><h3>Ache o P<sub>u</sub></h3><p class="usa"><b>Você só usa:</b> <span>$\omega = 3{,}32$</span></p><p>Transforme a rapidez em tempo:</p>$$P_u = \frac{2\pi}{\omega} = \frac{6{,}28}{3{,}32} \approx 1{,}89\ \text{s}$$<p class="anote"><b>Anote:</b> $P_u = 1{,}89$ s</p></div>
     </div>
-    <div class="card step"><span class="n">2</span>
-      <h3>Monte a tabela de Routh</h3>
-      <p>As duas primeiras linhas são os coeficientes em zigue-zague. A linha $s^1$ é a cruz: (6 · 11 − 1 · (6 + 6K)) ÷ 6. A última repete o $6 + 6K$.</p>
-      <table class="t routh">
-        <tr><th>$s^3$</th><td>1</td><td>11</td></tr>
-        <tr><th>$s^2$</th><td>6</td><td>6 + 6K</td></tr>
-        <tr><th>$s^1$</th><td class="hl">$\frac{60 - 6K}{6} = 10 - K$</td><td>0</td></tr>
-        <tr><th>$s^0$</th><td>6 + 6K</td><td></td></tr>
-      </table>
+    <h4 class="rpart">Depois: usar a tabela</h4>
+    <div class="steps umpor" data-fim="#t32|Treinar com a T32">
+      <div class="card step"><span class="n">1</span><h3>Ache o K<sub>p</sub></h3><p class="usa"><b>Você só usa:</b> <span>$K_u = 10$</span></p><p>A linha do PID diz:</p>$$K_p = 0{,}6\,K_u = 0{,}6\cdot10 = 6$$<p class="anote"><b>Anote:</b> $K_p = 6$</p></div>
+      <div class="card step"><span class="n">2</span><h3>Ache o T<sub>i</sub></h3><p class="usa"><b>Você só usa:</b> <span>$P_u = 1{,}89$</span></p><p>Agora só o P<sub>u</sub>. Metade:</p>$$T_i = \frac{P_u}{2} = \frac{1{,}89}{2} \approx 0{,}95\ \text{s}$$<p class="anote"><b>Anote:</b> $T_i = 0{,}95$ s</p></div>
+      <div class="card step"><span class="n">3</span><h3>Ache o T<sub>d</sub></h3><p class="usa"><b>Você só usa:</b> <span>$P_u = 1{,}89$</span></p><p>O P<sub>u</sub> dividido por 8:</p>$$T_d = \frac{P_u}{8} = \frac{1{,}89}{8} \approx 0{,}24\ \text{s}$$<p class="anote"><b>Anote:</b> $T_d = 0{,}24$ s</p></div>
+      <div class="card step"><span class="n">4</span><h3>Sua vez</h3><p class="usa"><b>Você só usa:</b> <span>$K_u = 20$</span></p><p>Outra questão deu $K_u = 20$ e $P_u = 4$ s. Use $K_p = 0{,}6\,K_u$.</p><div class="chk"><p>Quanto dá o K<sub>p</sub> do PID?</p><div class="ops"><button type="button" data-ok>12</button><button type="button">2,4</button><button type="button">20</button></div><p class="porque">$0{,}6\cdot20 = 12$. Se deu 2,4, você usou o P<sub>u</sub>.</p></div></div>
     </div>
-    <div class="card step"><span class="n">3</span>
-      <h3>K<sub>u</sub>: o K que zera a linha s¹</h3>
-      $$10 - K = 0 \Rightarrow K_u = 10$$
-      <p class="why">Por quê: linha $s^1$ zerada é o limite entre estável e instável. Dois polos ficam em cima do eixo, e a saída oscila para sempre.</p>
-    </div>
-    <div class="card step"><span class="n">4</span>
-      <h3>ω: a linha s² com K = K<sub>u</sub></h3>
-      <p>O último número vira $6 + 6\cdot10 = 66$:</p>
-      $$6s^2 + 66 = 0 \Rightarrow s^2 = -11 \Rightarrow s = \pr{\pm j\,3{,}32}$$
-      $$\omega = \sqrt{11} \approx 3{,}32\ \text{rad/s}$$
-    </div>
-    <div class="card step"><span class="n">5</span>
-      <h3>P<sub>u</sub>: o tempo de um balanço</h3>
-      $$P_u = \frac{2\pi}{\omega} = \frac{6{,}28}{3{,}32} \approx 1{,}89\ \text{s}$$
-      <p class="why">Não use ω no lugar de P<sub>u</sub> na tabela. A tabela quer <b>segundos</b>.</p>
-    </div>
-    <div class="card step"><span class="n">6</span>
-      <h3>Pegue a linha da tabela</h3>
-      <table class="t">
+    <div class="card answer"><p><b>Resposta (PID):</b> K<sub>p</sub> = 6 · T<sub>i</sub> ≈ 0,95 s · T<sub>d</sub> ≈ 0,24 s</p><p class="small">É a mesma planta da Parte 3. Lá deu 6,28, 0,86 e 0,22: testes diferentes, quase o mesmo PID.</p></div>
+    <details class="card extra"><summary>Pediram P ou PI? A tabela inteira</summary><table class="t">
         <tr><th></th><th>$K_p$</th><th>$T_i$</th><th>$T_d$</th></tr>
         <tr><td>P</td><td>$0{,}5\,K_u$</td><td>∞</td><td>0</td></tr>
         <tr><td>PI</td><td>$0{,}45\,K_u$</td><td>$\frac{P_u}{1{,}2}$</td><td>0</td></tr>
         <tr class="hlrow"><td>PID</td><td>$0{,}6\,K_u$</td><td>$\frac{P_u}{2}$</td><td>$\frac{P_u}{8}$</td></tr>
-      </table>
-    </div>
-    <div class="card step"><span class="n">7</span>
-      <h3>Substitua</h3>
-      $$K_p = 0{,}6\,K_u = 0{,}6\cdot10 = 6$$
-      $$T_i = \frac{P_u}{2} = \frac{1{,}89}{2} \approx 0{,}95\ \text{s}$$
-      $$T_d = \frac{P_u}{8} = \frac{1{,}89}{8} \approx 0{,}24\ \text{s}$$
-    </div>
-    <div class="card step"><span class="n">8</span>
-      <h3>Pediram PI? Só muda a linha</h3>
-      $$K_p = 0{,}45\,K_u = 0{,}45\cdot10 = 4{,}5$$
-      $$T_i = \frac{P_u}{1{,}2} = \frac{1{,}89}{1{,}2} \approx 1{,}58\ \text{s}$$
-    </div>
-    <div class="card answer"><p><b>Resposta (PID):</b> K<sub>p</sub> = 6 · T<sub>i</sub> ≈ 0,95 s · T<sub>d</sub> ≈ 0,24 s</p><p class="small">É a mesma planta da Parte 3. Lá deu 6,28, 0,86 e 0,22: testes diferentes, quase o mesmo PID.</p></div>
-    <div class="card tip">
-      <h3>Atalho para conferir (três polos, sem zeros)</h3>
-      <p>Com o de baixo aberto em $s^3 + a_2 s^2 + a_1 s + a_0$ e N em cima:</p>
+      </table><p>PI com os mesmos números:</p>$$K_p = 0{,}45\,K_u = 0{,}45\cdot10 = 4{,}5$$$$T_i = \frac{P_u}{1{,}2} = \frac{1{,}89}{1{,}2} \approx 1{,}58\ \text{s}$$</details>
+    <details class="card extra"><summary>Atalho para conferir (três polos, sem zeros)</summary><p>Com o de baixo aberto em $s^3 + a_2 s^2 + a_1 s + a_0$ e N em cima:</p>
       $$K_u = \frac{a_2\,a_1 - a_0}{N} = \frac{6\cdot11 - 6}{6} = 10 \qquad \omega = \sqrt{a_1} = \sqrt{11}$$
       <p>Na Processual 2 (item 2a), $\frac{20}{(s+1)(s+2)(s+5)}$ abre em $s^3 + 8s^2 + 17s + 10$: $K_u = \frac{8\cdot17 - 10}{20} = 6{,}3$ e $\omega = \sqrt{17}$.</p>
-    </div>
-
-    <h3 class="rpart" id="rg5">Parte 5 · Dos tempos aos ganhos, e o ajuste fino</h3>
+    </details>
+    </details>
+    <details class="rparte" id="rg5"><summary><span>Parte 5 · Ganhos e ajuste fino</span><small>A questão pede K<sub>i</sub> e K<sub>d</sub>, ou manda melhorar a resposta</small></summary>
     <p class="exq"><b>Exemplo:</b> continue o PID da Parte 4: $K_p = 6$, $T_i = 0{,}95$ s, $T_d = 0{,}24$ s.</p>
-    <div class="card step"><span class="n">1</span>
-      <h3>K<sub>i</sub>: divida pelo tempo</h3>
-      $$K_i = \frac{K_p}{T_i} = \frac{6}{0{,}95} \approx 6{,}3$$
-      <p class="why">Como divide, T<sub>i</sub> <b>maior</b> é I mais <b>fraco</b>. Pegadinha boa de verdadeiro ou falso.</p>
+    <h4 class="rpart">Primeiro: achar K<sub>i</sub> e K<sub>d</sub></h4>
+    <div class="steps umpor">
+      <div class="card step"><span class="n">1</span><h3>K<sub>i</sub>: divida</h3><p class="usa"><b>Você só usa:</b> <span>$K_p = 6$</span> <span>$T_i = 0{,}95$</span></p>$$K_i = \frac{K_p}{T_i} = \frac{6}{0{,}95} \approx 6{,}3$$<p class="anote"><b>Anote:</b> $K_i = 6{,}3$</p><div class="chk"><p>Se o T<sub>i</sub> aumentar, o I fica...</p><div class="ops"><button type="button">mais forte</button><button type="button" data-ok>mais fraco</button></div><p class="porque">Está dividindo: embaixo maior, resultado menor.</p></div></div>
+      <div class="card step"><span class="n">2</span><h3>K<sub>d</sub>: multiplique</h3><p class="usa"><b>Você só usa:</b> <span>$K_p = 6$</span> <span>$T_d = 0{,}24$</span></p>$$K_d = K_p\,T_d = 6\cdot0{,}24 \approx 1{,}4$$<p class="anote"><b>Anote:</b> $K_d = 1{,}4$</p></div>
+      <div class="card step"><span class="n">3</span><h3>Escreva o controlador</h3><p class="usa"><b>Você só usa:</b> <span>$K_p = 6$</span> <span>$K_i = 6{,}3$</span> <span>$K_d = 1{,}4$</span></p><p>Encaixe os três números:</p>$$C(s) = K_p + \frac{K_i}{s} + K_d\,s$$$$C(s) = 6 + \frac{6{,}3}{s} + 1{,}4\,s$$</div>
     </div>
-    <div class="card step"><span class="n">2</span>
-      <h3>K<sub>d</sub>: multiplique pelo tempo</h3>
-      $$K_d = K_p\,T_d = 6\cdot0{,}24 \approx 1{,}4$$
-      <p class="why">Aqui multiplica: T<sub>d</sub> maior é D mais forte.</p>
+    <h4 class="rpart">Depois: ler o gráfico e ajustar</h4>
+    <div class="steps umpor">
+      <div class="card step"><span class="n">1</span><h3>Calcule o overshoot</h3><p class="usa"><b>Você só usa:</b> <span>pico = 1,44</span> <span>final = 1</span></p><p>Quanto passou do final, em porcentagem:</p>$$\%UP = \frac{\text{pico} - \text{final}}{\text{final}}\cdot100$$$$\%UP = \frac{1{,}44 - 1}{1}\cdot100 = 44\%$$</div>
+      <div class="card step"><span class="n">2</span><h3>Calcule o erro</h3><p class="usa"><b>Você só usa:</b> <span>pedido = 1</span> <span>final = 1</span></p><p>O que pediu menos onde parou:</p>$$e = 1 - 1 = 0$$<p>A memória (I) zerou o erro.</p></div>
+      <div class="card step"><span class="n">3</span><h3>44% é normal?</h3><p>É. A tabela veio da experiência com outras máquinas, não da sua. Ela dá um <b>ponto de partida</b>.</p><p>Consertar isso se chama <b>ajuste fino</b>. Mexa em <b>um botão por vez</b>.</p></div>
+      <div class="card step"><span class="n">4</span><h3>Passou muito do ponto?</h3><p>Use as três palavras:</p><ul class="clean"><li>Menos <b>força</b>: diminua o K<sub>p</sub>.</li><li>Menos <b>memória</b>: diminua o K<sub>i</sub> (aumente o T<sub>i</sub>).</li><li>Mais <b>freio</b>: aumente o K<sub>d</sub> (aumente o T<sub>d</sub>).</li></ul></div>
+      <div class="card step"><span class="n">5</span><h3>Demora para tirar o erro?</h3><p>Falta <b>memória</b>: aumente o K<sub>i</sub> (diminua o T<sub>i</sub>).</p><div class="chk"><p>Passa muito do ponto. O que ajuda?</p><div class="ops"><button type="button">Aumentar K<sub>p</sub></button><button type="button" data-ok>Aumentar K<sub>d</sub></button></div><p class="porque">Mais freio. Aumentar K<sub>p</sub> daria mais força ainda.</p></div></div>
+      <div class="card step"><span class="n">6</span><h3>Antes e depois</h3><table class="t"><tr><th></th><th>K<sub>p</sub></th><th>K<sub>i</sub></th><th>K<sub>d</sub></th><th>%UP</th></tr><tr><td>ZN puro</td><td>6</td><td>6,3</td><td>1,4</td><td class="r">44%</td></tr><tr><td>Ajustado</td><td>4</td><td>3</td><td>2</td><td class="g">6%</td></tr></table><p>Menos força, menos memória, mais freio. O erro continuou 0, porque o I não foi desligado.</p></div>
     </div>
-    <div class="card step"><span class="n">3</span>
-      <h3>Escreva o controlador</h3>
-      $$C(s) = K_p\left(1 + \frac{1}{T_i\,s} + T_d\,s\right) = K_p + \frac{K_i}{s} + K_d\,s$$
-      $$C(s) = 6 + \frac{6{,}3}{s} + 1{,}4\,s = \frac{1{,}4s^2 + 6s + 6{,}3}{s}$$
-    </div>
-    <div class="card step"><span class="n">4</span>
-      <h3>Leia a resposta: erro e overshoot</h3>
-      <p>Com esse PID, o pico é 1,44 e o valor final é 1:</p>
-      $$\%UP = \frac{\text{pico} - \text{final}}{\text{final}}\cdot100$$
-      $$\%UP = \frac{1{,}44 - 1}{1}\cdot100 = 44\%$$
-      $$e = 1 - \text{final} = 1 - 1 = 0$$
-      <p class="why">O I zerou o erro, mas passou muito do ponto. Isso é <b>normal</b> no ZN: a tabela é só o ponto de partida.</p>
-    </div>
-    <div class="card step"><span class="n">5</span>
-      <h3>Faça o ajuste fino, um botão por vez</h3>
-      <table class="t">
-        <tr><th>O que você viu</th><th>Mexa em</th><th>Porque</th></tr>
-        <tr><td>passa muito do ponto</td><td><b>diminua K<sub>p</sub></b></td><td>empurra com menos força</td></tr>
-        <tr><td>ainda passa</td><td><b>aumente T<sub>i</sub></b> (K<sub>i</sub> menor)</td><td>o I acumula menos</td></tr>
-        <tr><td>quer frear sem ficar lento</td><td><b>aumente T<sub>d</sub></b> (K<sub>d</sub> maior)</td><td>o D alivia antes de passar</td></tr>
-        <tr><td>demora para tirar o erro</td><td><b>diminua T<sub>i</sub></b> (K<sub>i</sub> maior)</td><td>o I cobra mais rápido</td></tr>
-      </table>
-    </div>
-    <div class="card step"><span class="n">6</span>
-      <h3>Compare antes e depois</h3>
-      <table class="t">
-        <tr><th></th><th>K<sub>p</sub></th><th>K<sub>i</sub></th><th>K<sub>d</sub></th><th>%UP</th><th>Erro</th></tr>
-        <tr><td>ZN puro</td><td>6</td><td>6,3</td><td>1,4</td><td class="r">44%</td><td>0</td></tr>
-        <tr><td>Ajustado</td><td>4</td><td>3</td><td>2</td><td class="g">6%</td><td>0</td></tr>
-      </table>
-      <p class="why">O erro continuou 0 porque o I não foi desligado. Na Processual 2 foi igual: o overshoot caiu de 44% a 70% para 1% a 2%, com erro zero.</p>
-    </div>
-    <div class="card"><h3>Antes e depois do ajuste</h3><p>Mesma planta. A vermelha é o ZN puro, a verde é depois do ajuste fino.</p><div class="graf" data-g="ajuste"></div></div>
-    <div class="card tip"><h3>Frases prontas para justificar</h3>
-      <ul class="clean">
+    <div class="card"><h3>O ajuste no gráfico</h3><p>A vermelha é o ZN puro. A verde é depois do ajuste.</p><div class="graf" data-g="ajuste"></div></div>
+    <details class="card extra"><summary>Frases prontas para justificar na discursiva</summary><ul class="clean">
         <li><b>O que é ZN?</b> Um método empírico: dá uma primeira aproximação dos ganhos a partir de um teste na planta.</li>
         <li><b>Por que ajuste fino?</b> Porque a tabela sai de experiência, não da sua planta, e costuma dar overshoot alto.</li>
         <li><b>Por que desligar o I e o D no método 2?</b> Porque a tabela foi feita medindo o limite só com o P.</li>
         <li><b>Por que PID e não P?</b> O I elimina o erro ao degrau e o D amortece a resposta.</li>
-      </ul>
-    </div>
+      </ul></details>
+    </details>
+    <details class="card extra rvideo"><summary>Vídeo: a receita inteira</summary><video controls preload="metadata" playsinline src="../videos/receita-g.mp4"></video></details>
   </article>
 </section>
 
@@ -2313,6 +2178,42 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     </details>
   </article>
   <h3 class="tgroup" id="tg11">Controladores e Ziegler-Nichols <a href="#p21">revisar</a></h3>
+  <h4 class="rpart">Sem conta: as conceituais</h4>
+  <article id="conceituais" class="q" data-provas="P2·Q5 P2·Q6 P2·Q7 P2·Q8">
+    <header><b>Conceituais</b> Uma frase por vez</header>
+    <div class="card recbox"><h3>Para resolver questões assim: <a href="#rg1">ver receita</a></h3><ol><li>Quais letras tem? P é força, I é memória, D é freio</li><li>A frase fala de quê? Erro, overshoot, polo ou método</li><li>De quem é isso? Se a letra não bate, é falso</li></ol></div>
+    <div class="baralho" data-grupos="p:Só P;i:Só I;d:Só D;m:Polos e zeros;z:Ziegler-Nichols;*:Tudo misturado">
+      <div class="chk" data-g="p"><p>Aumentar o K<sub>p</sub> costuma deixar a resposta mais rápida.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">P é <b>força</b>: pisa mais, chega antes.</p></div>
+      <div class="chk" data-g="p"><p>O P elimina o erro ao degrau de uma planta tipo 0.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">Erro zero daria <b>força</b> zero. O P só reduz.</p></div>
+      <div class="chk" data-g="p"><p>Aumentar o K<sub>p</sub> reduz o overshoot.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">Mais <b>força</b> passa mais do ponto.</p></div>
+      <div class="chk" data-g="p"><p>Em planta tipo 0, aumentar o K<sub>p</sub> diminui o erro, mas não zera.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">Mais <b>força</b>, falta menos. Mas sempre sobra um pouco.</p></div>
+      <div class="chk" data-g="p"><p>K<sub>p</sub> alto demais pode deixar o sistema instável.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque"><b>Força</b> demais: o balanço cresce em vez de morrer.</p></div>
+      <div class="chk" data-g="i"><p>O I serve para eliminar o erro de regime ao degrau.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">I é <b>memória</b>: insiste até faltar zero.</p></div>
+      <div class="chk" data-g="i"><p>O I olha a velocidade com que o erro muda.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">Velocidade é com o <b>freio</b> (D). O I soma o passado.</p></div>
+      <div class="chk" data-g="i"><p>O I pode aumentar o overshoot.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">A <b>memória</b> chega cheia e continua empurrando.</p></div>
+      <div class="chk" data-g="i"><p>Quando o erro chega a zero, a ação do I também vira zero.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">A <b>memória</b> guarda a soma. Ela só para de crescer.</p></div>
+      <div class="chk" data-g="i"><p>A função principal do I é reduzir o overshoot.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">Quem reduz é o <b>freio</b> (D). O I zera o erro.</p></div>
+      <div class="chk" data-g="i"><p>Um erro pequeno que não some faz a ação do I crescer.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">Ele vai para a <b>memória</b> e vai somando.</p></div>
+      <div class="chk" data-g="d"><p>O D ajuda a reduzir o overshoot.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">D é <b>freio</b>: alivia antes de passar.</p></div>
+      <div class="chk" data-g="d"><p>O D elimina o erro de regime permanente.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">Erro parado não tem velocidade: o <b>freio</b> faz zero.</p></div>
+      <div class="chk" data-g="d"><p>Com o erro parado em 3, a ação do D vale zero.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">Nada está mudando, então o <b>freio</b> não age.</p></div>
+      <div class="chk" data-g="d"><p>O D reduz o amortecimento do sistema.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque"><b>Freio</b> amortece mais, não menos.</p></div>
+      <div class="chk" data-g="d"><p>O D se dá mal com sinal cheio de ruído.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">O tremor muda muito rápido, e o <b>freio</b> reage a cada tremidinha.</p></div>
+      <div class="chk" data-g="m"><p>O PD adiciona um polo na origem.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">Polo na origem só com a letra <b>I</b>. PD não tem.</p></div>
+      <div class="chk" data-g="m"><p>O PI adiciona um polo na origem.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">Tem a letra <b>I</b>.</p></div>
+      <div class="chk" data-g="m"><p>O PD adiciona um zero.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">2 letras, tira 1: <b>1 zero</b>.</p></div>
+      <div class="chk" data-g="m"><p>O PID adiciona 1 polo na origem e 2 zeros.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">Tem I: 1 polo. 3 letras, tira 1: <b>2 zeros</b>.</p></div>
+      <div class="chk" data-g="m"><p>O P sozinho adiciona um zero.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">1 letra, tira 1: <b>nenhum</b>. É só um ganho.</p></div>
+      <div class="chk" data-g="m"><p>Para zerar o erro ao degrau de uma planta tipo 0, basta trocar o P por um PD.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">Falta a <b>memória</b>. Precisa de PI ou PID.</p></div>
+      <div class="chk" data-g="z"><p>A curva de reação é feita em malha aberta.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque"><b>Curva = aberta</b> = L e T.</p></div>
+      <div class="chk" data-g="z"><p>O método da oscilação é feito em malha aberta.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque"><b>Oscilação = fechada</b> = K<sub>u</sub> e P<sub>u</sub>.</p></div>
+      <div class="chk" data-g="z"><p>Na curva de reação, você lê K<sub>u</sub> e P<sub>u</sub>.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">Na <b>curva</b> você lê L e T.</p></div>
+      <div class="chk" data-g="z"><p>No método da oscilação, o I e o D ficam desligados.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">O teste sobe <b>só o P</b> até o limite.</p></div>
+      <div class="chk" data-g="z"><p>P<sub>u</sub> é o tempo de um balanço completo.</p><div class="ops"><button type="button" data-ok>Verdadeiro</button><button type="button">Falso</button></div><p class="porque">É o período da oscilação, em <b>segundos</b>.</p></div>
+      <div class="chk" data-g="z"><p>Os dois métodos de Ziegler-Nichols usam malha fechada.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">A <b>curva</b> é aberta. Só a oscilação é fechada.</p></div>
+      <div class="chk" data-g="z"><p>Os ganhos da tabela já são os definitivos.</p><div class="ops"><button type="button">Verdadeiro</button><button type="button" data-ok>Falso</button></div><p class="porque">São o <b>ponto de partida</b>. Depois vem o ajuste fino.</p></div>
+    </div>
+  </article>
   <article id="t29" class="q" data-provas="P2·Q5 P2·Q6 P2·Q7" data-outras="Lista 2º bim Q7">
     <header><b>T29</b> Qual controlador?</header>
     <p>Qual ação usar quando você quer:</p><ul class="alts"><li><b>a)</b><span>zerar o erro ao degrau</span></li><li><b>b)</b><span>reduzir o overshoot</span></li><li><b>c)</b><span>deixar mais rápido e diminuir o erro, sem zerar?</span></li></ul>
@@ -2335,6 +2236,7 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
       <div class="card answer"><p><b>Resposta:</b> F, F, V, V</p></div>
     </details>
   </article>
+  <h4 class="rpart">Com conta: Ziegler-Nichols</h4>
   <article id="t31" class="q" data-provas="P2·Q8" data-outras="Lista 2º bim Q8">
     <header><b>T31</b> ZN pela curva de reação</header>
     <p>No teste ao degrau em malha aberta você leu $L = 0{,}5$ s e $T = 4$ s. Ache Kp, Ti e Td de um PID.</p>
@@ -2409,6 +2311,6 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
 <script src="../assets/vendor/katex/katex.min.js"></script>
 <script src="../assets/vendor/katex/auto-render.min.js"></script>
 <script src="graficos.js?v=2"></script>
-<script src="final.js?v=3"></script>
+<script src="final.js?v=4"></script>
 </body>
 </html>
