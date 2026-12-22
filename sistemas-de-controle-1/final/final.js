@@ -97,6 +97,81 @@
     const g=document.createElement('div');g.className='steps';c.before(g);
     let n=c;while(n&&n.matches('.card.step')){const p=n.nextElementSibling;g.appendChild(n);n=p;}
   });
+  document.querySelectorAll('[data-umpor] .steps').forEach(g=>g.classList.add('umpor'));
+})();
+
+/* Uma tela por vez (.umpor), pergunta curta (.chk) e baralho das conceituais (.baralho) */
+(function(){
+  document.documentElement.classList.add('js');
+  const cria=(tag,cls,txt)=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt||'';if(tag==='button')e.type='button';return e;};
+
+  document.querySelectorAll('.umpor').forEach(g=>{
+    const cs=[...g.children]; if(cs.length<2) return;
+    let i=0,um=true;
+    const ctl=cria('div','umctl'),onde=cria('span',''),volta=cria('button','bt','Voltar'),vai=cria('button','bt vai','Próximo'),todos=cria('button','todos');
+    onde.setAttribute('aria-live','polite');
+    let fim=null;
+    if(g.dataset.fim){const [href,txt]=g.dataset.fim.split('|');fim=cria('a','bt vai',txt);fim.href=href;}
+    ctl.append(onde,volta,vai); if(fim) ctl.append(fim); ctl.append(todos); g.after(ctl);
+    const mostra=()=>{
+      const ult=i===cs.length-1;
+      g.classList.toggle('um',um); cs.forEach((c,k)=>c.classList.toggle('on',k===i));
+      onde.textContent=um?`Passo ${i+1} de ${cs.length}`:`${cs.length} passos`;
+      volta.style.display=um?'':'none'; volta.disabled=i===0;
+      vai.style.display=um&&!(ult&&fim)?'':'none'; vai.textContent=ult?'Recomeçar':'Próximo';
+      if(fim) fim.style.display=um&&ult?'':'none';
+      todos.textContent=um?'Ver todos os passos juntos':'Voltar para um passo por vez';
+    };
+    // Se o começo do passo ficou fora da tela, volta para ele
+    const topo=()=>{const y=g.getBoundingClientRect().top;if(y<60) window.scrollBy(0,y-70);};
+    volta.onclick=()=>{i--;mostra();topo();};
+    vai.onclick=()=>{i=(i+1)%cs.length;mostra();topo();};
+    todos.onclick=()=>{um=!um;mostra();topo();};
+    mostra();
+  });
+
+  function responde(c,b){
+    if(c.classList.contains('feita')) return null;
+    c.classList.add('feita');
+    c.querySelectorAll('.ops button').forEach(x=>{x.disabled=true;if('ok' in x.dataset)x.classList.add('certa');});
+    const certo='ok' in b.dataset; if(!certo) b.classList.add('errada');
+    return certo;
+  }
+  document.querySelectorAll('.chk').forEach(c=>{
+    c.querySelector('.porque').setAttribute('role','status');
+    if(!c.closest('.baralho')) c.addEventListener('click',e=>{const b=e.target.closest('.ops button');if(b) responde(c,b);});
+  });
+
+  document.querySelectorAll('.baralho').forEach(el=>{
+    const cartas=[...el.querySelectorAll('.chk')],pilhas=cria('div','pilhas'),mesa=cria('div','mesa');
+    let fila=[],grupo,total,primeira,erradas;
+    const limpa=c=>{const n=c.cloneNode(true);n.classList.remove('feita');return n;};
+    function comeca(g){
+      grupo=g; fila=cartas.filter(c=>g==='*'||c.dataset.g===g);
+      if(g==='*') for(let i=fila.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fila[i],fila[j]]=[fila[j],fila[i]];}
+      total=fila.length; primeira=0; erradas=new Set();
+      pilhas.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
+      carta();
+    }
+    function carta(){
+      mesa.innerHTML='';
+      if(!fila.length){
+        mesa.append(cria('small','','Fim da pilha'));
+        const p=cria('p','',`Você acertou ${primeira} de ${total} de primeira.`+(erradas.size?' As que errou voltaram até você acertar.':'')); mesa.append(p);
+        const b=cria('button','bt vai','Fazer de novo'); b.onclick=()=>comeca(grupo); mesa.append(b); return;
+      }
+      const o=fila.shift(),c=limpa(o);
+      mesa.append(cria('small','',(fila.length?`Faltam ${fila.length+1}`:'Última')+(erradas.has(o)?' · essa voltou':'')),c);
+      c.addEventListener('click',e=>{
+        const b=e.target.closest('.ops button'); if(!b) return;
+        const r=responde(c,b); if(r===null) return;
+        if(!r){erradas.add(o);fila.push(o);} else if(!erradas.has(o)) primeira++;
+        const n=cria('button','bt vai',fila.length?'Próxima':'Ver resultado'); n.onclick=carta; c.after(n); n.focus({preventScroll:true});
+      });
+    }
+    el.dataset.grupos.split(';').forEach(x=>{const [g,t]=x.split(':'),b=cria('button','',t);b.dataset.g=g;b.onclick=()=>comeca(g);pilhas.append(b);});
+    el.prepend(pilhas,mesa); comeca(el.dataset.grupos[0]);
+  });
 })();
 
 /* ===== Páginas em vez de scroll infinito =====
