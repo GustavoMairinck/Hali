@@ -411,7 +411,7 @@
     <h4 class="rpart">Teste rápido</h4>
     <details class="card extra"><summary>Polos em −1 e ±2j. Classifique.</summary><p><b>Marginal</b>: par simples no eixo e o resto à esquerda.</p></details>
     <details class="card extra"><summary>$\frac{s-1}{s^2+2s+10}$ é estável?</summary><p><b>Sim.</b> Embaixo é 2ª ordem com tudo positivo. O zero em +1 não importa.</p></details>
-    <p class="goto">Na prova: <a href="#b1">P2·Q1</a> e <a href="#a9">P1·Q9</a>.</p>
+    <p class="goto">Na prova: <a href="#b1">P2·Q1</a> e <a href="#a9">P1·Q9</a>. Passo a passo: <a href="#rc1">Receita C, parte 1</a>.</p>
   </article>
   <!-- PARADA 14 -->
   <article id="p14" class="parada" data-bloco="Estabilidade" data-nome="Critério de Routh-Hurwitz">
@@ -863,7 +863,7 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     $$\text{I: } \frac{2}{s^3+s+1} \qquad \text{II: } \frac{s+1}{s^3-s^2+s+2} \qquad \text{III: } \frac{s+10}{s^3+s^2+s}$$
     <ul class="alts"><li><b>A)</b><span>todos estáveis</span></li><li><b>B)</b><span>I e II estáveis, III instável</span></li><li><b>C)</b><span>I estável, II marg., III instáveis</span></li><li><b>D)</b><span>I marginal, II e III instáveis</span></li><li><b>E)</b><span>I, II e III instáveis</span></li></ul>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p13">ver parada 13</a></h3><ol><li>Tem sinal negativo? → instável</li><li>Falta potência? Fatore e ache os polos no eixo</li><li>Todos positivos e 3ª ordem: teste a₂·a₁ &gt; a₀</li><li>Decida</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc1">ver receita</a></h3><ol><li>Tem sinal negativo? → instável</li><li>Falta potência? Fatore e ache os polos no eixo</li><li>Todos positivos e 3ª ordem: teste a₂·a₁ &gt; a₀</li><li>Decida</li></ol></div>
       <div class="card step"><span class="n">I</span>
         <h3>$s^3 + 0s^2 + s + 1$: falta o $s^2$</h3>
         <p>Atalho 2: falta potência → <b>não é estável</b>. Confirmando com Routh (o 0 vira $\varepsilon$):</p>
@@ -904,7 +904,7 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     <header><b>P2 · Q2</b> Routh com duas trocas de sinal <a href="#p14">parada 14</a></header>
     <p>Ao aplicar Routh-Hurwitz, observou-se <b>duas trocas de sinal</b> na primeira coluna. O que se pode afirmar?</p>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p14">ver parada 14</a></h3><ol><li>Escreva só os sinais da 1ª coluna</li><li>Conte as viradas (+ para − ou − para +)</li><li>Viradas = polos à direita; zero viradas = estável</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc1">ver receita</a></h3><ol><li>Escreva só os sinais da 1ª coluna</li><li>Conte as viradas (+ para − ou − para +)</li><li>Viradas = polos à direita; zero viradas = estável</li></ol></div>
       <div class="card step"><span class="n">1</span><p>Regra: <b>nº de trocas = nº de polos no semiplano direito</b>.</p></div>
       <div class="card step"><span class="n">2</span><p>2 trocas → 2 polos à direita → <b class="r">instável</b>.</p></div>
       <div class="card step"><span class="n">3</span><p>Elimina: A, B e E dizem "estável" (errado). C diz marginal (marginal seria linha de zeros, não troca de sinal).</p></div>
@@ -1017,7 +1017,7 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     $$G(s) = \frac{K\,\zb{(s+20)}}{\pr{s(s+2)(s+3)}}, \quad H = 1$$
     <p class="small">O enunciado escreve "$G_{MF}$", mas pede "malha aberta com realimentação unitária". Então é a G da malha aberta e temos que fechar a malha.</p>
     <details><summary>Ver resolução</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc">ver receita</a></h3><ol><li>Abra o de baixo, dois parênteses por vez</li><li>Some o N: D + N = 0</li><li>Monte a tabela em zigue-zague</li><li>Linha s¹ com a cruz</li><li>Cada elemento da 1ª coluna &gt; 0</li><li>Junte as condições (e ache K<sub>u</sub> se pedir)</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc2">ver receita</a></h3><ol><li>Abra o de baixo, dois parênteses por vez</li><li>Some o N: D + N = 0</li><li>Monte a tabela em zigue-zague</li><li>Linha s¹ com a cruz</li><li>Cada elemento da 1ª coluna &gt; 0</li><li>Junte as condições (e ache K<sub>u</sub> se pedir)</li></ol></div>
       <div class="card step"><span class="n">1</span>
         <h3>Equação característica: $D + N = 0$</h3>
         $$s(s+2)(s+3) + K(s+20) = 0$$
@@ -1154,7 +1154,7 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     <tr><td>"G<sub>MF</sub>", "FTMF" ou "T(s)"</td><td>Já está fechada. Não feche de novo.</td><td>Na P2·Q9 estava escrito G<sub>MF</sub>, mas o texto dizia malha aberta. <b>Leia a frase inteira.</b></td></tr>
     <tr><td>"natureza da resposta"</td><td>Só o ζ, ou o Δ (<a href="#re">Receita E</a>)</td><td>Tem número na frente do $s^2$? Divida tudo antes.</td></tr>
     <tr><td>"T<sub>p</sub>, %UP, T<sub>s</sub>, T<sub>r</sub>" e uma tabela</td><td>Especificações (<a href="#rb">Receita B</a>)</td><td>O valor da tabela ainda precisa ser <b>dividido por ω<sub>n</sub></b>.</td></tr>
-    <tr><td>"intervalo de K"</td><td>Routh com K (<a href="#rc">Receita C</a>)</td><td>São <b>duas</b> condições. Não esqueça $K &gt; 0$ da última linha.</td></tr>
+    <tr><td>"intervalo de K"</td><td>Routh com K (<a href="#rc2">Receita C</a>)</td><td>São <b>duas</b> condições. Não esqueça $K &gt; 0$ da última linha.</td></tr>
     <tr><td>"degrau", "rampa"</td><td>Erro de regime (<a href="#rd">Receita D</a>)</td><td>Troque a entrada e a linha da tabela muda. Sublinhe qual é.</td></tr>
     <tr><td>"função erro E(s)"</td><td>Uma <b>função</b> de s</td><td>Não é o valor do erro, nem a T(s).</td></tr>
     <tr><td>"trocas de sinal"</td><td>Trocas = polos à direita</td><td>Qualquer troca já é instável. Marginal é linha de zeros.</td></tr>
@@ -1206,7 +1206,8 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
       <tr><th>Se a questão disser...</th><th>Use</th></tr>
       <tr><td>"função de transferência em malha fechada", "FTMF", "realimentação unitária", "é estável?"</td><td><a href="#ra">Receita A</a></td></tr>
       <tr><td>"ζ", "ωn", "Tp", "%UP", "sobressinal", "Ts", "Tr", "esboce a resposta", "natureza da resposta"</td><td><a href="#rb">Receita B</a></td></tr>
-      <tr><td>"intervalo de K", "faixa de K", "Routh-Hurwitz", "ganho crítico", "Ku"</td><td><a href="#rc">Receita C</a></td></tr>
+      <tr><td>"estável, instável ou marginal", "trocas de sinal", "primeira coluna"</td><td><a href="#rc1">Receita C, parte 1</a></td></tr>
+      <tr><td>"intervalo de K", "faixa de K", "Routh-Hurwitz", "ganho crítico", "Ku"</td><td><a href="#rc2">Receita C, parte 2</a></td></tr>
       <tr><td>"erro de regime permanente", "degrau", "rampa", "função erro E(s)"</td><td><a href="#rd">Receita D</a></td></tr>
       <tr><td>"controlador proporcional de ganho Kp = ..."</td><td>Multiplique a G pelo Kp e siga a A ou a D</td></tr>
       <tr><td>"natureza da resposta", "criticamente amortecido", "massa-mola", "curvas A, B, C, D"</td><td><a href="#re">Receita E</a></td></tr>
@@ -1334,8 +1335,91 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
 
   <!-- RECEITA C -->
   <article id="rc" class="recipe">
-    <header><b>C</b> Routh com K (a discursiva da P2)</header>
-    <div class="card rvideo"><h3>Vídeo: a receita passo a passo</h3><video controls preload="metadata" playsinline src="../videos/receita-c.mp4"></video></div>
+    <header><b>C</b> Routh: classificar a estabilidade e achar o K</header>
+    <div class="card analogy"><p><b>Ideia:</b> pense numa bolinha que levou um empurrão. No fundo de uma tigela ela balança e volta: <b class="g">estável</b>. No topo de um morro ela rola e não volta mais: <b class="r">instável</b>. Num trilho em curva sem atrito, ela fica indo e voltando para sempre: <b class="y">marginal</b>. Routh diz qual dos três é o seu sistema <b>sem precisar achar os polos</b>.</p></div>
+    <p class="exq"><b>Cai assim:</b> "classifique em estável, instável ou marginal" (P2·Q1), "observou-se duas trocas de sinal na primeira coluna" (P2·Q2) e "ache o intervalo de K" (P2·Q9). As duas primeiras são a <a href="#rc1">Parte 1</a>. A do K é a <a href="#rc2">Parte 2</a>.</p>
+
+    <h3 class="rpart" id="rc1">Parte 1 · Classificar: estável, instável ou marginal?</h3>
+    <p class="exq"><b>Exemplo:</b> classifique os quatro sistemas pelo denominador. Se a questão já der a 1ª coluna pronta, pule para o passo 6.</p>
+    <ul class="alts"><li><b>A)</b><span>$s^3 + 4s^2 - 2s + 5$</span></li><li><b>B)</b><span>$s^3 + 9s$</span></li><li><b>C)</b><span>$s^3 + 3s^2 + 4s + 2$</span></li><li><b>D)</b><span>$s^3 + s^2 + 3s + 10$</span></li></ul>
+
+    <div class="card step"><span class="n">1</span>
+      <h3>Pegue só o de baixo e dê nome aos coeficientes</h3>
+      $$a_3\,s^3 + a_2\,s^2 + a_1\,s + a_0$$
+      <p>No C: $a_3 = 1$, $a_2 = 3$, $a_1 = 4$, $a_0 = 2$. Potência que não aparece vale 0.</p>
+      <p class="why">Por quê só o de baixo: os <span class="red">polos</span> moram nele, e são eles que decidem a estabilidade. Se a questão der $G(s)$ com realimentação unitária, some antes: D + N = 0.</p>
+    </div>
+    <div class="card step"><span class="n">2</span>
+      <h3>Tem sinal negativo misturado com positivo?</h3>
+      <p>Se tem, acabou: <b class="r">instável</b>. No A aparece $-2s$, então <b>A é instável</b>.</p>
+      <p class="why">Por quê: se todos os polos estivessem do lado esquerdo, todos os coeficientes sairiam com o mesmo sinal. Se vierem <b>todos</b> negativos, multiplique tudo por −1 e continue.</p>
+    </div>
+    <div class="card step"><span class="n">3</span>
+      <h3>Falta alguma potência?</h3>
+      <p>Se falta, <b>estável não é</b>. Resta saber qual dos outros dois:</p>
+      <ul class="clean">
+        <li><b>Falta o $a_0$:</b> ponha o s em evidência e ache os polos. Polos no eixo, sem repetir, e nenhum à direita → <b class="y">marginal</b>. Polo repetido no eixo, como $s^2$ → <b class="r">instável</b>.</li>
+        <li><b>Tem o $a_0$, mas falta $a_2$ ou $a_1$</b> (3ª ordem) → <b class="r">instável</b>.</li>
+      </ul>
+      <p>No B falta o $a_0$:</p>
+      $$s^3 + 9s = s\,(s^2 + 9) = 0$$
+      $$s = \pr{0} \;\text{ e }\; s = \pr{\pm 3j}$$
+      <p>Três polos em cima do eixo, todos diferentes: <b>B é marginal</b>.</p>
+    </div>
+    <div class="card step"><span class="n">4</span>
+      <h3>Todos positivos e 3ª ordem: compare dois produtos</h3>
+      <p>Os do meio ($a_2\cdot a_1$) contra os das pontas ($a_3\cdot a_0$):</p>
+      <table class="t">
+        <tr><th>Comparação</th><th>Conclusão</th></tr>
+        <tr><td>$a_2 a_1 > a_3 a_0$</td><td class="g">estável</td></tr>
+        <tr><td>$a_2 a_1 = a_3 a_0$</td><td class="y">marginal</td></tr>
+        <tr><td>$a_2 a_1 < a_3 a_0$</td><td class="r">instável</td></tr>
+      </table>
+      <p>C: $3\cdot 4 = 12$ e $1\cdot 2 = 2$. Como $12 > 2$, <b>C é estável</b>.</p>
+      <p>D: $1\cdot 3 = 3$ e $1\cdot 10 = 10$. Como $3 < 10$, <b>D é instável</b>.</p>
+      <p class="why">Essa conta é o começo da tabela de Routh: ela dá o sinal da linha $s^1$. Em 1ª e 2ª ordem nem precisa dela: todos positivos já é estável.</p>
+    </div>
+    <div class="card step"><span class="n">5</span>
+      <h3>Quer saber quantos polos estão à direita? Monte a tabela</h3>
+      <p>Também é o caminho para 4ª ordem ou mais. Nas duas linhas de cima vão os coeficientes em zigue-zague. A linha $s^1$ é a cruz, e a $s^0$ repete o $a_0$. No D:</p>
+      $$b_1 = \frac{a_2\,a_1 - a_3\,a_0}{a_2}$$
+      $$b_1 = \frac{1\cdot 3 - 1\cdot 10}{1} = -7$$
+      <table class="t routh">
+        <tr><th>$s^3$</th><td>1</td><td>3</td><td class="sg">+</td></tr>
+        <tr><th>$s^2$</th><td>1</td><td>10</td><td class="sg">+</td></tr>
+        <tr><th>$s^1$</th><td>−7</td><td>0</td><td class="sg r">−</td></tr>
+        <tr><th>$s^0$</th><td>10</td><td></td><td class="sg">+</td></tr>
+      </table>
+    </div>
+    <div class="card step"><span class="n">6</span>
+      <h3>Desça a 1ª coluna e conte as viradas</h3>
+      <p>Escreva só os sinais, de cima para baixo. Virada é cada vez que o sinal muda, de + para − ou de − para +.</p>
+      <table class="t">
+        <tr><th>1ª coluna e sinais</th><th>Viradas</th></tr>
+        <tr><td>$1,\ 1,\ -7,\ 10$ (o D)<br><b>+ + − +</b></td><td><b>2</b></td></tr>
+        <tr><td>$1,\ 2,\ -3,\ -1$<br><b>+ + − −</b></td><td><b>1</b></td></tr>
+        <tr><td>$1,\ 5,\ 4,\ 2$<br><b>+ + + +</b></td><td><b>0</b></td></tr>
+      </table>
+      <p class="why">Conte <b>viradas</b>, não números negativos. A primeira linha tem 1 negativo e 2 viradas. A segunda tem 2 negativos e 1 virada só.</p>
+    </div>
+    <div class="card step"><span class="n">7</span>
+      <h3>Decida: cada virada é um polo do lado direito</h3>
+      <table class="t">
+        <tr><th>O que apareceu</th><th>Conclusão</th></tr>
+        <tr><td>0 viradas, sem nenhum zero</td><td class="g">estável</td></tr>
+        <tr><td>1 ou mais viradas</td><td class="r">instável, com esse número de polos à direita</td></tr>
+        <tr><td>0 viradas, mas a linha $s^1$ deu toda zero</td><td class="y">marginal (3ª ordem): dois polos em cima do eixo</td></tr>
+      </table>
+      <p>O D teve 2 viradas: instável, com 2 polos no semiplano direito.</p>
+    </div>
+    <div class="card answer"><p><b>Resposta:</b></p><ul class="alts"><li><b>A)</b><span>instável</span></li><li><b>B)</b><span>marginal</span></li><li><b>C)</b><span>estável</span></li><li><b>D)</b><span>instável, com 2 polos à direita</span></li></ul></div>
+    <div class="card tip">
+      <h3>A pegadinha preferida</h3>
+      <p>"Todos os coeficientes são positivos, então é estável" só vale até a 2ª ordem. O D tem tudo positivo e é instável. Em 3ª ordem, faça sempre o teste do passo 4.</p>
+    </div>
+
+    <h3 class="rpart" id="rc2">Parte 2 · Achar o intervalo de K (a discursiva da P2)</h3>
+    <div class="card rvideo"><h3>Vídeo: achar o K passo a passo</h3><video controls preload="metadata" playsinline src="../videos/receita-c.mp4"></video></div>
     <div class="card analogy"><p><b>Ideia:</b> monte a tabela com o K dentro, como se ele fosse um número qualquer. No fim, exija que a primeira coluna seja toda positiva. Cada exigência vira uma continha de "K maior que" ou "K menor que".</p></div>
     <p class="exq"><b>Exemplo:</b> $G(s) = \dfrac{K}{(s+1)(s+2)(s+3)}$, realimentação unitária. Ache o intervalo de K.</p>
 
@@ -1638,7 +1722,7 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     </div>
     <div class="card step"><span class="n">3</span>
       <h3>Substitua (exemplo da oscilação)</h3>
-      <p>Do Routh (<a href="#rc">Receita C</a>) saiu $K_u = 20$ e $P_u = 3{,}14$ s. PID:</p>
+      <p>Do Routh (<a href="#rc2">Receita C</a>) saiu $K_u = 20$ e $P_u = 3{,}14$ s. PID:</p>
       $$K_p = 0{,}6\,K_u = 0{,}6\cdot20 = 12 \qquad T_i = \frac{P_u}{2} = \frac{3{,}14}{2} = 1{,}57\ \text{s} \qquad T_d = \frac{P_u}{8} = \frac{3{,}14}{8} \approx 0{,}39\ \text{s}$$
     </div>
     <div class="card step"><span class="n">4</span>
@@ -1869,12 +1953,12 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
       <div class="card answer"><p><b>Resposta:</b> subamortecida · ζ = 0,6 · ωn = 15 · Tp ≈ 0,262 s · %UP ≈ 9,5% · Ts ≈ 0,444 s · Tr ≈ 0,124 s</p></div>
     </details>
   </article>
-  <h3 class="tgroup" id="tg6">Estável, instável ou marginal? <a href="#p13">revisar</a></h3>
+  <h3 class="tgroup" id="tg6">Estável, instável ou marginal? <a href="#rc1">revisar</a></h3>
   <article id="t17" class="q" data-provas="P1·Q9 P2·Q1" data-outras="Processual 1 Q6|Lista 2º bim Q1">
     <header><b>T17</b> Classifique os 4</header>
     <ul class="alts"><li><b>a)</b><span>$\frac{5}{s^3+2s^2+3s+1}$</span></li><li><b>b)</b><span>$\frac{1}{s^3+2s^2-s+4}$</span></li><li><b>c)</b><span>$\frac{s+2}{s^3+4s}$</span></li><li><b>d)</b><span>$\frac{1}{s^3+s^2+2s+8}$</span></li></ul>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p13">ver parada 13</a></h3><ol><li>Tem sinal negativo? → instável</li><li>Falta potência? Fatore e ache os polos no eixo</li><li>Todos positivos e 3ª ordem: teste a₂·a₁ &gt; a₀</li><li>Decida</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc1">ver receita</a></h3><ol><li>Tem sinal negativo? → instável</li><li>Falta potência? Fatore e ache os polos no eixo</li><li>Todos positivos e 3ª ordem: teste a₂·a₁ &gt; a₀</li><li>Decida</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Sinal negativo?</h3><p>Só o b) tem ($-s$) → <b class='r'>instável</b>.</p></div>
       <div class="card step"><span class="n">2</span><h3>Falta potência?</h3><p>c) $s^3 + 4s = s(s^2+4)$ → polos $\pr{0}$ e $\pr{\pm2j}$, simples, no eixo → <b class='y'>marginal</b>.</p></div>
       <div class="card step"><span class="n">3</span><h3>Teste a₂·a₁ > a₀</h3><ul class="alts"><li><b>a)</b><span>$2\cdot3 = 6 > 1$ ✔</span></li><li><b>d)</b><span>$1\cdot2 = 2 < 8$ ✘.</span></li></ul></div>
@@ -1886,19 +1970,19 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     <header><b>T18</b> Leia a 1ª coluna</header>
     <p>A primeira coluna de Routh deu:</p><ul class="alts"><li><b>a)</b><span>$1,\ 3,\ -2,\ 5$</span></li><li><b>b)</b><span>$1,\ 2,\ 4,\ 6$</span></li></ul><p>O que você conclui?</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#p14">ver parada 14</a></h3><ol><li>Escreva só os sinais da 1ª coluna</li><li>Conte as viradas (+ para − ou − para +)</li><li>Viradas = polos à direita; zero viradas = estável</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc1">ver receita</a></h3><ol><li>Escreva só os sinais da 1ª coluna</li><li>Conte as viradas (+ para − ou − para +)</li><li>Viradas = polos à direita; zero viradas = estável</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Só os sinais</h3><ul class="alts"><li><b>a)</b><span>$+,+,-,+$</span></li><li><b>b)</b><span>$+,+,+,+$.</span></li></ul></div>
       <div class="card step"><span class="n">2</span><h3>Conte as viradas</h3><ul class="alts"><li><b>a)</b><span>+ → − e − → +: <b>2</b></span></li><li><b>b)</b><span><b>0</b>.</span></li></ul></div>
       <div class="card step"><span class="n">3</span><h3>Decida</h3><ul class="alts"><li><b>a)</b><span>2 polos à direita, instável</span></li><li><b>b)</b><span>estável.</span></li></ul></div>
       <div class="card answer"><p><b>Resposta:</b></p><ul class="alts"><li><b>a)</b><span>instável, 2 polos no semiplano direito</span></li><li><b>b)</b><span>estável</span></li></ul></div>
     </details>
   </article>
-  <h3 class="tgroup" id="tg7">Routh com K (discursiva) <a href="#rc">revisar</a></h3>
+  <h3 class="tgroup" id="tg7">Routh com K (discursiva) <a href="#rc2">revisar</a></h3>
   <article id="t19" class="q" data-provas="P2·Q9" data-outras="Lista 2º bim Q3">
     <header><b>T19</b> Intervalo de K</header>
     <p>$G(s) = \dfrac{K(s+10)}{s(s+1)(s+4)}$, realimentação unitária.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc">ver receita</a></h3><ol><li>Abra o de baixo, dois parênteses por vez</li><li>Some o N: D + N = 0</li><li>Monte a tabela em zigue-zague</li><li>Linha s¹ com a cruz</li><li>Cada elemento da 1ª coluna &gt; 0</li><li>Junte as condições (e ache K<sub>u</sub> se pedir)</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc2">ver receita</a></h3><ol><li>Abra o de baixo, dois parênteses por vez</li><li>Some o N: D + N = 0</li><li>Monte a tabela em zigue-zague</li><li>Linha s¹ com a cruz</li><li>Cada elemento da 1ª coluna &gt; 0</li><li>Junte as condições (e ache K<sub>u</sub> se pedir)</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Abra o de baixo</h3><p>$s(s+1)(s+4) = s(s^2+5s+4) = s^3 + 5s^2 + 4s$.</p></div>
       <div class="card step"><span class="n">2</span><h3>D + N = 0</h3><p>$s^3 + 5s^2 + (4+K)s + 10K = 0$.</p></div>
       <div class="card step"><span class="n">3</span><h3>Tabela (a conta da linha s¹ está no passo 4)</h3><table class='t routh'><tr><th>$s^3$</th><td>$1$</td><td>$4+K$</td></tr><tr><th>$s^2$</th><td>$5$</td><td>$10K$</td></tr><tr><th>$s^1$</th><td>$4-K$</td><td>$0$</td></tr><tr><th>$s^0$</th><td>$10K$</td><td></td></tr></table></div>
@@ -1912,7 +1996,7 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     <header><b>T20</b> Intervalo de K (2)</header>
     <p>$G(s) = \dfrac{K}{s(s+2)(s+5)}$, realimentação unitária. Ache o intervalo de K e o Ku.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc">ver receita</a></h3><ol><li>Abra o de baixo, dois parênteses por vez</li><li>Some o N: D + N = 0</li><li>Monte a tabela em zigue-zague</li><li>Linha s¹ com a cruz</li><li>Cada elemento da 1ª coluna &gt; 0</li><li>Junte as condições (e ache K<sub>u</sub> se pedir)</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc2">ver receita</a></h3><ol><li>Abra o de baixo, dois parênteses por vez</li><li>Some o N: D + N = 0</li><li>Monte a tabela em zigue-zague</li><li>Linha s¹ com a cruz</li><li>Cada elemento da 1ª coluna &gt; 0</li><li>Junte as condições (e ache K<sub>u</sub> se pedir)</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Abra o de baixo</h3><p>$s(s^2+7s+10) = s^3 + 7s^2 + 10s$.</p></div>
       <div class="card step"><span class="n">2</span><h3>D + N = 0</h3><p>$s^3 + 7s^2 + 10s + K = 0$.</p></div>
       <div class="card step"><span class="n">3</span><h3>Tabela (a conta da linha s¹ está no passo 4)</h3><table class='t routh'><tr><th>$s^3$</th><td>$1$</td><td>$10$</td></tr><tr><th>$s^2$</th><td>$7$</td><td>$K$</td></tr><tr><th>$s^1$</th><td>$\frac{70-K}{7}$</td><td>$0$</td></tr><tr><th>$s^0$</th><td>$K$</td><td></td></tr></table></div>
@@ -1926,7 +2010,7 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     <header><b>T21</b> Pegadinha: K mínimo</header>
     <p>$G(s) = \dfrac{K(s+1)}{s(s-1)(s+6)}$, realimentação unitária. Ache o intervalo de K.</p>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc">ver receita</a></h3><ol><li>Abra o de baixo, dois parênteses por vez</li><li>Some o N: D + N = 0</li><li>Monte a tabela em zigue-zague</li><li>Linha s¹ com a cruz</li><li>Cada elemento da 1ª coluna &gt; 0</li><li>Junte as condições (e ache K<sub>u</sub> se pedir)</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc2">ver receita</a></h3><ol><li>Abra o de baixo, dois parênteses por vez</li><li>Some o N: D + N = 0</li><li>Monte a tabela em zigue-zague</li><li>Linha s¹ com a cruz</li><li>Cada elemento da 1ª coluna &gt; 0</li><li>Junte as condições (e ache K<sub>u</sub> se pedir)</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>Abra o de baixo</h3><p>$s(s^2 + 5s - 6) = s^3 + 5s^2 - 6s$.</p></div>
       <div class="card step"><span class="n">2</span><h3>D + N = 0</h3><p>$s^3 + 5s^2 + (K - 6)s + K = 0$.</p></div>
       <div class="card step"><span class="n">3</span><h3>Tabela (a conta da linha s¹ está no passo 4)</h3><table class='t routh'><tr><th>$s^3$</th><td>$1$</td><td>$K-6$</td></tr><tr><th>$s^2$</th><td>$5$</td><td>$K$</td></tr><tr><th>$s^1$</th><td>$\frac{4K-30}{5}$</td><td>$0$</td></tr><tr><th>$s^0$</th><td>$K$</td><td></td></tr></table></div>
@@ -2082,7 +2166,7 @@ e_ant = e</pre><p>Isso roda a cada T segundos dentro do CLP ou do Arduino. Falta
     <header><b>T34</b> Routh + Ku + Ziegler-Nichols</header>
     <p>$G(s) = \dfrac{K}{s(s+1)(s+4)}$, realimentação unitária.</p><ul class="alts"><li><b>a)</b><span>Intervalo de K para estabilidade.</span></li><li><b>b)</b><span>K<sub>u</sub> e P<sub>u</sub>.</span></li><li><b>c)</b><span>Ganhos de um PID pelo método da oscilação.</span></li></ul>
     <details><summary>Ver como resolver</summary>
-      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc">receita C</a> e <a href="#rg">G</a></h3><ol><li>Equação característica: D + N = 0</li><li>Tabela de Routh e 1ª coluna &gt; 0</li><li>K<sub>u</sub> é o K que zera a linha s¹; a linha s² dá ω</li><li>P<sub>u</sub> = 2π ÷ ω</li><li>Tabela do ZN, linha PID</li></ol></div>
+      <div class="card recbox"><h3>Para resolver questões assim: <a href="#rc2">receita C</a> e <a href="#rg">G</a></h3><ol><li>Equação característica: D + N = 0</li><li>Tabela de Routh e 1ª coluna &gt; 0</li><li>K<sub>u</sub> é o K que zera a linha s¹; a linha s² dá ω</li><li>P<sub>u</sub> = 2π ÷ ω</li><li>Tabela do ZN, linha PID</li></ol></div>
       <div class="card step"><span class="n">1</span><h3>D + N = 0</h3><p>$s(s+1)(s+4) = s^3 + 5s^2 + 4s$ → $s^3 + 5s^2 + 4s + K = 0$.</p></div>
       <div class="card step"><span class="n">2</span><h3>Tabela</h3><table class="t routh"><tr><th>$s^3$</th><td>1</td><td>4</td></tr><tr><th>$s^2$</th><td>5</td><td>K</td></tr><tr><th>$s^1$</th><td>$\frac{5\cdot4-1\cdot K}{5} = \frac{20-K}{5}$</td><td>0</td></tr><tr><th>$s^0$</th><td>K</td><td></td></tr></table></div>
       <div class="card step"><span class="n">3</span><h3>Tudo &gt; 0</h3><p>$20 - K > 0 \Rightarrow K < 20$</p><p>$K > 0$</p><p>Junte: $0 < K < 20$.</p></div>
