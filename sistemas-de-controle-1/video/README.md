@@ -28,8 +28,9 @@ Se um roteiro mudar, gere de novo o áudio e o `audio-sync.js`, rode `mkjson.js`
 
 ## Vídeos das receitas (página final/)
 
-1. Edite `receitas/roteiro.py` (frases faladas + legenda + bloco visual). Rode `python3 receitas/roteiro.py`: gera `src/receitas.json` e as frases em `/tmp/tts/sX.json`.
+1. Edite `receitas/roteiro.py` (frases faladas + legenda + bloco visual; `graf` desenha várias curvas, cada uma entrando numa frase). Rode `python3 receitas/roteiro.py`: gera `src/receitas.json` e as frases em `/tmp/tts/sX.json`.
 2. Narração (Kokoro via sherpa-onnx 1.12.40, voz 42, pt-br): `python receitas/tts.py /tmp/tts/sB.json /tmp/tts/rB` (entrada e saída com nomes diferentes). Copie `rB.wav` para `public/rB/voz.wav` e o `{dur, times}` de `rB.json` para `src/receitas-sync.json` (confira: nº de tempos = nº de frases).
 3. `node rrender.mjs rB` → `out/rB.mp4`; copie para `../videos/receita-b.mp4`.
-Regras do texto: 2ª ordem sempre com os termos da Bhaskara (as² + bs + c, ωn = √c, ζ = b ÷ 2ωn); toda conta como fórmula com variáveis → substituição → resultado; letras soletradas na fala ("ômega ene", "tê pê").
+O visual é o tema escuro do site (`src/receita.css`, com as cores e letras de `../../assets/hali.css`). Os vídeos A a D foram gerados antes dele e só mudam se forem gerados de novo.
+Regras do texto: 2ª ordem sempre com os termos da Bhaskara (as² + bs + c, ωn = √c, ζ = b ÷ 2ωn); toda conta como fórmula com variáveis → substituição → resultado; letras soletradas na fala ("ômega ene", "tê pê"). A letra I se escreve "i", sem acento: "í" sai como "i agudo".
 Cada receita é autocontida: explica ali mesmo o que precisa (tabelas, regras), sem mandar o aluno ler a parada.
