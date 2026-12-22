@@ -1,8 +1,9 @@
 import React from 'react';
-import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
+import { AbsoluteFill, Audio, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import './receita.css';
+import logo from '../../../assets/arte/logo.svg';
 import DATA from './receitas.json';
 import SYNC from './receitas-sync.json';
 
@@ -23,21 +24,21 @@ function Plano({ b, t, t0 }: { b: any; t: number; t0: number }) {
   const X = (x: number) => cx + x * kx, Y = (y: number) => cy - y * ky;
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
-      <rect x={0} y={0} width={cx} height={H} fill={b.zones ? 'rgba(95,211,141,.14)' : 'rgba(95,211,141,.06)'} />
-      {b.zones && <rect x={cx} y={0} width={W - cx} height={H} fill="rgba(255,107,107,.10)" />}
-      {b.zones && <text x={16} y={H - 14} fill="#5fd38d" fontSize={22} fontWeight={700}>estável</text>}
-      {b.zones && <text x={W - 16} y={H - 14} fill="#ff6b6b" fontSize={22} fontWeight={700} textAnchor="end">instável</text>}
-      <line x1={0} y1={cy} x2={W} y2={cy} stroke="#666" strokeWidth={2} />
-      <line x1={cx} y1={0} x2={cx} y2={H} stroke="#f5c518" strokeWidth={3} />
-      <text x={W - 8} y={cy - 10} fill="#888" fontSize={18} textAnchor="end">Re</text>
-      <text x={cx + 10} y={20} fill="#888" fontSize={18}>jω</text>
+      <rect x={0} y={0} width={cx} height={H} fill={b.zones ? 'rgb(116 211 198/.14)' : 'rgb(116 211 198/.06)'} />
+      {b.zones && <rect x={cx} y={0} width={W - cx} height={H} fill="rgb(255 129 117/.10)" />}
+      {b.zones && <text x={16} y={H - 14} fill="var(--certo)" fontSize={22} fontWeight={700}>estável</text>}
+      {b.zones && <text x={W - 16} y={H - 14} fill="var(--errado)" fontSize={22} fontWeight={700} textAnchor="end">instável</text>}
+      <line x1={0} y1={cy} x2={W} y2={cy} stroke="var(--cinza)" strokeWidth={2} />
+      <line x1={cx} y1={0} x2={cx} y2={H} stroke="var(--curva)" strokeWidth={3} />
+      <text x={W - 8} y={cy - 10} fill="var(--apoio)" fontSize={18} textAnchor="end">Re</text>
+      <text x={cx + 10} y={20} fill="var(--apoio)" fontSize={18}>jω</text>
       {b.p.map((v: number[], i: number) => {
         const k = interpolate(t - t0 - 0.3 - i * 0.25, [0, 0.35], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
         const x = X(v[0]), y = Y(v[1]), d = 12 * k;
         const lab = (v[0] + '').replace('.', ',').replace('-', '−') + (v[1] ? (v[1] > 0 ? ' + ' : ' − ') + (Math.abs(v[1]) + '').replace('.', ',') + 'j' : '');
         return <g key={i} opacity={k}>
-          <path d={`M${x - d} ${y - d}L${x + d} ${y + d}M${x + d} ${y - d}L${x - d} ${y + d}`} stroke="#ff6b6b" strokeWidth={5} strokeLinecap="round" />
-          <text x={x + 18} y={y + 7} fill="#ff6b6b" fontSize={19} textAnchor="start" stroke="#161616" strokeWidth={5} paintOrder="stroke">{lab}</text>
+          <path d={`M${x - d} ${y - d}L${x + d} ${y + d}M${x + d} ${y - d}L${x - d} ${y + d}`} stroke="var(--errado)" strokeWidth={5} strokeLinecap="round" />
+          <text x={x + 18} y={y + 7} fill="var(--errado)" fontSize={19} textAnchor="start" stroke="var(--pagina)" strokeWidth={5} paintOrder="stroke">{lab}</text>
         </g>;
       })}
     </svg>
@@ -49,25 +50,48 @@ function Curva({ b, t, t0, s1, s2 }: { b: any; t: number; t0: number; s1: number
   const m1 = interpolate(t - s1, [0, 0.4], [0, 1], clamp), m2 = interpolate(t - s2, [0, 0.4], [0, 1], clamp);
   return (
     <svg width={b.W} height={b.H} viewBox={`0 0 ${b.W} ${b.H}`}>
-      <rect x={b.l} y={b.yb[0]} width={b.r - b.l} height={b.yb[1] - b.yb[0]} fill="rgba(95,211,141,.22)" opacity={m2} />
-      <line x1={b.l} y1={b.y0} x2={b.r} y2={b.y0} stroke="#666" strokeWidth={2} />
-      <line x1={b.l} y1={10} x2={b.l} y2={b.y0} stroke="#666" strokeWidth={2} />
-      <line x1={b.l} y1={b.y1} x2={b.r} y2={b.y1} stroke="#999" strokeDasharray="6 6" strokeWidth={2} />
-      <text x={b.l - 10} y={b.y1 + 7} fill="#bbb" fontSize={20} textAnchor="end">1</text>
-      <text x={b.r} y={b.H - 6} fill="#888" fontSize={18} textAnchor="end">t (s)</text>
-      <path d={b.d} fill="none" stroke="#f5c518" strokeWidth={4} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
+      <rect x={b.l} y={b.yb[0]} width={b.r - b.l} height={b.yb[1] - b.yb[0]} fill="rgb(116 211 198/.22)" opacity={m2} />
+      <line x1={b.l} y1={b.y0} x2={b.r} y2={b.y0} stroke="var(--cinza)" strokeWidth={2} />
+      <line x1={b.l} y1={10} x2={b.l} y2={b.y0} stroke="var(--cinza)" strokeWidth={2} />
+      <line x1={b.l} y1={b.y1} x2={b.r} y2={b.y1} stroke="var(--cinza)" strokeDasharray="6 6" strokeWidth={2} />
+      <text x={b.l - 10} y={b.y1 + 7} fill="var(--apoio)" fontSize={20} textAnchor="end">1</text>
+      <text x={b.r} y={b.H - 6} fill="var(--apoio)" fontSize={18} textAnchor="end">t (s)</text>
+      <path d={b.d} fill="none" stroke="var(--curva)" strokeWidth={4} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
       <g opacity={m1}>
-        <line x1={b.tp[0]} y1={b.tp[1]} x2={b.tp[0]} y2={b.y0} stroke="#ff6b6b" strokeDasharray="5 5" strokeWidth={2} />
-        <circle cx={b.tp[0]} cy={b.tp[1]} r={7} fill="#ff6b6b" />
-        <text x={b.tp[0] + 12} y={b.tp[1] - 6} fill="#ff6b6b" fontSize={20}>{b.lup}</text>
-        <text x={b.tp[0]} y={b.y0 + 24} fill="#ff6b6b" fontSize={19} textAnchor="middle">{b.ltp}</text>
+        <line x1={b.tp[0]} y1={b.tp[1]} x2={b.tp[0]} y2={b.y0} stroke="var(--errado)" strokeDasharray="5 5" strokeWidth={2} />
+        <circle cx={b.tp[0]} cy={b.tp[1]} r={7} fill="var(--errado)" />
+        <text x={b.tp[0] + 12} y={b.tp[1] - 6} fill="var(--errado)" fontSize={20}>{b.lup}</text>
+        <text x={b.tp[0]} y={b.y0 + 24} fill="var(--errado)" fontSize={19} textAnchor="middle">{b.ltp}</text>
       </g>
       <g opacity={m2}>
-        <line x1={b.ts} y1={b.y1 - 40} x2={b.ts} y2={b.y0} stroke="#5fd38d" strokeDasharray="5 5" strokeWidth={2} />
-        <text x={b.ts} y={b.y0 + 24} fill="#5fd38d" fontSize={19} textAnchor="middle">{b.lts}</text>
-        <text x={b.r} y={b.yb[0] - 8} fill="#5fd38d" fontSize={17} textAnchor="end">faixa ±2%</text>
+        <line x1={b.ts} y1={b.y1 - 40} x2={b.ts} y2={b.y0} stroke="var(--certo)" strokeDasharray="5 5" strokeWidth={2} />
+        <text x={b.ts} y={b.y0 + 24} fill="var(--certo)" fontSize={19} textAnchor="middle">{b.lts}</text>
+        <text x={b.r} y={b.yb[0] - 8} fill="var(--certo)" fontSize={17} textAnchor="end">faixa ±2%</text>
       </g>
     </svg>
+  );
+}
+
+// Várias linhas no mesmo eixo. "em" = frase da cena (contada a partir do gráfico) em que cada parte entra.
+function Graf({ b, t, starts }: { b: any; t: number; starts: number[] }) {
+  const k = (em: number, d = 0.4) => interpolate(t - (starts[em] ?? starts[0]), [0.1, 0.1 + d], [0, 1], clamp);
+  const cor = (c: string) => `var(--${c})`;
+  return (
+    <div>
+      <svg width={b.W} height={b.H} viewBox={`0 0 ${b.W} ${b.H}`}>
+        <defs><clipPath id="area"><rect x={b.l} y={b.tt - 6} width={b.r - b.l} height={b.H - b.tt} /></clipPath></defs>
+        <line x1={b.l} y1={b.y0} x2={b.r} y2={b.y0} stroke="var(--cinza)" strokeWidth={2} />
+        <line x1={b.l} y1={b.tt} x2={b.l} y2={b.H - 30} stroke="var(--cinza)" strokeWidth={2} />
+        {b.ref != null && <line x1={b.l} y1={b.ref} x2={b.r} y2={b.ref} stroke="var(--cinza)" strokeDasharray="6 6" strokeWidth={2} />}
+        {b.ref != null && <text x={b.l - 10} y={b.ref + 7} fill="var(--apoio)" fontSize={20} textAnchor="end">1</text>}
+        <text x={b.r} y={b.H - 6} fill="var(--apoio)" fontSize={18} textAnchor="end">t (s)</text>
+        {b.segs.map((s: any, i: number) => <line key={i} x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke={cor(s.c)} strokeWidth={s.w} strokeDasharray={s.w < 4 ? '6 6' : undefined} opacity={k(s.em)} />)}
+        <g clipPath="url(#area)">{b.linhas.map((L: any, i: number) => (
+          <path key={i} d={L.d} fill="none" stroke={cor(L.c)} strokeWidth={4.5} strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k(L.em, 2.2)} />))}</g>
+        {b.txts.map((x: any, i: number) => <text key={i} x={x.x} y={x.y} fill={cor(x.c)} fontSize={28} fontWeight={700} textAnchor="middle" stroke="var(--pagina)" strokeWidth={6} paintOrder="stroke" opacity={k(x.em)}>{x.s}</text>)}
+      </svg>
+      <div className="leg">{b.linhas.map((L: any, i: number) => <span key={i} style={{ opacity: k(L.em) }}><i style={{ background: cor(L.c) }} />{L.nome}</span>)}</div>
+    </div>
   );
 }
 
@@ -80,8 +104,9 @@ function Block({ b, t, t0, rec, starts }: { b: any; t: number; t0: number; rec: 
   if (b.t === 'q') return <div className="rb q" style={style}><span className="qt">{b.tag}</span><div dangerouslySetInnerHTML={{ __html: inl(b.html) }} /></div>;
   if (b.t === 'table') return (
     <table className="rb tb" style={style}><tbody>{b.rows.map((r: string[], i: number) => (
-      <tr key={i} className={b.hl === 'r' + i ? 'on' : ''}>{r.map((c, j) => i === 0 && b.rows[0][0] === '' || j === 0 ? <th key={j}>{c}</th> : <td key={j} className={(b.hl === j && i > 0) || b.hl === 'c' + j ? 'on' : b.hl === j ? 'onh' : ''}>{c}</td>)}</tr>))}</tbody></table>);
+      <tr key={i} className={b.hl === 'r' + i ? 'on' : ''}>{r.map((c, j) => i === 0 && b.rows[0][0] === '' || j === 0 ? <th key={j} dangerouslySetInnerHTML={{ __html: c }} /> : <td key={j} className={(b.hl === j && i > 0) || b.hl === 'c' + j ? 'on' : b.hl === j ? 'onh' : ''} dangerouslySetInnerHTML={{ __html: c }} />)}</tr>))}</tbody></table>);
   if (b.t === 'plano') return <div className="rb fig" style={style}><Plano b={b} t={t} t0={t0} /></div>;
+  if (b.t === 'graf') return <div className="rb fig" style={style}><Graf b={b} t={t} starts={starts} /></div>;
   if (b.t === 'curva') return <div className="rb fig" style={style}><Curva b={b} t={t} t0={t0} s1={starts[1] ?? t0 + 3} s2={starts[2] ?? t0 + 6} /></div>;
   if (b.t === 'check') return (
     <div className="rb check" style={style}>{rec.steps.map((s, i) => {
@@ -122,8 +147,8 @@ export const Receita: React.FC<{ id: string }> = ({ id }) => {
   return (
     <AbsoluteFill className="rframe">
       <Audio src={staticFile('r' + id + '/voz.wav')} />
-      <div className="top"><span className="ep">RECEITA {id}</span><span className="ept">{rec.title}</span><span className="brand">Ha<b>li</b></span></div>
-      <div className="kick" style={{ transform: `translateY(${kickY}px)`, opacity: fade }}>{sc.kick}</div>
+      <div className="top"><span className="ep">RECEITA {id}</span><span className="ept">{rec.title}</span><Img className="brand" src={logo} /></div>
+      <div className="kick" style={{ transform: `translateY(${kickY}px)`, opacity: fade }} dangerouslySetInnerHTML={{ __html: sc.kick }} />
       <div className="rail">
         <div className="rh">Para resolver questões assim:</div>
         {rec.steps.map((s, i) => (

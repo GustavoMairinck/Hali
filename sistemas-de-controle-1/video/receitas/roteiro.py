@@ -1,8 +1,8 @@
-# Roteiro dos vídeos das receitas (A a D). Gera ../src/receitas.json.
+# Roteiro dos vídeos das receitas (A a D e G). Gera ../src/receitas.json.
 # Cada cena: kick (título), rail (passo destacado na lista da receita, -1 = nenhum),
 # itens: (fala para a voz, legenda ou None = igual à fala, bloco que aparece nessa frase ou None).
 import json, math
-R='\\textcolor{#ff6b6b}'; B='\\textcolor{#7cc4ff}'
+R='\\textcolor{#FF8175}'; B='\\textcolor{#7DB7FF}'  # polos e zeros, tema escuro do site
 def F(tex,hl=False): return {'t':'f','tex':tex,'hl':hl}
 def P(html): return {'t':'p','html':html}
 def Q(tag,html): return {'t':'q','tag':tag,'html':html}
@@ -149,7 +149,7 @@ V['C']={'title':'Routh com K','steps':['Abra o de baixo','D + N = 0 e nomeie a�
   ('Sessenta menos ká sobre seis maior que zero. Multiplique por seis, que é positivo e não vira o sinal: ká menor que sessenta.','(60 − K)/6 > 0. Multiplique por 6 (positivo, não vira o sinal): K < 60.',F(r'\dfrac{60-K}{6}>0 \Rightarrow 60-K>0 \Rightarrow K<60')),
   ('Seis mais ká maior que zero dá ká maior que menos seis.','6 + K > 0 dá K > −6.',F(r'6+K>0 \Rightarrow K>-6')),
   ('O ká tem que obedecer às duas ao mesmo tempo. Fica no meio: entre menos seis e sessenta.','O K tem que obedecer às duas ao mesmo tempo. Fica no meio: entre −6 e 60.',F(r'-6<K<60',True)),
-  ('Teste: com ká igual a cem, a coluna fica um, seis, menos seis vírgula sete, cento e seis. Duas trocas de sinal, instável.','Teste: com K = 100, a coluna fica 1, 6, −6,7, 106. Duas trocas de sinal: instável.',P('K = 100 → 1, 6, <b style="color:#ff6b6b">−6,7</b>, 106 → 2 trocas → instável')),
+  ('Teste: com ká igual a cem, a coluna fica um, seis, menos seis vírgula sete, cento e seis. Duas trocas de sinal, instável.','Teste: com K = 100, a coluna fica 1, 6, −6,7, 106. Duas trocas de sinal: instável.',P('K = 100 → 1, 6, <b class="r">−6,7</b>, 106 → 2 trocas → instável')),
   ('Como ká é ganho de controlador, normalmente se escreve entre zero e sessenta.','Como K é ganho de controlador, normalmente se escreve 0 < K < 60.',None),
  ]},
  {'kick':'Passo 8 · Ku e Pu','rail':7,'items':[
@@ -208,6 +208,110 @@ V['D']={'title':'Erro de regime permanente','steps':['Deu G ou T?','Confira se �
   ('Na questão três, o ká vê dava três vírgula setenta e cinco, e esse número estava nas alternativas.','Na Q3, o Kv dava 3,75, e esse número estava nas alternativas.',F(r'K_v=3{,}75')),
   ('Mas o erro é o inverso: um sobre três vírgula setenta e cinco, zero vírgula vinte e sete.','Mas o erro é o inverso: 1/3,75 ≈ 0,27.',F(r'e=\dfrac{1}{3{,}75}\approx 0{,}27',True)),
   ('Resumindo os seis passos.',None,{'t':'check'}),
+ ]},
+]}
+# ---------------- RECEITA G ----------------
+# planta do exemplo: G = 6/((s+1)(s+2)(s+3)), com PID em malha fechada (Runge-Kutta)
+def malha(kp,ki,kd,T,h=0.002):
+    def der(x):
+        e=1-6*x[0];u=kp*e+ki*x[3]-kd*6*x[1];return [x[1],x[2],u-6*x[0]-11*x[1]-6*x[2],e]
+    mais=lambda x,k,c:[a+c*b for a,b in zip(x,k)]
+    x=[0,0,kd,0];p=[(0,0)];n=round(T/h)
+    for i in range(1,n+1):
+        a=der(x);b=der(mais(x,a,h/2));c=der(mais(x,b,h/2));d=der(mais(x,c,h))
+        x=[x[j]+h/6*(a[j]+2*b[j]+2*c[j]+d[j]) for j in range(4)]
+        if i%10==0: p.append((i*h,6*x[0]))
+    return p
+# gráfico com várias linhas. linhas: (pontos, cor, nome, frase em que entra); segs e txts entram na frase 'em'
+def graf(T_,y,linhas,ref=None,segs=(),txts=()):
+    W,H,l,r,tt,b=780,330,50,20,16,36
+    X=lambda x:round(l+x/T_*(W-l-r),1); Y=lambda v:round(tt+(y[1]-v)/(y[1]-y[0])*(H-tt-b),1)
+    path=lambda p:' '.join(('M' if k==0 else 'L')+f'{X(a)} {Y(v)}' for k,(a,v) in enumerate(p))
+    return {'t':'graf','W':W,'H':H,'l':l,'r':W-r,'tt':tt,'y0':Y(0),'ref':None if ref is None else Y(ref),
+            'linhas':[{'d':path(p),'c':c,'nome':n,'em':em} for p,c,n,em in linhas],
+            'segs':[{'x1':X(x1),'y1':Y(y1),'x2':X(x2),'y2':Y(y2),'c':c,'w':w,'em':em} for x1,y1,x2,y2,c,w,em in segs],
+            'txts':[{'x':X(x),'y':Y(v),'s':s,'c':c,'em':em} for x,v,s,c,em in txts]}
+_L=math.log(3)-2/3; _T=2.25
+reacao=graf(6,(0,1.15),[([(k*0.02,(1-math.exp(-k*0.02))**3) for k in range(301)],'curva','saída',0),([(_L,0),(_L+_T,1)],'azul','tangente',1)],ref=1,
+    segs=[(0,0.03,_L,0.03,'errado',7,2),(_L,0.03,_L+_T,0.03,'certo',7,3),(_L+_T,0,_L+_T,1,'cinza',2,3)],
+    txts=[(_L/2,0.08,'L','errado',2),(_L+_T/2+0.35,0.08,'T','certo',3)])
+V['G']={'title':'PID e Ziegler-Nichols','steps':['P, I ou D?','Junte os efeitos','Qual método?','Curva: L e T','Oscilação: K<sub>u</sub> e P<sub>u</sub>','Ache K<sub>i</sub> e K<sub>d</sub>','Ajuste fino'],'scenes':[
+ {'kick':'Como cai na prova','rail':-1,'items':[
+  ('Controladores e Ziegler Nichols caíram em quatro questões da segunda prova.','Controladores e Ziegler-Nichols caíram em quatro questões da 2ª prova.',Q('P2 · Q5, Q6, Q7 e Q8','Efeitos do PD · efeito principal do P · para que serve o I · os dois métodos de Ziegler-Nichols.')),
+  ('Pense num carro com piloto automático. O carro é a planta, e o piloto é o controlador, com três botões: pê, i e dê.','Pense num carro com piloto automático. O carro é a planta, e o piloto é o controlador, com três botões: P, I e D.',BOX('carro = <b>planta</b> · piloto automático = <b>controlador</b>')),
+  ('Primeiro vamos ver o que cada botão faz. Depois, quanto girar cada um.',None,None),
+ ]},
+ {'kick':'Passo 1 · <i>P, I ou D?</i>','rail':0,'items':[
+  ('Passo um: olhe quais pedaços aparecem no controlador.','Passo 1: olhe quais pedaços aparecem no controlador.',F(r'C(s)=K_p+\dfrac{K_i}{s}+K_d\,s')),
+  ('O pê olha o erro de agora. Deixa mais rápido e diminui o erro, mas não zera.','O P olha o erro de agora. Deixa mais rápido e diminui o erro, mas não zera.',P('<b>P</b> · erro de agora → mais rápido, erro menor')),
+  ('A ação i soma o erro que já passou. Ele coloca um polo na origem, e por isso zera o erro ao degrau.','A ação I soma o erro que já passou. Ele coloca um polo na origem, e por isso zera o erro ao degrau.',P('<b>I</b> · erro acumulado → <b class="r">polo na origem</b>, zera o erro')),
+  ('O dê olha a velocidade do erro. Ele coloca um zero, e freia antes de passar do ponto.','O D olha a velocidade do erro. Ele coloca um zero, e freia antes de passar do ponto.',P('<b>D</b> · velocidade do erro → <b class="b">zero</b>, menos overshoot')),
+ ]},
+ {'kick':'Passo 2 · Junte os efeitos','rail':1,'items':[
+  ('Passo dois: some os efeitos das letras. Veja a mesma planta só com o pê: ela para antes do valor pedido.','Passo 2: some os efeitos das letras. Veja a mesma planta só com o P: ela para antes do valor pedido.',
+   graf(10,(0,1.8),[(malha(4,0,0,10),'azul','P',0),(malha(4,2.5,0,10),'errado','PI',1),(malha(4,2.5,2,10),'certo','PID',2)],ref=1)),
+  ('Com pê i, ela chega no valor certo, mas balança bastante.','Com PI, ela chega no valor certo, mas balança bastante.',None),
+  ('Com pê i dê, chega no valor certo e quase não balança.','Com PID, chega no valor certo e quase não balança.',None),
+ ]},
+ {'kick':'Passo 2 · As pegadinhas','rail':1,'items':[
+  ('Agora elimine as pegadinhas. O pê elimina o erro? Falso, ele só reduz.','Agora elimine as pegadinhas. O P elimina o erro? Falso, ele só reduz.',P('"P <b>elimina</b> o erro" → <b class="r">falso</b>, só reduz')),
+  ('O pê dê adiciona um polo na origem? Falso. Ele adiciona um zero. O polo é do i.','O PD adiciona um polo na origem? Falso. Ele adiciona um zero. O polo é do I.',P('"PD adiciona <b>polo na origem</b>" → <b class="r">falso</b>, é zero')),
+ ]},
+ {'kick':'Passo 3 · Qual método?','rail':2,'items':[
+  ('Quanto girar cada botão? Ziegler Nichols é uma receita: faça um teste, anote dois números e olhe na tabela.','Quanto girar cada botão? Ziegler-Nichols é uma receita: faça um teste, anote dois números e olhe na tabela.',BOX('1 teste → 2 números → tabela')),
+  ('São dois testes. A curva de reação é em malha aberta: um degrau, e você lê éle e tê.','São dois testes. A curva de reação é em malha aberta: um degrau, e você lê L e T.',T([['','Curva','Oscilação'],['Malha','aberta','fechada, só com P'],['Teste','degrau','sobe K<sub>p</sub> até oscilar'],['Números','L e T','K<sub>u</sub> e P<sub>u</sub>']],hl=1)),
+  ('A oscilação é em malha fechada, só com o pê: aumente o ganho até oscilar sem parar, e leia ká u e pê u.','A oscilação é em malha fechada, só com o P: aumente o ganho até oscilar sem parar, e leia Ku e Pu.',None),
+  ('Na questão oito, as alternativas erradas trocavam um método pelo outro.','Na Q8, as alternativas erradas trocavam um método pelo outro.',None),
+ ]},
+ {'kick':'Passo 4 · Curva: leia <i>L e T</i>','rail':3,'items':[
+  ('Passo quatro: a curva de reação. A saída sobe em forma de ésse.','Passo 4: a curva de reação. A saída sobe em forma de S.',reacao),
+  ('Encoste uma reta no ponto onde ela sobe mais depressa. É a tangente.',None,None),
+  ('Éle é o atraso: do zero até a tangente cortar o eixo. Aqui, zero vírgula quarenta e três segundos.','L é o atraso: do zero até a tangente cortar o eixo. Aqui, 0,43 s.',None),
+  ('Tê começa dali, e vai até a tangente chegar no valor final. Dois vírgula vinte e cinco segundos.','T começa dali, e vai até a tangente chegar no valor final: 2,25 s.',None),
+ ]},
+ {'kick':'Passo 4 · Curva: use a tabela','rail':3,'items':[
+  ('Agora a tabela. Para o pê i dê, use a última linha.','Agora a tabela. Para o PID, use a última linha.',T([['','K<sub>p</sub>','T<sub>i</sub>','T<sub>d</sub>'],['P','T/L','∞','0'],['PI','0,9·T/L','L/0,3','0'],['PID','1,2·T/L','2L','0,5L']],hl='r3')),
+  ('Ká pê é um vírgula dois vezes tê sobre éle. Dá seis vírgula vinte e oito.','Kp = 1,2 · T/L. Dá 6,28.',F(r'K_p=1{,}2\,\dfrac{T}{L}=1{,}2\cdot\dfrac{2{,}25}{0{,}43}\approx 6{,}28',True)),
+  ('Tê i vale duas vezes éle, e tê dê é metade de éle.','Ti vale duas vezes L, e Td é metade de L.',F(r'T_i=2L=0{,}86\ \text{s}\qquad T_d=0{,}5L\approx 0{,}22\ \text{s}',True)),
+  ('Se o valor final não for um, divida o ká pê por ele.','Se o valor final não for 1, divida o Kp por ele.',None),
+ ]},
+ {'kick':'Passo 5 · Oscilação: o que procurar','rail':4,'items':[
+  ('Passo cinco: a oscilação. Com ganho pequeno, o balanço morre.','Passo 5: a oscilação. Com ganho pequeno, o balanço morre.',
+   graf(8,(-0.7,2.7),[(malha(5,0,0,8),'certo','K = 5: morre',0),(malha(11.5,0,0,8),'errado','K = 11,5: cresce',1),(malha(10,0,0,8),'curva','K = 10: não para',2)])),
+  ('Com ganho grande demais, ele cresce.',None,None),
+  ('No meio existe o valor exato, em que ele nem morre nem cresce. Esse é o ká u, o ganho crítico.','No meio existe o valor exato, em que ele nem morre nem cresce. Esse é o Ku, o ganho crítico.',None),
+ ]},
+ {'kick':'Passo 5 · Oscilação: <i>K<sub>u</sub></i> pelo Routh','rail':4,'items':[
+  ('No papel, quem acha esse limite é o Routh. A planta é a mesma.','No papel, quem acha esse limite é o Routh. A planta é a mesma.',F(r'G(s)=\dfrac{6}{(s+1)(s+2)(s+3)}')),
+  ('Abra o de baixo e some ká vezes o de cima, que é seis.','Abra o de baixo e some K vezes o de cima, que é 6.',F(r's^3+6s^2+11s+(6+6K)=0')),
+  ('A linha esse um é a cruz: seis vezes onze, menos seis mais seis ká, dividido por seis. Dá dez menos ká.','A linha s¹ é a cruz: (6·11 − (6 + 6K)) ÷ 6 = 10 − K.',F(r'\dfrac{6\cdot 11-1\cdot(6+6K)}{6}=10-K')),
+  ('O limite é quando essa linha zera. Ká u é dez.','O limite é quando essa linha zera: Ku = 10.',F(r'10-K=0 \Rightarrow K_u=10',True)),
+ ]},
+ {'kick':'Passo 5 · Oscilação: <i>P<sub>u</sub></i>','rail':4,'items':[
+  ('A frequência sai da linha esse dois, com ká igual a dez.','A frequência sai da linha s², com K = 10.',F(r'6s^2+(6+6\cdot10)=0 \Rightarrow s^2=-11')),
+  ('Ômega é raiz de onze, três vírgula trinta e dois.','ω é raiz de 11: 3,32 rad/s.',F(r'\omega=\sqrt{11}\approx 3{,}32\ \text{rad/s}')),
+  ('Pê u é dois pi sobre ômega: um vírgula oitenta e nove segundos.','Pu é 2π sobre ω: 1,89 s.',F(r'P_u=\dfrac{2\pi}{\omega}=\dfrac{6{,}28}{3{,}32}\approx 1{,}89\ \text{s}',True)),
+ ]},
+ {'kick':'Passo 5 · Oscilação: use a tabela','rail':4,'items':[
+  ('De novo a tabela, na linha do pê i dê.','De novo a tabela, na linha do PID.',T([['','K<sub>p</sub>','T<sub>i</sub>','T<sub>d</sub>'],['P','0,5·K<sub>u</sub>','∞','0'],['PI','0,45·K<sub>u</sub>','P<sub>u</sub>/1,2','0'],['PID','0,6·K<sub>u</sub>','P<sub>u</sub>/2','P<sub>u</sub>/8']],hl='r3')),
+  ('Ká pê é zero vírgula seis vezes dez: seis.','Kp = 0,6 · 10 = 6.',F(r'K_p=0{,}6\,K_u=0{,}6\cdot10=6',True)),
+  ('Tê i vale pê u sobre dois, e tê dê vale pê u sobre oito.','Ti vale Pu sobre 2, e Td vale Pu sobre 8.',F(r'T_i=\dfrac{P_u}{2}\approx 0{,}95\ \text{s}\qquad T_d=\dfrac{P_u}{8}\approx 0{,}24\ \text{s}',True)),
+  ('Compare com a curva de reação: seis vírgula vinte e oito. Testes diferentes, quase o mesmo controlador.','Compare com a curva de reação: 6,28. Testes diferentes, quase o mesmo controlador.',None),
+ ]},
+ {'kick':'Passo 6 · Ache <i>K<sub>i</sub> e K<sub>d</sub></i>','rail':5,'items':[
+  ('Passo seis: a tabela dá tempos. Para achar os ganhos, a ação i divide.','Passo 6: a tabela dá tempos. Para achar os ganhos, a ação I divide.',F(r'K_i=\dfrac{K_p}{T_i}=\dfrac{6}{0{,}95}\approx 6{,}3',True)),
+  ('E a ação dê multiplica.','E a ação D multiplica.',F(r'K_d=K_p\,T_d=6\cdot0{,}24\approx 1{,}4',True)),
+  ('Cuidado: como divide, tê i maior deixa a ação i mais fraca.','Cuidado: como divide, Ti maior deixa a ação I mais fraca.',BOX('T<sub>i</sub> maior → I mais <b>fraco</b>')),
+ ]},
+ {'kick':'Passo 7 · Ajuste fino','rail':6,'items':[
+  ('Passo sete: a receita quase sempre passa do ponto. Aqui passou quarenta e quatro por cento.','Passo 7: a receita quase sempre passa do ponto. Aqui passou 44%.',
+   graf(8,(0,1.7),[(malha(6,6/0.947,6*0.2368,8),'errado','ZN puro: 44%',0),(malha(4,3,2,8),'certo','ajustado: 6%',2)],ref=1)),
+  ('É normal, porque a tabela é só o ponto de partida.',None,None),
+  ('Diminua o ká pê, aumente o tê i e aumente o tê dê, um de cada vez. O overshoot caiu para seis por cento, e o erro continuou zero.','Diminua o Kp, aumente o Ti e aumente o Td, um de cada vez. O overshoot caiu para 6%, e o erro continuou zero.',None),
+ ]},
+ {'kick':'Resumo','rail':-1,'items':[
+  ('Se a planta só tem dois polos, ela nunca oscila para sempre. Aí não existe ká u: use a curva.','Se a planta só tem dois polos, ela nunca oscila para sempre. Aí não existe Ku: use a curva.',BOX('só 2 polos → não tem K<sub>u</sub> → método da <b>curva</b>')),
+  ('Resumindo os sete passos.','Resumindo os 7 passos.',{'t':'check'}),
  ]},
 ]}
 json.dump(V,open(__file__.rsplit('/',1)[0]+'/../src/receitas.json','w'),ensure_ascii=False,indent=0)
